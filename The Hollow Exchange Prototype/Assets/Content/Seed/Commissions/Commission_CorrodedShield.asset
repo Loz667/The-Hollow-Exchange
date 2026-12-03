@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fb68b65b42986642a93aa75b001db05, type: 3}
+  m_Name: Commission_CorrodedShield
+  m_EditorClassIdentifier: HollowExchange.Data::HollowExchange.Data.CommissionDefinition
+  id: corroded_shield
+  displayName: The Corroded Shield
+  customerName: Mara
+  problemText: Mara, a ranger, needs her shield replaced before she returns to the
+    lower Hollow. The old one is falling apart and she can't say why.
+  statWeights:
+  - stat: 0
+    weight: 0.4
+  - stat: 1
+    weight: 0.6
+  outcomeTable:
+  - name: Partial Failure
+    minScore: 0
+    reportText: The shield corroded again and Mara had to retreat. She says something
+      down there is eating metal.
+    reputationDelta: -1
+    goldBonus: 0
+    newEvidenceGranted:
+    - {fileID: 11400000, guid: 40a9d312b02cfad42aaa25a24b8dde38, type: 2}
+  - name: Success
+    minScore: 40
+    reportText: The coating held. Mara completed the expedition and noticed pale
+      blue pools where the damage began.
+    reputationDelta: 1
+    goldBonus: 0
+    newEvidenceGranted: []
+  - name: Strong Success
+    minScore: 80
+    reportText: The shield reacted to the mineral and held. Mara brings back a sample
+      of the blue mineral.
+    reputationDelta: 2
+    goldBonus: 20
+    newEvidenceGranted:
+    - {fileID: 11400000, guid: 191fc009d28dda349bb31f1504ca141d, type: 2}
+  baseReward: 60
+  difficulty: 2
+  newEvidenceOnReport: []
+  availableEvidence:
+  - {fileID: 11400000, guid: 1ac30dc829daac2408e9c20fa734a138, type: 2}
+  - {fileID: 11400000, guid: 5065a3881862141428703d9b3399c981, type: 2}
+  - {fileID: 11400000, guid: 4f48d9b73d7c5e44a95327665967880e, type: 2}
