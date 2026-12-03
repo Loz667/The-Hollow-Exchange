@@ -1,0 +1,6 @@
+{
+  "name": "HollowExchange.Debug",
+  "rootNamespace": "HollowExchange.DebugHarness",
+  "references": [ "HollowExchange.Data", "HollowExchange.Core" ],
+  "autoReferenced": false
+}

@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5c4039fc29c8ba4a8c4b74ebb84b69b, type: 3}
+  m_Name: RunSetup_VerticalSlice
+  m_EditorClassIdentifier: HollowExchange.Data::HollowExchange.Data.RunSetupDefinition
+  id: vertical_slice_run
+  displayName: Vertical Slice Run
+  startingGold: 80
+  startingInventory:
+  - ingredient: {fileID: 11400000, guid: df04a022456e0d74993f9bfcb23ac22e, type: 2}
+    count: 1
+  - ingredient: {fileID: 11400000, guid: a9aa4c3f30b7d5e46be5f4a55ca25880, type: 2}
+    count: 1
+  supplierCatalogue:
+  - {fileID: 11400000, guid: df04a022456e0d74993f9bfcb23ac22e, type: 2}
+  - {fileID: 11400000, guid: a9aa4c3f30b7d5e46be5f4a55ca25880, type: 2}
+  - {fileID: 11400000, guid: 6bfaf39e094057c49abb8cd9a762974d, type: 2}
+  - {fileID: 11400000, guid: 520a6a93f5cbb6545a459a5acc723e6e, type: 2}
+  insights:
+  - {fileID: 11400000, guid: bb0b1e07cf1b6a9478ceda6aa9d79907, type: 2}
+  - {fileID: 11400000, guid: 9d4b8a5d4e304a346b054027fd0ce150, type: 2}
+  recipes:
+  - {fileID: 11400000, guid: c24c7041f43c4ff4fb16be7b4c63e2ab, type: 2}
+  - {fileID: 11400000, guid: ac6246fb68d568245918bea42a447014, type: 2}
+  - {fileID: 11400000, guid: c83897ac1cc5d59419a2f52de17b762b, type: 2}
+  commissions:
+  - {fileID: 11400000, guid: ef8bddeaa6fd63442b1c82a92e4f44cb, type: 2}
