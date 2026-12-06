@@ -29,6 +29,9 @@ public class ShieldInspection : MonoBehaviour
     [SerializeField] private GameObject notebookPanel;
     [SerializeField] private TMP_Text evidenceFoundText;
     [SerializeField] private TMP_Text notebookText;
+    [SerializeField] private MaraEvidence evidence;
+    [SerializeField] private MaraConversation conversation;
+    [SerializeField] private RectTransform[] clueMarkers;
 
     [Header("Damage spots")]
     [SerializeField] private Clue[] clues;
@@ -42,6 +45,31 @@ public class ShieldInspection : MonoBehaviour
     private void OnDisable()
     {
         trackingPress = false;
+        SetMarkersVisible(false);
+    }
+
+    private void LateUpdate()
+    {
+        bool visible = !notebookPanel.activeInHierarchy && (conversation == null || !conversation.IsOpen);
+        for (int i = 0; clueMarkers != null && i < clueMarkers.Length && i < clues.Length; i++)
+        {
+            RectTransform marker = clueMarkers[i];
+            if (marker == null || clues[i].hitbox == null) continue;
+            Vector3 point = inspectionCamera.WorldToScreenPoint(clues[i].hitbox.bounds.center);
+            bool canInspect = visible && point.z > 0 && Physics.Raycast(
+                inspectionCamera.ScreenPointToRay(point), out RaycastHit hit, 100f, inspectionLayers)
+                && hit.collider == clues[i].hitbox;
+            marker.gameObject.SetActive(canInspect);
+            if (RectTransformUtility.ScreenPointToLocalPointInRectangle((RectTransform)marker.parent,
+                point, null, out Vector2 local)) marker.anchoredPosition = local;
+        }
+    }
+
+    private void SetMarkersVisible(bool visible)
+    {
+        if (clueMarkers == null) return;
+        foreach (RectTransform marker in clueMarkers)
+            if (marker != null) marker.gameObject.SetActive(visible);
     }
 
     private void Update()
@@ -63,7 +91,7 @@ public class ShieldInspection : MonoBehaviour
 #endif
 
 #if ENABLE_INPUT_SYSTEM || ENABLE_LEGACY_INPUT_MANAGER
-        if (notebookPanel.activeInHierarchy)
+        if (notebookPanel.activeInHierarchy || (conversation != null && conversation.IsOpen))
         {
             trackingPress = false;
             return;
@@ -121,6 +149,7 @@ public class ShieldInspection : MonoBehaviour
                 continue;
 
             discoveredClues.Add(clue);
+            if (evidence != null) evidence.RecordObservation(clue.title, clue.description);
             RefreshEvidenceText();
             return;
         }
@@ -128,13 +157,14 @@ public class ShieldInspection : MonoBehaviour
 
     private void RefreshEvidenceText()
     {
+        if (evidence != null) return;
         List<string> entries = new List<string>();
 
         foreach (Clue clue in discoveredClues)
             entries.Add($"<b>{clue.title}</b>\n{clue.description}");
 
-        string evidence = string.Join("\n\n", entries);
-        evidenceFoundText.text = evidence;
-        notebookText.text = evidence;
+        string combinedEvidence = string.Join("\n\n", entries);
+        evidenceFoundText.text = combinedEvidence;
+        notebookText.text = combinedEvidence;
     }
 }
