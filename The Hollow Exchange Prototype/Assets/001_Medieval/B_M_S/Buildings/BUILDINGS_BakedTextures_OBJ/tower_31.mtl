@@ -1,0 +1,14 @@
+# Blender MTL File: 'part_03.blend'
+# Material Count: 1
+
+newmtl tower_31
+Ns 225.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd F:\\BMS\\MEDIEVAL\\UPDATE\\zhoslen_files\\master\\baked\\!REBAKED\\part_03\\textures\\tower_31_color.jpg
+map_Ns F:\\BMS\\MEDIEVAL\\UPDATE\\zhoslen_files\\master\\baked\\!REBAKED\\part_03\\textures\\tower_31_rough.jpg
