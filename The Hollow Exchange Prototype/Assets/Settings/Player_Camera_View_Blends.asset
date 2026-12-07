@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Player_Camera_View_Blends
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineBlenderSettings
   CustomBlends:
-  - From: Player Follow Camera
+  - From: Player Orthographic Camera
     To: Player Perspective Camera
     Blend:
       Style: 0
@@ -25,7 +25,7 @@ MonoBehaviour:
         m_PostInfinity: 2
         m_RotationOrder: 4
   - From: Player Perspective Camera
-    To: Player Follow Camera
+    To: Player Orthographic Camera
     Blend:
       Style: 0
       Time: 0

@@ -1281,7 +1281,35 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: m_Volume
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
       propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: MaxDistance
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: MinDistance
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: m_PlayOnAwake
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7723334634370346217, guid: 88e493d018509634fac41cc28874905e, type: 3}
@@ -1600,6 +1628,38 @@ PrefabInstance:
     - target: {fileID: 2133857293477546590, guid: 086a4215ce14682448760417dd47aae1, type: 3}
       propertyPath: m_LocalScale.z
       value: 2.043
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Volume
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MaxDistance
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MinDistance
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3632896166226868927, guid: 086a4215ce14682448760417dd47aae1, type: 3}
       propertyPath: m_Name
@@ -2232,6 +2292,38 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 2.043
       objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Volume
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MaxDistance
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MinDistance
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3632896166226868927, guid: 086a4215ce14682448760417dd47aae1, type: 3}
       propertyPath: m_Name
       value: Standing Lantern (23)
@@ -2843,6 +2935,38 @@ PrefabInstance:
     - target: {fileID: 2133857293477546590, guid: 086a4215ce14682448760417dd47aae1, type: 3}
       propertyPath: m_LocalScale.z
       value: 2.043
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Volume
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MaxDistance
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MinDistance
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3632896166226868927, guid: 086a4215ce14682448760417dd47aae1, type: 3}
       propertyPath: m_Name
@@ -4511,6 +4635,38 @@ PrefabInstance:
     - target: {fileID: 1616197528752374433, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
       propertyPath: m_LocalScale.z
       value: 0.603666
+      objectReference: {fileID: 0}
+    - target: {fileID: 4124807308193411090, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 4124807308193411090, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
+      propertyPath: m_Volume
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4124807308193411090, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4124807308193411090, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
+      propertyPath: MaxDistance
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 4124807308193411090, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
+      propertyPath: MinDistance
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4124807308193411090, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4124807308193411090, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4124807308193411090, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6395225497255768773, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -7201,7 +7357,7 @@ AudioListener:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 440449147}
-  m_Enabled: 1
+  m_Enabled: 0
 --- !u!20 &440449151
 Camera:
   m_ObjectHideFlags: 0
@@ -7877,6 +8033,38 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 2.043
       objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Volume
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MaxDistance
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MinDistance
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3632896166226868927, guid: 086a4215ce14682448760417dd47aae1, type: 3}
       propertyPath: m_Name
       value: Standing Lantern (14)
@@ -7950,6 +8138,38 @@ PrefabInstance:
     - target: {fileID: 2133857293477546590, guid: 086a4215ce14682448760417dd47aae1, type: 3}
       propertyPath: m_LocalScale.z
       value: 2.043
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Volume
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MaxDistance
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MinDistance
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3632896166226868927, guid: 086a4215ce14682448760417dd47aae1, type: 3}
       propertyPath: m_Name
@@ -8766,6 +8986,38 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.603666
       objectReference: {fileID: 0}
+    - target: {fileID: 4124807308193411090, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 4124807308193411090, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
+      propertyPath: m_Volume
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4124807308193411090, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4124807308193411090, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
+      propertyPath: MaxDistance
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 4124807308193411090, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
+      propertyPath: MinDistance
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4124807308193411090, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4124807308193411090, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4124807308193411090, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6395225497255768773, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
       propertyPath: m_LocalPosition.x
       value: -118.76
@@ -9325,7 +9577,35 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: m_Volume
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
       propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: MaxDistance
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: MinDistance
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: m_PlayOnAwake
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7723334634370346217, guid: 88e493d018509634fac41cc28874905e, type: 3}
@@ -9638,6 +9918,38 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1429341912}
     m_Modifications:
+    - target: {fileID: 1441059122920474747, guid: 1b8112a2f5e0aab409af943ef83e1d83, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 1441059122920474747, guid: 1b8112a2f5e0aab409af943ef83e1d83, type: 3}
+      propertyPath: m_Volume
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 1441059122920474747, guid: 1b8112a2f5e0aab409af943ef83e1d83, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1441059122920474747, guid: 1b8112a2f5e0aab409af943ef83e1d83, type: 3}
+      propertyPath: MaxDistance
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1441059122920474747, guid: 1b8112a2f5e0aab409af943ef83e1d83, type: 3}
+      propertyPath: MinDistance
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 1441059122920474747, guid: 1b8112a2f5e0aab409af943ef83e1d83, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1441059122920474747, guid: 1b8112a2f5e0aab409af943ef83e1d83, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1441059122920474747, guid: 1b8112a2f5e0aab409af943ef83e1d83, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2909507678376992260, guid: 1b8112a2f5e0aab409af943ef83e1d83, type: 3}
       propertyPath: m_Name
       value: Iron Torch (1)
@@ -10394,6 +10706,38 @@ PrefabInstance:
     - target: {fileID: 2133857293477546590, guid: 086a4215ce14682448760417dd47aae1, type: 3}
       propertyPath: m_LocalScale.z
       value: 2.043
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Volume
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MaxDistance
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MinDistance
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3632896166226868927, guid: 086a4215ce14682448760417dd47aae1, type: 3}
       propertyPath: m_Name
@@ -11561,6 +11905,38 @@ PrefabInstance:
     - target: {fileID: 2133857293477546590, guid: 086a4215ce14682448760417dd47aae1, type: 3}
       propertyPath: m_LocalScale.z
       value: 2.043
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Volume
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MaxDistance
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MinDistance
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3632896166226868927, guid: 086a4215ce14682448760417dd47aae1, type: 3}
       propertyPath: m_Name
@@ -13932,6 +14308,38 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 2.043
       objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Volume
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MaxDistance
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MinDistance
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3632896166226868927, guid: 086a4215ce14682448760417dd47aae1, type: 3}
       propertyPath: m_Name
       value: Standing Lantern (16)
@@ -14382,7 +14790,7 @@ Light:
   serializedVersion: 12
   m_Type: 1
   m_Color: {r: 0.67, g: 0.81, b: 1, a: 1}
-  m_Intensity: 2
+  m_Intensity: 2.5
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -14862,6 +15270,38 @@ PrefabInstance:
     - target: {fileID: 2133857293477546590, guid: 086a4215ce14682448760417dd47aae1, type: 3}
       propertyPath: m_LocalScale.z
       value: 2.043
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Volume
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MaxDistance
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MinDistance
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3632896166226868927, guid: 086a4215ce14682448760417dd47aae1, type: 3}
       propertyPath: m_Name
@@ -17663,6 +18103,38 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 2.043
       objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Volume
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MaxDistance
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MinDistance
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3632896166226868927, guid: 086a4215ce14682448760417dd47aae1, type: 3}
       propertyPath: m_Name
       value: Standing Lantern (4)
@@ -18115,7 +18587,35 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: m_Volume
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
       propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: MaxDistance
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: MinDistance
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: m_PlayOnAwake
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7723334634370346217, guid: 88e493d018509634fac41cc28874905e, type: 3}
@@ -19162,6 +19662,88 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1915116022}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1111709739
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1111709743}
+  - component: {fileID: 1111709742}
+  - component: {fileID: 1111709741}
+  - component: {fileID: 1111709740}
+  m_Layer: 0
+  m_Name: Player Audio Listener
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!1818360609 &1111709740
+RotationConstraint:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1111709739}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Weight: 1
+  m_RotationAtRest: {x: -0, y: 237.99997, z: 0}
+  m_RotationOffset: {x: 0, y: 0, z: 0}
+  m_AffectRotationX: 0
+  m_AffectRotationY: 1
+  m_AffectRotationZ: 0
+  m_Active: 1
+  m_IsLocked: 1
+  m_Sources:
+  - sourceTransform: {fileID: 440449152}
+    weight: 1
+--- !u!1818360608 &1111709741
+PositionConstraint:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1111709739}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Weight: 1
+  m_TranslationAtRest: {x: 0.82, y: 21.805002, z: 2.37}
+  m_TranslationOffset: {x: 0, y: 1.45, z: 0}
+  m_AffectTranslationX: 1
+  m_AffectTranslationY: 1
+  m_AffectTranslationZ: 1
+  m_Active: 1
+  m_IsLocked: 1
+  m_Sources:
+  - sourceTransform: {fileID: 1650603968}
+    weight: 1
+--- !u!81 &1111709742
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1111709739}
+  m_Enabled: 1
+--- !u!4 &1111709743
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1111709739}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0.87461996, z: -0, w: 0.48480928}
+  m_LocalPosition: {x: 0.82, y: 21.805002, z: 2.37}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1116827738
 GameObject:
@@ -20339,6 +20921,38 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 2.043
       objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Volume
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MaxDistance
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MinDistance
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3632896166226868927, guid: 086a4215ce14682448760417dd47aae1, type: 3}
       propertyPath: m_Name
       value: Standing Lantern (5)
@@ -20719,6 +21333,38 @@ PrefabInstance:
     - target: {fileID: 2133857293477546590, guid: 086a4215ce14682448760417dd47aae1, type: 3}
       propertyPath: m_LocalScale.z
       value: 2.043
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Volume
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MaxDistance
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MinDistance
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3632896166226868927, guid: 086a4215ce14682448760417dd47aae1, type: 3}
       propertyPath: m_Name
@@ -21590,7 +22236,35 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: m_Volume
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
       propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: MaxDistance
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: MinDistance
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: m_PlayOnAwake
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7723334634370346217, guid: 88e493d018509634fac41cc28874905e, type: 3}
@@ -21737,6 +22411,38 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 2.043
       objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Volume
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MaxDistance
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MinDistance
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3632896166226868927, guid: 086a4215ce14682448760417dd47aae1, type: 3}
       propertyPath: m_Name
       value: Standing Lantern (9)
@@ -21820,7 +22526,35 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: m_Volume
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
       propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: MaxDistance
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: MinDistance
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: m_PlayOnAwake
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7723334634370346217, guid: 88e493d018509634fac41cc28874905e, type: 3}
@@ -22610,6 +23344,38 @@ PrefabInstance:
     - target: {fileID: 2133857293477546590, guid: 086a4215ce14682448760417dd47aae1, type: 3}
       propertyPath: m_LocalScale.z
       value: 2.043
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Volume
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MaxDistance
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MinDistance
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3632896166226868927, guid: 086a4215ce14682448760417dd47aae1, type: 3}
       propertyPath: m_Name
@@ -23949,6 +24715,38 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 2.043
       objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Volume
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MaxDistance
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MinDistance
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3632896166226868927, guid: 086a4215ce14682448760417dd47aae1, type: 3}
       propertyPath: m_Name
       value: Standing Lantern (7)
@@ -24343,6 +25141,38 @@ PrefabInstance:
     - target: {fileID: 2133857293477546590, guid: 086a4215ce14682448760417dd47aae1, type: 3}
       propertyPath: m_LocalScale.z
       value: 2.043
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Volume
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MaxDistance
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MinDistance
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3632896166226868927, guid: 086a4215ce14682448760417dd47aae1, type: 3}
       propertyPath: m_Name
@@ -25614,7 +26444,35 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: m_Volume
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
       propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: MaxDistance
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: MinDistance
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: m_PlayOnAwake
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7723334634370346217, guid: 88e493d018509634fac41cc28874905e, type: 3}
@@ -25735,6 +26593,38 @@ PrefabInstance:
     - target: {fileID: 1616197528752374433, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
       propertyPath: m_LocalScale.z
       value: 0.603666
+      objectReference: {fileID: 0}
+    - target: {fileID: 4124807308193411090, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 4124807308193411090, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
+      propertyPath: m_Volume
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4124807308193411090, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4124807308193411090, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
+      propertyPath: MaxDistance
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 4124807308193411090, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
+      propertyPath: MinDistance
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4124807308193411090, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4124807308193411090, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4124807308193411090, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6395225497255768773, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -26627,7 +27517,35 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: m_Volume
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
       propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: MaxDistance
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: MinDistance
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: m_PlayOnAwake
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7723334634370346217, guid: 88e493d018509634fac41cc28874905e, type: 3}
@@ -26790,7 +27708,35 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: m_Volume
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
       propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: MaxDistance
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: MinDistance
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: m_PlayOnAwake
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7723334634370346217, guid: 88e493d018509634fac41cc28874905e, type: 3}
@@ -28828,7 +29774,35 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: m_Volume
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
       propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: MaxDistance
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: MinDistance
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: m_PlayOnAwake
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7723334634370346217, guid: 88e493d018509634fac41cc28874905e, type: 3}
@@ -29286,6 +30260,38 @@ PrefabInstance:
     - target: {fileID: 2133857293477546590, guid: 086a4215ce14682448760417dd47aae1, type: 3}
       propertyPath: m_LocalScale.z
       value: 2.043
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Volume
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MaxDistance
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MinDistance
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3632896166226868927, guid: 086a4215ce14682448760417dd47aae1, type: 3}
       propertyPath: m_Name
@@ -30506,6 +31512,38 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 2.043
       objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Volume
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MaxDistance
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MinDistance
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3632896166226868927, guid: 086a4215ce14682448760417dd47aae1, type: 3}
       propertyPath: m_Name
       value: Standing Lantern (11)
@@ -30942,6 +31980,38 @@ PrefabInstance:
     - target: {fileID: 2133857293477546590, guid: 086a4215ce14682448760417dd47aae1, type: 3}
       propertyPath: m_LocalScale.z
       value: 2.043
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Volume
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MaxDistance
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MinDistance
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3632896166226868927, guid: 086a4215ce14682448760417dd47aae1, type: 3}
       propertyPath: m_Name
@@ -32263,6 +33333,38 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.603666
       objectReference: {fileID: 0}
+    - target: {fileID: 4124807308193411090, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 4124807308193411090, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
+      propertyPath: m_Volume
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4124807308193411090, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4124807308193411090, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
+      propertyPath: MaxDistance
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 4124807308193411090, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
+      propertyPath: MinDistance
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4124807308193411090, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4124807308193411090, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4124807308193411090, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6395225497255768773, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
       propertyPath: m_LocalPosition.x
       value: -40.469
@@ -32771,6 +33873,38 @@ PrefabInstance:
     - target: {fileID: 2133857293477546590, guid: 086a4215ce14682448760417dd47aae1, type: 3}
       propertyPath: m_LocalScale.z
       value: 2.043
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Volume
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MaxDistance
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MinDistance
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3632896166226868927, guid: 086a4215ce14682448760417dd47aae1, type: 3}
       propertyPath: m_Name
@@ -33868,6 +35002,38 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 2.043
       objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Volume
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MaxDistance
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MinDistance
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3632896166226868927, guid: 086a4215ce14682448760417dd47aae1, type: 3}
       propertyPath: m_Name
       value: Standing Lantern (22)
@@ -33941,6 +35107,38 @@ PrefabInstance:
     - target: {fileID: 2133857293477546590, guid: 086a4215ce14682448760417dd47aae1, type: 3}
       propertyPath: m_LocalScale.z
       value: 2.043
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Volume
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MaxDistance
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MinDistance
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3632896166226868927, guid: 086a4215ce14682448760417dd47aae1, type: 3}
       propertyPath: m_Name
@@ -34096,7 +35294,35 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: m_Volume
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
       propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: MaxDistance
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: MinDistance
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: m_PlayOnAwake
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7723334634370346217, guid: 88e493d018509634fac41cc28874905e, type: 3}
@@ -34180,6 +35406,38 @@ PrefabInstance:
     - target: {fileID: 2133857293477546590, guid: 086a4215ce14682448760417dd47aae1, type: 3}
       propertyPath: m_LocalScale.z
       value: 2.043
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Volume
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MaxDistance
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MinDistance
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3632896166226868927, guid: 086a4215ce14682448760417dd47aae1, type: 3}
       propertyPath: m_Name
@@ -34326,7 +35584,35 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: m_Volume
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
       propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: MaxDistance
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: MinDistance
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: m_PlayOnAwake
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7723334634370346217, guid: 88e493d018509634fac41cc28874905e, type: 3}
@@ -36658,7 +37944,35 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: m_Volume
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
       propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: MaxDistance
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: MinDistance
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: m_PlayOnAwake
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7723334634370346217, guid: 88e493d018509634fac41cc28874905e, type: 3}
@@ -38299,6 +39613,38 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1429341912}
     m_Modifications:
+    - target: {fileID: 1441059122920474747, guid: 1b8112a2f5e0aab409af943ef83e1d83, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 1441059122920474747, guid: 1b8112a2f5e0aab409af943ef83e1d83, type: 3}
+      propertyPath: m_Volume
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 1441059122920474747, guid: 1b8112a2f5e0aab409af943ef83e1d83, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1441059122920474747, guid: 1b8112a2f5e0aab409af943ef83e1d83, type: 3}
+      propertyPath: MaxDistance
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1441059122920474747, guid: 1b8112a2f5e0aab409af943ef83e1d83, type: 3}
+      propertyPath: MinDistance
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 1441059122920474747, guid: 1b8112a2f5e0aab409af943ef83e1d83, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1441059122920474747, guid: 1b8112a2f5e0aab409af943ef83e1d83, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1441059122920474747, guid: 1b8112a2f5e0aab409af943ef83e1d83, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2909507678376992260, guid: 1b8112a2f5e0aab409af943ef83e1d83, type: 3}
       propertyPath: m_Name
       value: Iron Torch (2)
@@ -39442,6 +40788,9 @@ PrefabInstance:
     - {fileID: -1774517254584320773, guid: f26165b00409f9343a96dbbc41b7780c, type: 3}
     - {fileID: -1724910895364568861, guid: f26165b00409f9343a96dbbc41b7780c, type: 3}
     - {fileID: -4398491414181671982, guid: f26165b00409f9343a96dbbc41b7780c, type: 3}
+    - {fileID: 7663044367480230897, guid: f26165b00409f9343a96dbbc41b7780c, type: 3}
+    - {fileID: 1511820423560019681, guid: f26165b00409f9343a96dbbc41b7780c, type: 3}
+    - {fileID: 7739791475988480911, guid: f26165b00409f9343a96dbbc41b7780c, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f26165b00409f9343a96dbbc41b7780c, type: 3}
@@ -40248,7 +41597,35 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: m_Volume
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
       propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: MaxDistance
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: MinDistance
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740369082587386923, guid: 88e493d018509634fac41cc28874905e, type: 3}
+      propertyPath: m_PlayOnAwake
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7723334634370346217, guid: 88e493d018509634fac41cc28874905e, type: 3}
@@ -40487,6 +41864,38 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1429341912}
     m_Modifications:
+    - target: {fileID: 1441059122920474747, guid: 1b8112a2f5e0aab409af943ef83e1d83, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 1441059122920474747, guid: 1b8112a2f5e0aab409af943ef83e1d83, type: 3}
+      propertyPath: m_Volume
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 1441059122920474747, guid: 1b8112a2f5e0aab409af943ef83e1d83, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1441059122920474747, guid: 1b8112a2f5e0aab409af943ef83e1d83, type: 3}
+      propertyPath: MaxDistance
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1441059122920474747, guid: 1b8112a2f5e0aab409af943ef83e1d83, type: 3}
+      propertyPath: MinDistance
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 1441059122920474747, guid: 1b8112a2f5e0aab409af943ef83e1d83, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1441059122920474747, guid: 1b8112a2f5e0aab409af943ef83e1d83, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1441059122920474747, guid: 1b8112a2f5e0aab409af943ef83e1d83, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2909507678376992260, guid: 1b8112a2f5e0aab409af943ef83e1d83, type: 3}
       propertyPath: m_Name
       value: Iron Torch
@@ -40976,6 +42385,38 @@ PrefabInstance:
     - target: {fileID: 1616197528752374433, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
       propertyPath: m_LocalScale.z
       value: 0.603666
+      objectReference: {fileID: 0}
+    - target: {fileID: 4124807308193411090, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 4124807308193411090, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
+      propertyPath: m_Volume
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4124807308193411090, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4124807308193411090, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
+      propertyPath: MaxDistance
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 4124807308193411090, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
+      propertyPath: MinDistance
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4124807308193411090, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4124807308193411090, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4124807308193411090, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6395225497255768773, guid: a5cf3d88fcf8b8d4f82e5eb80135fa8f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -42805,6 +44246,38 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 2.043
       objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: Priority
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Volume
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MaxDistance
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: MinDistance
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2567100721869827632, guid: 086a4215ce14682448760417dd47aae1, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3632896166226868927, guid: 086a4215ce14682448760417dd47aae1, type: 3}
       propertyPath: m_Name
       value: Standing Lantern
@@ -42951,3 +44424,4 @@ SceneRoots:
   - {fileID: 493747937}
   - {fileID: 1429341912}
   - {fileID: 1035690264}
+  - {fileID: 1111709743}
