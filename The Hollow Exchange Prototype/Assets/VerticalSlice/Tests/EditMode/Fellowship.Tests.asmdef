@@ -1,0 +1,8 @@
+{
+  "name": "Fellowship.Tests",
+  "rootNamespace": "Fellowship.VerticalSlice.Tests",
+  "references": ["Fellowship.Domain", "Fellowship.Content"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "autoReferenced": false
+}
