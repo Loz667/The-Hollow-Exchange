@@ -1,0 +1,372 @@
+fileFormatVersion: 2
+guid: 7962416c4e68e574a861ed1187770637
+ModelImporter:
+  serializedVersion: 19301
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_BoulderBricksWallARubble
+    second: {fileID: 2100000, guid: 7e9b92dbf02f5644cad038531b622465, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_BoulderBricksWallAStone
+    second: {fileID: 2100000, guid: 73dbf9405153eb54e91ffd15b21b847b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_BoulderCellDamageA
+    second: {fileID: 2100000, guid: 8be8f356f86d250459488402a41efb2a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_BoulderPolishedTile
+    second: {fileID: 2100000, guid: 8d3e43c1cf265834ebd36d37e0f455d1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_BoulderTrimA
+    second: {fileID: 2100000, guid: 58619fd6168fb4f4c825f12966184a7d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_BoulderTrimC
+    second: {fileID: 2100000, guid: b0756decfecdefd4f94594127ef25541, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_BoulderWallAHBottom
+    second: {fileID: 2100000, guid: 75dcc8fcd8ae38e45a375ee2711871c4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_BoulderWallARubble
+    second: {fileID: 2100000, guid: 0d7fbe582a23aed449bb689682163e0e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_BoulderWallAStone
+    second: {fileID: 2100000, guid: 6fbb753791939fe41bbdeee14e383e2f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_BoulderWallBRubble
+    second: {fileID: 2100000, guid: 96125e77dd4a70243947aca9bcb6bbf0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_BoulderWallC
+    second: {fileID: 2100000, guid: 2b336c3e78436a24b9b59dc229b29124, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_BoulderWallCHBottom
+    second: {fileID: 2100000, guid: 38cdacc86c7d1ff46b06621c631f9cca, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_BoulderWallCHTop
+    second: {fileID: 2100000, guid: b71f5392e7cf27c49bf711ef808788c1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_BoulderWallCPlaster
+    second: {fileID: 2100000, guid: bd6e248debdf75341aaf2c07b34554a9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_BoulderWallStone
+    second: {fileID: 2100000, guid: 77ea3581b00650644bc03cb97e29d49c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_DecalsAtlasA
+    second: {fileID: 2100000, guid: bac3cb9f3a5a4084f9dd5be6b357cf69, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_DetailsAtlasA
+    second: {fileID: 2100000, guid: 7aa04c0cfa839214fbd0c8bdcd6ccd27, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_FabricBurlapA
+    second: {fileID: 2100000, guid: 774af74cdd5637d428928bc535c62504, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_FabricTentBlackA
+    second: {fileID: 2100000, guid: 55ea1406e1701b54ea25d30822222531, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_FabricTentBrightM
+    second: {fileID: 2100000, guid: e18cfb050be9eff4db9300665de5191c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_FabricTentLBeigeA
+    second: {fileID: 2100000, guid: faafd39d0488f3940ada6719efd94a7f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_FabricTentRedA
+    second: {fileID: 2100000, guid: 88ba6be473d0a0a40b999326551de19e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_FabricTentYellowA
+    second: {fileID: 2100000, guid: a68f5bceb58205b4aaeedd1cbba11b6d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_FlagsBannersA
+    second: {fileID: 2100000, guid: 529823b787a71b645a9761d2a6c0663b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_FlagsBannersB
+    second: {fileID: 2100000, guid: 03835d1055f05304abea5fa0f1b0af14, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_FlagsBannersC
+    second: {fileID: 2100000, guid: e143f7ecc9a303f4fab62710c312058d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_FloorSquareStone
+    second: {fileID: 2100000, guid: 13f9dac570d0c5f48a1fe29addd86924, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_FurBoarA
+    second: {fileID: 2100000, guid: c1ede4b103dc68d4e912087a0052d9fa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_FurCow
+    second: {fileID: 2100000, guid: 6780f35c5803bce48a3ac2a645c88a55, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_FurDeerB
+    second: {fileID: 2100000, guid: d308c5b00a5ae53429d1d516df2b98bb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_GlassDirtM
+    second: {fileID: 2100000, guid: f85aa46798f417244b30930ce8c8f9f9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_GrassAtlasMedieval
+    second: {fileID: 2100000, guid: f93910d48891ff24d897336af687c011, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_GroundDryGrassA
+    second: {fileID: 2100000, guid: e3afb3d8338f1034bb882d588b348cb7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_JugsTrim
+    second: {fileID: 2100000, guid: 46806b0029b3dfd418caa85945b7fe67, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_LeatherWornTA
+    second: {fileID: 2100000, guid: c6ca9a127269c86468ef3e199f7558ca, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_MetalBrassWorn
+    second: {fileID: 2100000, guid: 43f0f6e6440a5ea4eb07319810df676f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_MetalForgedA
+    second: {fileID: 2100000, guid: 6a5e652b59298914ea035dc3cc27784a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_MetalForgedDarkA
+    second: {fileID: 2100000, guid: 13dedae2e2a57fe4e8651f5722404fcc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_MetalPolishedWorn
+    second: {fileID: 2100000, guid: 2513dc6fd1db7944eb7825d98e8be613, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_MetalRustM
+    second: {fileID: 2100000, guid: a0e70c1e7e2dacf459ca64d639845cc1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_PropStuff
+    second: {fileID: 2100000, guid: 49745959df60d374eaeeb749ab5bb217, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_RopesTrimM
+    second: {fileID: 2100000, guid: 1bc61f360c2c4f14f9fa1f12f87c1b9f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_Wicker
+    second: {fileID: 2100000, guid: b7fe0838c6723744299763f6c18e56c6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_WoodBarkWorn
+    second: {fileID: 2100000, guid: f690c1aba34ef35468541e944aadc41d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_WoodBrightOldA
+    second: {fileID: 2100000, guid: be7ac36f877a3204ea420adff42d660f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_WoodBrownOld
+    second: {fileID: 2100000, guid: 4be90793487444e42a9c26fbff0d4db1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_WoodBrownOldA
+    second: {fileID: 2100000, guid: f2a074ae5e9d4974894791ce9e439ad9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_WoodBrownOldB
+    second: {fileID: 2100000, guid: 012d4cb1d80138240ab6a688b2eb84fd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_WoodChippedM
+    second: {fileID: 2100000, guid: 9b8f5a9841c1fcf4a97a55e461b15983, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_WoodDamageA
+    second: {fileID: 2100000, guid: b018449a39c0f2c4ebbca26f3db66e75, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_WoodGrayBrightOldA
+    second: {fileID: 2100000, guid: 11f0bffb76ce38c4aacbf04727378315, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_WoodGrayOldA
+    second: {fileID: 2100000, guid: 54cdca71e712b1641837b6fa57dc3c25, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_WoodHeartwoodAtlasJ
+    second: {fileID: 2100000, guid: 1218d9570eb001946bcf204250338deb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_WoodPolishedA
+    second: {fileID: 2100000, guid: f76ebdeffd1390d4b92dd1158f4d04f8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KB3D_MDV_WoodWornA
+    second: {fileID: 2100000, guid: dcc4b52b6b54d9a4a8cbbef4a7745fce, type: 2}
+  materials:
+    materialImportMode: 1
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    motionNodeName: 
+    rigImportErrors: 
+    rigImportWarnings: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 1
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
