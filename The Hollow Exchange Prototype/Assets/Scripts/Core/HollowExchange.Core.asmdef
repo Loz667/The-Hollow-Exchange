@@ -1,0 +1,1 @@
+{ "name": "HollowExchange.Core", "rootNamespace": "HollowExchange.Core", "references": [ "HollowExchange.Data" ], "autoReferenced": false }

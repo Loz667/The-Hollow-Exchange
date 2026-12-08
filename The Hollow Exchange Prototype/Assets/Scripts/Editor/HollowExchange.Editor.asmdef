@@ -1,0 +1,7 @@
+{
+  "name": "HollowExchange.Editor",
+  "rootNamespace": "HollowExchange.EditorTools",
+  "references": [ "HollowExchange.Data", "HollowExchange.Core" ],
+  "includePlatforms": [ "Editor" ],
+  "autoReferenced": false
+}
