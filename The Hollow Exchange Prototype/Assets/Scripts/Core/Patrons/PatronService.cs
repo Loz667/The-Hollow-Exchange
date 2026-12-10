@@ -9,9 +9,10 @@ namespace HollowExchange.Core
     /// repeat) and generates the encounter (EvidenceGeneration stream) for the run's current night. A night is only
     /// generated once, so re-entering NightStart on the same night keeps the same patron. Plain C#.
     /// </summary>
-    public sealed class PatronService
+    public sealed class PatronService : IDisposable
     {
         readonly RunState state;
+        readonly GameStateMachine stateMachine;
         readonly List<PatronTemplate> pool;
         readonly List<PatronInstance> arrivals = new List<PatronInstance>();
 
@@ -23,10 +24,16 @@ namespace HollowExchange.Core
         public PatronService(RunState state, GameStateMachine stateMachine, IEnumerable<PatronTemplate> pool = null)
         {
             this.state = state ?? throw new ArgumentNullException(nameof(state));
-            if (stateMachine == null) throw new ArgumentNullException(nameof(stateMachine));
+            this.stateMachine = stateMachine ?? throw new ArgumentNullException(nameof(stateMachine));
 
             this.pool = new List<PatronTemplate>(pool ?? state.Definition.InitialPatronPool);
             stateMachine.OnStateChanged += HandleStateChanged;
+        }
+
+        /// <summary>Stops listening to the state machine, so a finished run brings no more patrons.</summary>
+        public void Dispose()
+        {
+            stateMachine.OnStateChanged -= HandleStateChanged;
         }
 
         /// <summary>Tonight's encounter, or null before the first night (or if the pool has no usable patron).</summary>

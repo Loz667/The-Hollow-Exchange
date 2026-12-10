@@ -129,6 +129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 738051072}
   - component: {fileID: 738051071}
+  - component: {fileID: 738051073}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -148,6 +149,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00f6008a09c505b49a8dbbf41f3e510f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: HollowExchange.Core::HollowExchange.Core.GameManager
+  runDefinition: {fileID: 0}
+  logStateChanges: 1
 --- !u!4 &738051072
 Transform:
   m_ObjectHideFlags: 0
@@ -163,6 +166,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &738051073
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 738051070}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975ced0b6d12a794d9fe3a0b19daafd9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HollowExchange.Debug::HollowExchange.DebugHarness.DebugHarnessPanel
+  visible: 1
 --- !u!1 &1888638471
 GameObject:
   m_ObjectHideFlags: 0

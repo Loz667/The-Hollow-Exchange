@@ -14,7 +14,7 @@ namespace HollowExchange.Core
     /// Random draws, in order: how many extras (1 to all of them), a partial shuffle to pick which, then one
     /// multiplier per stocked item (base first, then extras in roster order).
     /// </summary>
-    public sealed class Supplier
+    public sealed class Supplier : IDisposable
     {
         readonly struct Entry
         {
@@ -31,6 +31,7 @@ namespace HollowExchange.Core
         readonly RunState state;
         readonly Economy economy;
         readonly Inventory inventory;
+        readonly GameStateMachine stateMachine;
         readonly List<Entry> stock = new List<Entry>();
 
         /// <summary>Raised after the stock changes.</summary>
@@ -41,9 +42,15 @@ namespace HollowExchange.Core
             this.state = state ?? throw new ArgumentNullException(nameof(state));
             this.economy = economy ?? throw new ArgumentNullException(nameof(economy));
             this.inventory = inventory ?? throw new ArgumentNullException(nameof(inventory));
-            if (stateMachine == null) throw new ArgumentNullException(nameof(stateMachine));
+            this.stateMachine = stateMachine ?? throw new ArgumentNullException(nameof(stateMachine));
 
             stateMachine.OnStateChanged += HandleStateChanged;
+        }
+
+        /// <summary>Stops listening to the state machine, so a finished run's supplier no longer restocks.</summary>
+        public void Dispose()
+        {
+            stateMachine.OnStateChanged -= HandleStateChanged;
         }
 
         /// <summary>Tonight's stock with current prices: the base ingredient first, then the extras in roster order. Empty before the first night.</summary>

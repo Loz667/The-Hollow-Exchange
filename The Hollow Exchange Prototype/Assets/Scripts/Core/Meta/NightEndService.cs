@@ -13,9 +13,10 @@ namespace HollowExchange.Core
     /// recorded in the profile, which is saved, and OnRunEnded is raised. The flow then moves to NightStart or RunEnd.
     /// Plain C#.
     /// </summary>
-    public sealed class NightEndService
+    public sealed class NightEndService : IDisposable
     {
         readonly RunState state;
+        readonly GameStateMachine stateMachine;
         readonly Economy economy;
         readonly Inventory inventory;
         readonly KnowledgeLedger ledger;
@@ -35,9 +36,15 @@ namespace HollowExchange.Core
             this.inventory = inventory ?? throw new ArgumentNullException(nameof(inventory));
             this.ledger = ledger ?? throw new ArgumentNullException(nameof(ledger));
             this.profiles = profiles ?? throw new ArgumentNullException(nameof(profiles));
-            if (stateMachine == null) throw new ArgumentNullException(nameof(stateMachine));
+            this.stateMachine = stateMachine ?? throw new ArgumentNullException(nameof(stateMachine));
 
             stateMachine.OnStateChanged += HandleStateChanged;
+        }
+
+        /// <summary>Stops listening to the state machine, so a finished run's night end no longer runs.</summary>
+        public void Dispose()
+        {
+            stateMachine.OnStateChanged -= HandleStateChanged;
         }
 
         /// <summary>The outcome of the latest night end. Ongoing before the first one.</summary>

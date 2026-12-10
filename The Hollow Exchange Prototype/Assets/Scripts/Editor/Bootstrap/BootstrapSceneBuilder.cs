@@ -3,10 +3,11 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using HollowExchange.Core;
+using HollowExchange.DebugHarness;
 
 namespace HollowExchange.EditorTools
 {
-    /// <summary>Creates the empty bootstrap scene and the project folders.</summary>
+    /// <summary>Creates the bootstrap scene (GameManager plus the debug harness) and the project folders.</summary>
     public static class BootstrapSceneBuilder
     {
         const string ScenePath = "Assets/Scenes/Bootstrap.unity";
@@ -22,11 +23,39 @@ namespace HollowExchange.EditorTools
             var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
             var go = new GameObject("GameManager");
             go.AddComponent<GameManager>();
+            go.AddComponent<DebugHarnessPanel>();
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             AddToBuildSettings(ScenePath);
             AssetDatabase.Refresh();
             Debug.Log("[HollowExchange] Bootstrap scene created at " + ScenePath);
+        }
+
+        /// <summary>Adds the debug harness to the existing bootstrap scene's GameManager, keeping everything else.</summary>
+        [MenuItem("Hollow Exchange/Phase 11/Add Debug Harness To Bootstrap Scene")]
+        public static void AddHarness()
+        {
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+
+            var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            var manager = Object.FindFirstObjectByType<GameManager>();
+            if (manager == null)
+            {
+                Debug.LogWarning("[HollowExchange] No GameManager in " + ScenePath + ". Use Create Bootstrap Scene.");
+                return;
+            }
+
+            if (manager.GetComponent<DebugHarnessPanel>() == null)
+            {
+                manager.gameObject.AddComponent<DebugHarnessPanel>();
+                EditorSceneManager.MarkSceneDirty(scene);
+                EditorSceneManager.SaveScene(scene);
+                Debug.Log("[HollowExchange] Debug harness added to " + ScenePath);
+            }
+            else
+            {
+                Debug.Log("[HollowExchange] " + ScenePath + " already has the debug harness.");
+            }
         }
 
         static void AddToBuildSettings(string path)

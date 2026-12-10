@@ -13,11 +13,12 @@ namespace HollowExchange.Core
     /// Draws: a partial Fisher-Yates shuffle, NextInt(i, eligible) for i = 0 .. offered - 1, where offered is
     /// min(BoonChoicesPerPick, eligible). The offer is then listed in pool order.
     /// </summary>
-    public sealed class BoonService
+    public sealed class BoonService : IDisposable
     {
         static readonly BoonDefinition[] NoBoons = new BoonDefinition[0];
 
         readonly RunState state;
+        readonly GameStateMachine stateMachine;
         readonly Economy economy;
         readonly Inventory inventory;
         readonly List<BoonDefinition> pool;
@@ -38,10 +39,16 @@ namespace HollowExchange.Core
             this.state = state ?? throw new ArgumentNullException(nameof(state));
             this.economy = economy ?? throw new ArgumentNullException(nameof(economy));
             this.inventory = inventory ?? throw new ArgumentNullException(nameof(inventory));
-            if (stateMachine == null) throw new ArgumentNullException(nameof(stateMachine));
+            this.stateMachine = stateMachine ?? throw new ArgumentNullException(nameof(stateMachine));
 
             this.pool = new List<BoonDefinition>(pool ?? state.Definition.InitialBoonPool);
             stateMachine.OnStateChanged += HandleStateChanged;
+        }
+
+        /// <summary>Stops listening to the state machine, so a finished run makes no more offers.</summary>
+        public void Dispose()
+        {
+            stateMachine.OnStateChanged -= HandleStateChanged;
         }
 
         /// <summary>The boons that can be offered.</summary>
