@@ -8,6 +8,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Shop.unity
     guid: c5a1408a0cb136747b6cdb6a875ac18b
+    path: Assets/Scenes/MaraInvestigationTest.unity
+    guid: 4a9568df5f989b34192df3ed6d53e94b
   - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
