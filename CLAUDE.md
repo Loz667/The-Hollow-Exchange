@@ -25,11 +25,12 @@ The Hollow Exchange is a roguelite shop game: a shopkeeper investigates each pat
 | 3 | State machine | 89 | Verified |
 | 4 | Inventory, economy, rotating supplier | 131 | Verified |
 | 5 | Knowledge ledger | 156 | Verified |
-| 6 to 16 | See the build prompt | | Not started |
+| 6 | Crafting | 189 | Verified |
+| 7 to 16 | See the build prompt | | Not started |
 
 Next steps, in order:
 
-1. Start Phase 6 (crafting).
+1. Start Phase 7 (patron and encounter generation). Ask the Phase 7 open question first.
 
 Update this table whenever a phase is verified.
 
@@ -56,6 +57,7 @@ Unity must be CLOSED first: batch mode cannot open a project that is already ope
 - `RunState.Gold` is the single source of truth for gold and `Economy` is its only writer. `NightIndex` (0-based) is also the patron index.
 - State machine: Crafting can go back to Investigating. RunEnd is reachable only from NightEnd. Requesting a transition inside an `OnStateChanged` handler throws.
 - Knowledge ledger: one per run, never reset between patrons. Evidence is passed as `EvidenceDefinition`, not an Id string. ProposeInsight accepts only collected evidence (otherwise `InvalidEvidence`), allows extra clues, and unlocks the first not-yet-known insight in `RunDefinition.Insights` order that is satisfied. Unlocking confirms every collected (and later collected) evidence carrying any tag from that insight's rules. Recognised insights (from the profile, Phase 10) are passed to the constructor and only confirm evidence; they never unlock insights or recipes.
+- Crafting: `Crafter` checks in order recipe in run, unlocked, selection, inventory; it consumes only when every check passes. The selection must be exactly the recipe's ingredients and counts (any order); `IsAcceptableSelection` is the marked substitution extension point. Stats are summed per ingredient times count and capped 0 to 100. No game-state gate: the UI decides when crafting is offered. The Crafter does not hold crafted items.
 - Supplier: restocks itself on entering NightStart. Base ingredient always stocked, plus 1 to all of the others (seeded), in roster order. Multipliers 80/100/120 percent. Stock quantity is unlimited. The discount is applied when a price is read, with whole-number maths and halves rounding up.
 
 ## Open questions (ask the user before the phase that needs them)
@@ -92,7 +94,7 @@ Assets/Scripts/
     Economy/               Economy, GoldTransaction
     Supplier/              Supplier, SupplierOffer, SupplierPricing
     Knowledge/             KnowledgeLedger, EvidenceState, EvidenceCollectOutcome, InsightProposalOutcome, InsightProposalResult
-    Crafting/              Phase 6
+    Crafting/              Crafter, CraftedItem, CraftResult, CraftFailure, RecipeStatus, RecipeAvailability, CostPreview, CostPreviewLine
     Patrons/               Phase 7
     Descent/               Phase 8 (descent simulator, Raven Report)
     Boons/                 Phase 9
@@ -114,6 +116,7 @@ Assets/Tests/EditMode/     HollowExchange.Tests.asmdef
   Economy/                 EconomyTests
   Supplier/                SupplierTests, SupplierPricingTests
   Knowledge/               KnowledgeLedgerTests
+  Crafting/                CrafterTests, CraftedItemTests
 ```
 
 ### Moving files safely
