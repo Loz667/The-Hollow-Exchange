@@ -99,6 +99,10 @@ namespace HollowExchange.EditorTools
             c.Resonance.Setup("resonance", "Resonance", "Signs of vibration and shaking.");
             c.Blue.Setup("blue", "Blue", "A blue mineral trace.");
             c.Reactive.Setup("reactive", "Reactive", "Gear that reacts with the Hollow's minerals.");
+            c.Chemical.SetColor(new Color(0.55f, 0.8f, 0.25f));
+            c.Resonance.SetColor(new Color(0.75f, 0.45f, 0.9f));
+            c.Blue.SetColor(new Color(0.25f, 0.5f, 0.95f));
+            c.Reactive.SetColor(new Color(1f, 0.55f, 0.15f));
 
             c.Iron.Setup("iron", "Iron", 10, Stats(40, 0, 0));
             c.Leather.Setup("leather", "Leather", 5, Stats(20, 10, 0));

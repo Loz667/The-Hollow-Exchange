@@ -15,3 +15,4 @@ MonoBehaviour:
   id: resonance
   displayName: Resonance
   description: Signs of vibration and shaking.
+  color: {r: 0.75, g: 0.45, b: 0.9, a: 1}

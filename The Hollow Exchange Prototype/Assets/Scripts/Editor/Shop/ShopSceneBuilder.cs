@@ -32,11 +32,13 @@ namespace HollowExchange.EditorTools
 
             BuildRoom();
             var game = BuildGameManager();
-            BuildStations(game, out var counter, out var notebookDesk);
+            var stations = BuildStations(game);
             var player = BuildPlayer();
             var camera = BuildCamera(player.transform);
             Wire(player, camera, game);
-            BuildInvestigation(game, counter, notebookDesk, player, camera);
+            var ui = new GameObject("Shop UI");
+            BuildInvestigation(game, stations, ui, player, camera);
+            BuildNightLoop(game, stations, ui, player);
             BuildLight();
 
             EditorSceneManager.SaveScene(scene, ScenePath);
@@ -58,35 +60,38 @@ namespace HollowExchange.EditorTools
 
         // ---------- stations ----------
 
-        static void BuildStations(GameManager game, out Station counter, out Station notebookDesk)
+        static Station[] BuildStations(GameManager game)
         {
             var parent = new GameObject("Stations").transform;
 
             // The talking point sits left of centre; the patron's gear (and its clues) is on the right end.
-            counter = AddStation(parent, game, StationKind.Counter, "Counter", "Talk to patron",
+            var counter = AddStation(parent, game, StationKind.Counter, "Counter", "Talk to patron",
                 "talk to the patron here.", new Vector3(0f, 0.5f, -1.5f), new Vector3(3f, 1f, 0.8f),
                 Mat("Counter", new Color(0.55f, 0.35f, 0.2f)), new Vector3(-0.6f, 0f, 0f));
-            notebookDesk = AddStation(parent, game, StationKind.NotebookDesk, "Notebook Desk", "Open notebook",
-                "the notebook panel arrives in Phase 14.", new Vector3(-3.5f, 0.4f, 1f), new Vector3(1.6f, 0.8f, 1f),
+            var notebookDesk = AddStation(parent, game, StationKind.NotebookDesk, "Notebook Desk", "Open notebook",
+                "the notebook is here.", new Vector3(-3.5f, 0.4f, 1f), new Vector3(1.6f, 0.8f, 1f),
                 Mat("NotebookDesk", new Color(0.25f, 0.4f, 0.7f)));
-            AddStation(parent, game, StationKind.CraftingBench, "Crafting Bench", "Use crafting bench",
-                "crafting arrives in Phase 15.", new Vector3(2.5f, 0.5f, 2.5f), new Vector3(2.4f, 1f, 1.2f),
+            var bench = AddStation(parent, game, StationKind.CraftingBench, "Crafting Bench", "Use crafting bench",
+                "the bench is here.", new Vector3(2.5f, 0.5f, 2.5f), new Vector3(2.4f, 1f, 1.2f),
                 Mat("CraftingBench", new Color(0.35f, 0.22f, 0.12f)));
-            AddStation(parent, game, StationKind.SupplierShelf, "Supplier Shelf", "Browse supplier",
-                "the supplier's stock arrives in Phase 15.", new Vector3(5.4f, 1.2f, -1f), new Vector3(0.8f, 2.4f, 3f),
+            var shelf = AddStation(parent, game, StationKind.SupplierShelf, "Supplier Shelf", "Browse supplier",
+                "the supplier's stock is here.", new Vector3(5.4f, 1.2f, -1f), new Vector3(0.8f, 2.4f, 3f),
                 Mat("SupplierShelf", new Color(0.3f, 0.55f, 0.3f)));
-            AddStation(parent, game, StationKind.Door, "Door", "Send patron",
-                "sending patrons arrives in Phase 15.", new Vector3(-4.5f, 1.1f, 4.95f), new Vector3(1.2f, 2.2f, 0.15f),
+            var door = AddStation(parent, game, StationKind.Door, "Door", "Send patron",
+                "the patron leaves from here.", new Vector3(-4.5f, 1.1f, 4.95f), new Vector3(1.2f, 2.2f, 0.15f),
                 Mat("Door", new Color(0.45f, 0.2f, 0.15f)));
-            var window = AddStation(parent, game, StationKind.RavenWindow, "Raven Window", "Read the raven's report",
-                "the raven arrives in Phase 15.", new Vector3(-1f, 2f, 4.95f), new Vector3(1.6f, 1.2f, 0.1f),
+            var window = AddStation(parent, game, StationKind.RavenWindow, "Raven Window", "Visit the raven",
+                "the raven lands here.", new Vector3(-1f, 2f, 4.95f), new Vector3(1.6f, 1.2f, 0.1f),
                 Mat("RavenWindow", new Color(0.6f, 0.8f, 0.9f)));
             Block("Perch", window.transform.parent, new Vector3(-1f, 1.3f, 4.6f), new Vector3(1.4f, 0.1f, 0.3f),
                 Mat("Perch", new Color(0.1f, 0.1f, 0.1f)));
-            AddStation(parent, game, StationKind.LedgerDesk, "Ledger Desk", "Open ledger",
-                "the ledger (hub, rent and run end) arrives in Phase 16.", new Vector3(-4.5f, 0.5f, -2.5f),
+            var ledger = AddStation(parent, game, StationKind.LedgerDesk, "Ledger Desk", "Open ledger",
+                "the hub and the run's end arrive here in Phase 16.", new Vector3(-4.5f, 0.5f, -2.5f),
                 new Vector3(1.4f, 1f, 1.2f), Mat("LedgerDesk", new Color(0.8f, 0.65f, 0.2f)));
+            return new[] { counter, notebookDesk, bench, shelf, door, window, ledger };
         }
+
+        static Station Find(Station[] stations, StationKind kind) => stations.First(s => s.Kind == kind);
 
         static Station AddStation(Transform parent, GameManager game, StationKind kind, string name, string prompt,
             string message, Vector3 position, Vector3 size, Material material, Vector3 interactionOffset = default)
@@ -100,18 +105,13 @@ namespace HollowExchange.EditorTools
 
         // ---------- investigation (Phase 14) ----------
 
-        static void BuildInvestigation(GameManager game, Station counter, Station notebookDesk, GameObject player, Camera camera)
+        static void BuildInvestigation(GameManager game, Station[] stations, GameObject ui, GameObject player, Camera camera)
         {
-            var talk = counter.gameObject.AddComponent<TalkToPatronAction>();
+            var talk = Find(stations, StationKind.Counter).gameObject.AddComponent<TalkToPatronAction>();
             SetField(talk, "game", game);
 
-            var ui = new GameObject("Shop UI");
-            var notebook = ui.AddComponent<NotebookPanel>();
-            SetField(notebook, "game", game);
-            SetField(notebook, "mover", player.GetComponent<PlayerMover>());
-            SetField(notebook, "input", player.GetComponent<ShopInput>());
-            var open = notebookDesk.gameObject.AddComponent<OpenNotebookAction>();
-            SetField(open, "panel", notebook);
+            var notebook = AddPanel<NotebookPanel>(ui, game, player);
+            OpenWith(Find(stations, StationKind.NotebookDesk), notebook);
 
             var hud = camera.gameObject.AddComponent<ShopHud>();
             SetField(hud, "game", game);
@@ -133,6 +133,63 @@ namespace HollowExchange.EditorTools
             var patron = presenter.AddComponent<PatronPresenter>();
             SetField(patron, "game", game);
             SetField(patron, "patron", capsule.transform);
+        }
+
+        // ---------- crafting, sending, report, boon and night end (Phase 15) ----------
+
+        static void BuildNightLoop(GameManager game, Station[] stations, GameObject ui, GameObject player)
+        {
+            OpenWith(Find(stations, StationKind.SupplierShelf), AddPanel<SupplierPanel>(ui, game, player));
+            OpenWith(Find(stations, StationKind.CraftingBench), AddPanel<BenchPanel>(ui, game, player));
+            OpenWith(Find(stations, StationKind.LedgerDesk), AddPanel<NightEndPanel>(ui, game, player));
+
+            var send = Find(stations, StationKind.Door).gameObject.AddComponent<SendPatronAction>();
+            SetField(send, "game", game);
+
+            var item = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            item.name = "Crafted Item";
+            Object.DestroyImmediate(item.GetComponent<BoxCollider>());
+            item.transform.position = new Vector3(2.5f, 1.2f, 2.5f);
+            item.transform.localScale = new Vector3(0.6f, 0.35f, 0.4f);
+            item.GetComponent<Renderer>().sharedMaterial = Mat("CraftedItem", Color.white);
+            var display = new GameObject("Crafted Item Display").AddComponent<CraftedItemDisplay>();
+            item.transform.SetParent(display.transform, true);
+            SetField(display, "game", game);
+            SetField(display, "item", item.transform);
+
+            var raven = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            raven.name = "Raven";
+            Object.DestroyImmediate(raven.GetComponent<BoxCollider>());
+            raven.transform.position = new Vector3(-1f, 1.48f, 4.6f);
+            raven.transform.localScale = Vector3.one * 0.25f;
+            raven.GetComponent<Renderer>().sharedMaterial = Mat("Raven", new Color(0.08f, 0.08f, 0.1f));
+            var ravenPresenter = new GameObject("Raven Presenter").AddComponent<RavenPresenter>();
+            raven.transform.SetParent(ravenPresenter.transform, true);
+            SetField(ravenPresenter, "game", game);
+            SetField(ravenPresenter, "raven", raven.transform);
+
+            var boons = AddPanel<BoonPanel>(ui, game, player);
+            var report = AddPanel<ReportPanel>(ui, game, player);
+            SetField(report, "boonPanel", boons);
+            var window = Find(stations, StationKind.RavenWindow).gameObject.AddComponent<RavenWindowAction>();
+            SetField(window, "raven", ravenPresenter);
+            SetField(window, "report", report);
+            SetField(window, "boons", boons);
+        }
+
+        static T AddPanel<T>(GameObject ui, GameManager game, GameObject player) where T : ShopPanel
+        {
+            var panel = ui.AddComponent<T>();
+            SetField(panel, "game", game);
+            SetField(panel, "mover", player.GetComponent<PlayerMover>());
+            SetField(panel, "input", player.GetComponent<ShopInput>());
+            return panel;
+        }
+
+        static void OpenWith(Station station, ShopPanel panel)
+        {
+            var open = station.gameObject.AddComponent<OpenPanelAction>();
+            SetField(open, "panel", panel);
         }
 
         // ---------- player, camera, light, game ----------

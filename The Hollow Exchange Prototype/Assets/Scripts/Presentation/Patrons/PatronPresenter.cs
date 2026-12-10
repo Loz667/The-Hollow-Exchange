@@ -20,6 +20,9 @@ namespace HollowExchange.Presentation
         ShopInvestigation investigation;
         Encounter shown;
         float walkStarted;
+        bool wasPresent;
+        float leaveStarted = float.NegativeInfinity;
+        Vector3 leaveFrom;
 
         void Awake()
         {
@@ -40,12 +43,26 @@ namespace HollowExchange.Presentation
             }
 
             bool present = investigation.IsPatronPresent;
-            patron.gameObject.SetActive(present);
-            if (!present) return;
+            if (wasPresent && !present && game.Session != null && game.Session.CurrentState == GameState.RavenReport)
+            {
+                leaveStarted = Time.time;
+                leaveFrom = patron.position;
+            }
+            wasPresent = present;
 
-            float t = walkSeconds <= 0f ? 1f : Mathf.Clamp01((Time.time - walkStarted) / walkSeconds);
-            patron.position = Vector3.Lerp(doorPoint, standPoint, Mathf.SmoothStep(0f, 1f, t));
-            Vector3 heading = standPoint - doorPoint;
+            float leaving = walkSeconds <= 0f ? 1f : (Time.time - leaveStarted) / (walkSeconds * 0.6f);
+            bool walkingOut = !present && leaving < 1f;
+            patron.gameObject.SetActive(present || walkingOut);
+
+            if (walkingOut) Walk(leaveFrom, doorPoint, leaving);
+            else if (present) Walk(doorPoint, standPoint, walkSeconds <= 0f ? 1f : (Time.time - walkStarted) / walkSeconds);
+        }
+
+        void Walk(Vector3 from, Vector3 to, float progress)
+        {
+            float t = Mathf.Clamp01(progress);
+            patron.position = Vector3.Lerp(from, to, Mathf.SmoothStep(0f, 1f, t));
+            Vector3 heading = to - from;
             heading.y = 0f;
             if (t < 1f && heading.sqrMagnitude > 0.001f) patron.rotation = Quaternion.LookRotation(heading);
         }
@@ -61,7 +78,7 @@ namespace HollowExchange.Presentation
             float y = Screen.height - screen.y;
             GUI.Label(new Rect(screen.x - 100f, y - 12f, 200f, 24f), template.DisplayName + " the " + template.Archetype, nameStyle);
 
-            if (game.Session.CurrentState != GameState.NightStart) return;
+            if (game.Session == null || game.Session.CurrentState != GameState.NightStart) return;
             var bubble = new GUIStyle(GUI.skin.box) { wordWrap = true, alignment = TextAnchor.MiddleCenter };
             GUI.Box(new Rect(screen.x - 150f, y - 70f, 300f, 52f), "\"" + template.ProblemText + "\"", bubble);
         }

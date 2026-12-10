@@ -6,79 +6,32 @@ using HollowExchange.Data;
 namespace HollowExchange.Presentation
 {
     /// <summary>
-    /// The notebook (IMGUI): every clue collected this run with its state (Suspected or Confirmed) and a tick box,
-    /// a Propose Insight button with the result message, and the insights and recipes found so far. It calls the
-    /// ledger's public API only. While open the player cannot move and Esc closes it.
+    /// The notebook: every clue collected this run with its state (Suspected or Confirmed) and a tick box, a Propose
+    /// Insight button with the result message, and the insights found so far. It calls the ledger's public API only.
     /// </summary>
-    public sealed class NotebookPanel : MonoBehaviour
+    public sealed class NotebookPanel : ShopPanel
     {
-        const float Width = 460f;
-
-        [SerializeField] GameManager game;
-        [SerializeField] PlayerMover mover;
-        [SerializeField] ShopInput input;
-
         readonly HashSet<EvidenceDefinition> ticked = new HashSet<EvidenceDefinition>();
         RunSession session;
-        string result = string.Empty;
-        Vector2 scroll;
 
-        public bool IsOpen { get; private set; }
+        protected override string Title => "Notebook";
 
-        /// <summary>True while a run is in progress, so there is a notebook to read.</summary>
-        public bool HasRun => game != null && game.Session != null;
-
-        void Awake()
+        protected override void Update()
         {
-            if (game == null) game = FindFirstObjectByType<GameManager>();
-            if (mover == null) mover = FindFirstObjectByType<PlayerMover>();
-            if (input == null) input = FindFirstObjectByType<ShopInput>();
+            if (Session != session)
+            {
+                session = Session;
+                ticked.Clear();
+                Message = string.Empty;
+            }
+            base.Update();
         }
 
-        public void Toggle()
+        protected override void DrawContents()
         {
-            if (IsOpen) Close();
-            else Open();
-        }
-
-        public void Open()
-        {
-            if (!HasRun) return;
-            IsOpen = true;
-            if (mover != null) mover.enabled = false;
-            if (input != null) input.SetModal(this, Close);
-        }
-
-        public void Close()
-        {
-            IsOpen = false;
-            if (mover != null) mover.enabled = true;
-            if (input != null) input.ClearModal(this);
-        }
-
-        void Update()
-        {
-            if (game == null || game.Session == session) return;
-            session = game.Session;
-            ticked.Clear();
-            result = string.Empty;
-            if (IsOpen && session == null) Close();
-        }
-
-        void OnGUI()
-        {
-            if (!IsOpen || session == null) return;
-
-            var area = new Rect(Screen.width - Width - 16f, 70f, Width, Mathf.Min(560f, Screen.height - 160f));
-            GUILayout.BeginArea(area, GUI.skin.box);
-            var title = new GUIStyle(GUI.skin.label) { fontStyle = FontStyle.Bold, fontSize = 15 };
-            var wrap = new GUIStyle(GUI.skin.label) { wordWrap = true };
-            GUILayout.Label("Notebook", title);
-
-            scroll = GUILayout.BeginScrollView(scroll);
-            var ledger = session.Ledger;
+            var ledger = Session.Ledger;
             var evidence = ledger.GetAllEvidence();
-            if (evidence.Count == 0) GUILayout.Label("No clues yet. Talk to the patron and inspect their gear.", wrap);
+            if (evidence.Count == 0) Text("No clues yet. Talk to the patron and inspect their gear.");
             foreach (var clue in evidence)
             {
                 ledger.TryGetEvidenceState(clue, out var state);
@@ -92,31 +45,23 @@ namespace HollowExchange.Presentation
             GUI.enabled = ticked.Count > 0;
             if (GUILayout.Button("Propose insight")) Propose(ledger);
             GUI.enabled = true;
-            if (!string.IsNullOrEmpty(result)) GUILayout.Label(result, wrap);
 
             var insights = ledger.GetInsights();
-            if (insights.Count > 0)
-            {
-                GUILayout.Space(6);
-                GUILayout.Label("Insights", title);
-                foreach (var insight in insights) GUILayout.Label("- " + insight.DisplayName + ": " + insight.Description, wrap);
-            }
-            GUILayout.EndScrollView();
-
-            if (GUILayout.Button("Close (E or Esc)")) Close();
-            GUILayout.EndArea();
+            if (insights.Count == 0) return;
+            Heading("Insights");
+            foreach (var insight in insights) Text("- " + insight.DisplayName + ": " + insight.Description);
         }
 
         void Propose(KnowledgeLedger ledger)
         {
             var proposal = ledger.ProposeInsight(ticked);
-            result = proposal.Message;
+            Message = proposal.Message;
             if (!proposal.IsUnlocked) return;
 
             ticked.Clear();
             var names = new List<string>();
             foreach (var recipe in proposal.UnlockedRecipes) names.Add(recipe.DisplayName);
-            if (names.Count > 0) result += " New recipe: " + string.Join(", ", names) + ".";
+            if (names.Count > 0) Message += " New recipe: " + string.Join(", ", names) + ".";
         }
     }
 }

@@ -34,12 +34,13 @@ The Hollow Exchange is a roguelite shop game: a shopkeeper investigates each pat
 | 12 | Seed content and tests | 327 | Verified |
 | 13 | Greybox shop, isometric camera and Input System | 344 | Verified |
 | 14 | In-world investigation | 352 | Verified |
-| 15 to 16 | See the build prompt | | Not started |
+| 15 | In-world crafting, sending and report | 361 | Verified |
+| 16 | See the build prompt | | Not started |
 
 Next steps, in order:
 
-1. In `Shop.unity`, play a night's investigation by hand: talk at the counter, inspect the glowing cubes on the gear, propose at the notebook desk (Esc closes it).
-2. Start Phase 15.
+1. In `Shop.unity`, play whole nights by hand: shelf, bench, door, the fade and the raven at the window, report, boon cards, the night-end summary. The timed parts (patron walking out, fade, raven landing) have not been seen running yet.
+2. Start Phase 16.
 3. Later: the user found a full run repetitive; refine variety after the in-world phases.
 
 Update this table whenever a phase is verified.
@@ -77,6 +78,7 @@ Unity must be CLOSED first: batch mode cannot open a project that is already ope
 - Seed content: `SeedContentFactory` (Editor assembly) builds the build prompt's seed content through a provider, so tests use in-memory instances and the menu item Hollow Exchange > Phase 12 > Generate Seed Content saves assets under `Assets/Content/Seed/<Type>/<id>.asset`. Generating again updates the assets in place (GUIDs kept). A second item assigns `seed_run` to the bootstrap scene's GameManager. Evidence sources: one core clue per cause is spoken (Strap Decay, Vibration Hum); Corrosion Pitting, Hairline Cracks, the optional Blue clues, noise and report clues are found by inspection. Report clues carry tags (Pale Pools Below: Chemical; Humming Ore Vein: Resonance; Blue Mineral Sample and Resonant Crystal: Blue). The one expected validator warning is "2 patrons, 3 served".
 - Shop presentation: `HollowExchange.Presentation` (Data, Core, Unity.InputSystem) holds no rules. `ShopInput` creates the actions in code (Move WASD/left stick, Interact E/south button, Pause Esc/Start). Stations are `Station` components implementing `IInteractable`; `InteractionSelector` picks the nearest enabled one in range on the floor plane (range inclusive, ties to the first in list order). `StationAvailability`: Counter NightStart/Investigating/Crafting; Notebook desk, Supplier shelf, Crafting bench Investigating/Crafting; Door Crafting; Raven window RavenReport/BoonPick; Ledger desk MetaHub/NightEnd/RunEnd. A station without an `IStationAction` component returns a placeholder message; with one it needs its state and `CanUse`. The harness (hidden, toggled by Pause) drives the steps not yet in the shop. IMGUI works under the Input System only setting. `Shop.unity` is built by Hollow Exchange > Phase 13 > Build Shop Scene (materials under `Assets/Content/Shop/Materials`, updated in place) and is first in the build settings.
 - In-world investigation: `ShopInvestigation` (plain C#) uses session steps only. The first talk at NightStart greets the patron and begins the investigation; each later talk reveals one spoken clue not yet in the notebook, then "told you everything". Inspection clues (noise included) are glowing cubes on the gear at the counter's right end, findable while investigating or crafting, dark once in the notebook (the notebook is run-wide, so clues found on an earlier night start dark). Presenters watch `Session.Encounter` change rather than `OnPatronArrived` (the first night's event fires before they could subscribe). The notebook panel calls the ledger's public API; while it is open the player cannot move and Pause closes it (`ShopInput.SetModal`). `StateHints` gives the HUD one line per state.
+- In-world night loop: `ShopFlow` (plain C#) holds the shop's steps after the investigation (buy, open or leave the bench, craft, send, report to boon, pick or skip, next night or run end) through session steps and public service API. Panels derive from `ShopPanel` (one open at a time, movement locked, Pause closes it, closes itself once it cannot open) and are opened by `OpenPanelAction` on a station. Opening the bench while investigating moves to Crafting. The door sends once an item is crafted. After sending, the patron walks out, the screen fades ("The night passes... Morning.") and the raven lands on the perch; the raven window opens the report, then the boon cards. Picking or skipping ends the night and the night-end panel opens by itself (the ledger desk reopens it). `ShopText` holds the text shared with the harness. Tags carry a presentation colour (`TagDefinition.Color`, set by the seed factory); the crafted item is the average of its output tags' colours, or grey without tags.
 - Supplier: restocks itself on entering NightStart. Base ingredient always stocked, plus 1 to all of the others (seeded), in roster order. Multipliers 80/100/120 percent. Stock quantity is unlimited. The discount is applied when a price is read, with whole-number maths and halves rounding up.
 
 ## Open questions (ask the user before the phase that needs them)
@@ -131,10 +133,14 @@ Assets/Scripts/
     Camera/                IsometricCameraRig
     Interaction/           IInteractable, InteractionSelector, InteractionDriver
     Stations/              Station, StationKind, StationAvailability, StationLabels, IStationAction,
-                           TalkToPatronAction, OpenNotebookAction
+                           TalkToPatronAction, OpenPanelAction, SendPatronAction, RavenWindowAction
     Investigation/         ShopInvestigation, GearDisplay, InspectionMarker
+    Flow/                  ShopFlow
+    Crafting/              ItemColour, CraftedItemDisplay
+    Raven/                 RavenPresenter
     Patrons/               PatronPresenter
-    Panels/                NotebookPanel
+    Panels/                ShopPanel, ShopText, NotebookPanel, SupplierPanel, BenchPanel, ReportPanel,
+                           BoonPanel, NightEndPanel
     Hud/                   ShopHud, StateHints
 Assets/Tests/EditMode/     HollowExchange.Tests.asmdef
   Support/                 ContentTestBase, WorldTestBase, FixedRandomSource, MemorySaveStore
@@ -154,7 +160,7 @@ Assets/Tests/EditMode/     HollowExchange.Tests.asmdef
   Meta/                    NightEndServiceTests, ProfileServiceTests, UnlockServiceTests
   Session/                 RunSessionTests
   Seed/                    SeedContentTests
-  Presentation/            InteractionSelectorTests, StationAvailabilityTests, ShopInvestigationTests
+  Presentation/            InteractionSelectorTests, StationAvailabilityTests, ShopInvestigationTests, ShopFlowTests
 Assets/Content/Seed/       generated seed assets, one folder per definition type
 Assets/Content/Shop/       generated shop materials
 ```
