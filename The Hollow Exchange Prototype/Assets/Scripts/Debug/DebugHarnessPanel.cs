@@ -15,6 +15,8 @@ namespace HollowExchange.DebugHarness
         const float Width = 640f;
 
         [SerializeField] bool visible = true;
+        [Tooltip("Off in the shop scene, where only F1 shows the harness.")]
+        [SerializeField] bool showButtonWhenHidden = true;
 
         GameManager game;
         Vector2 scroll;
@@ -23,7 +25,7 @@ namespace HollowExchange.DebugHarness
         RavenReport lastReport;
         readonly HashSet<EvidenceDefinition> selected = new HashSet<EvidenceDefinition>();
 
-        /// <summary>Whether the full panel is shown (otherwise only a "Show harness" button).</summary>
+        /// <summary>Whether the full panel is shown (otherwise a "Show harness" button, or nothing in the shop).</summary>
         public bool Visible
         {
             get => visible;
@@ -52,7 +54,7 @@ namespace HollowExchange.DebugHarness
         {
             if (!visible)
             {
-                if (GUI.Button(new Rect(8, 8, 120, 24), "Show harness")) visible = true;
+                if (showButtonWhenHidden && GUI.Button(new Rect(8, 8, 120, 24), "Show harness")) visible = true;
                 return;
             }
 

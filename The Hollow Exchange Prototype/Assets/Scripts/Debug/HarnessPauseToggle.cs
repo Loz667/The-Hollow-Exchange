@@ -3,7 +3,7 @@ using HollowExchange.Presentation;
 
 namespace HollowExchange.DebugHarness
 {
-    /// <summary>In the shop scene, Pause (Esc or Start) shows or hides the debug harness until the pause menu exists (Phase 16).</summary>
+    /// <summary>In the shop scene, the Debug key (F1) shows or hides the debug harness. Esc belongs to the pause menu.</summary>
     [RequireComponent(typeof(DebugHarnessPanel))]
     public sealed class HarnessPauseToggle : MonoBehaviour
     {
@@ -19,12 +19,12 @@ namespace HollowExchange.DebugHarness
 
         void OnEnable()
         {
-            if (input != null) input.OnPause += Toggle;
+            if (input != null) input.OnDebug += Toggle;
         }
 
         void OnDisable()
         {
-            if (input != null) input.OnPause -= Toggle;
+            if (input != null) input.OnDebug -= Toggle;
         }
 
         void Toggle()

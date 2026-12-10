@@ -20,6 +20,7 @@ namespace HollowExchange.Presentation
 
         Vector2 scroll;
         GUIStyle wrap, bold;
+        bool couldOpen;
 
         /// <summary>The last message from an action in this panel.</summary>
         protected string Message { get; set; } = string.Empty;
@@ -34,6 +35,9 @@ namespace HollowExchange.Presentation
 
         /// <summary>True when the panel has something to show now.</summary>
         public virtual bool CanOpen => Session != null;
+
+        /// <summary>True for panels that open by themselves the moment they can (night end, run end).</summary>
+        protected virtual bool OpensItself => false;
 
         protected virtual void Awake()
         {
@@ -68,13 +72,19 @@ namespace HollowExchange.Presentation
             OpenPanels.Remove(this);
             if (OpenPanels.Count == 0 && mover != null) mover.enabled = true;
             if (input != null) input.ClearModal(this);
+            OnClosed();
         }
 
         protected virtual void OnOpened() { }
 
+        protected virtual void OnClosed() { }
+
         protected virtual void Update()
         {
-            if (IsOpen && !CanOpen) Close();
+            bool canOpen = CanOpen;
+            if (IsOpen && !canOpen) Close();
+            if (OpensItself && canOpen && !couldOpen) Open();
+            couldOpen = canOpen;
         }
 
         void OnDisable() => Close();

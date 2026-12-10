@@ -37,8 +37,11 @@ namespace HollowExchange.EditorTools
             var camera = BuildCamera(player.transform);
             Wire(player, camera, game);
             var ui = new GameObject("Shop UI");
+            var flash = camera.gameObject.AddComponent<FeedbackFlash>();
+            SetField(flash, "game", game);
             BuildInvestigation(game, stations, ui, player, camera);
-            BuildNightLoop(game, stations, ui, player);
+            BuildNightLoop(game, stations, ui, player, flash);
+            BuildRunLoop(game, stations, ui, player);
             BuildLight();
 
             EditorSceneManager.SaveScene(scene, ScenePath);
@@ -137,11 +140,10 @@ namespace HollowExchange.EditorTools
 
         // ---------- crafting, sending, report, boon and night end (Phase 15) ----------
 
-        static void BuildNightLoop(GameManager game, Station[] stations, GameObject ui, GameObject player)
+        static void BuildNightLoop(GameManager game, Station[] stations, GameObject ui, GameObject player, FeedbackFlash flash)
         {
             OpenWith(Find(stations, StationKind.SupplierShelf), AddPanel<SupplierPanel>(ui, game, player));
             OpenWith(Find(stations, StationKind.CraftingBench), AddPanel<BenchPanel>(ui, game, player));
-            OpenWith(Find(stations, StationKind.LedgerDesk), AddPanel<NightEndPanel>(ui, game, player));
 
             var send = Find(stations, StationKind.Door).gameObject.AddComponent<SendPatronAction>();
             SetField(send, "game", game);
@@ -171,10 +173,27 @@ namespace HollowExchange.EditorTools
             var boons = AddPanel<BoonPanel>(ui, game, player);
             var report = AddPanel<ReportPanel>(ui, game, player);
             SetField(report, "boonPanel", boons);
+            SetField(report, "flash", flash);
             var window = Find(stations, StationKind.RavenWindow).gameObject.AddComponent<RavenWindowAction>();
             SetField(window, "raven", ravenPresenter);
             SetField(window, "report", report);
             SetField(window, "boons", boons);
+        }
+
+        // ---------- hub, run end, help and pause (Phase 16) ----------
+
+        static void BuildRunLoop(GameManager game, Station[] stations, GameObject ui, GameObject player)
+        {
+            var help = AddPanel<HelpPanel>(ui, game, player);
+            var hub = AddPanel<HubPanel>(ui, game, player);
+            SetField(hub, "help", help);
+            var nightEnd = AddPanel<NightEndPanel>(ui, game, player);
+            var runEnd = AddPanel<RunEndPanel>(ui, game, player);
+            OpenWith(Find(stations, StationKind.LedgerDesk), hub, nightEnd, runEnd);
+
+            var pause = AddPanel<PauseMenu>(ui, game, player);
+            SetField(pause, "pauseInput", player.GetComponent<ShopInput>());
+            SetField(pause, "help", help);
         }
 
         static T AddPanel<T>(GameObject ui, GameManager game, GameObject player) where T : ShopPanel
@@ -186,10 +205,14 @@ namespace HollowExchange.EditorTools
             return panel;
         }
 
-        static void OpenWith(Station station, ShopPanel panel)
+        static void OpenWith(Station station, params ShopPanel[] panels)
         {
             var open = station.gameObject.AddComponent<OpenPanelAction>();
-            SetField(open, "panel", panel);
+            var serialized = new SerializedObject(open);
+            var list = serialized.FindProperty("panels");
+            list.arraySize = panels.Length;
+            for (int i = 0; i < panels.Length; i++) list.GetArrayElementAtIndex(i).objectReferenceValue = panels[i];
+            serialized.ApplyModifiedPropertiesWithoutUndo();
         }
 
         // ---------- player, camera, light, game ----------
@@ -241,6 +264,7 @@ namespace HollowExchange.EditorTools
 
             var panel = go.AddComponent<DebugHarnessPanel>();
             SetBool(panel, "visible", false);
+            SetBool(panel, "showButtonWhenHidden", false);
             go.AddComponent<HarnessPauseToggle>();
             return game;
         }

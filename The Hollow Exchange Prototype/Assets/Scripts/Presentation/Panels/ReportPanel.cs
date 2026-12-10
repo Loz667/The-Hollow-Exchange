@@ -1,4 +1,5 @@
 using UnityEngine;
+using HollowExchange.Core;
 
 namespace HollowExchange.Presentation
 {
@@ -6,8 +7,10 @@ namespace HollowExchange.Presentation
     public sealed class ReportPanel : ShopPanel
     {
         [SerializeField] BoonPanel boonPanel;
+        [SerializeField] FeedbackFlash flash;
 
         ShopFlow flow;
+        RavenReport flashed;
 
         protected override string Title => "Raven Report";
 
@@ -16,9 +19,19 @@ namespace HollowExchange.Presentation
             base.Awake();
             flow = new ShopFlow(() => Session);
             if (boonPanel == null) boonPanel = FindFirstObjectByType<BoonPanel>();
+            if (flash == null) flash = FindFirstObjectByType<FeedbackFlash>();
         }
 
         public override bool CanOpen => flow != null && flow.IsReadingReport && flow.Report != null;
+
+        /// <summary>The first time a report is opened, the screen flashes its outcome's colour.</summary>
+        protected override void OnOpened()
+        {
+            var report = flow.Report;
+            if (report == flashed || flash == null) return;
+            flashed = report;
+            flash.Flash(FeedbackColours.ForOutcome(report.Outcome));
+        }
 
         protected override void DrawContents()
         {

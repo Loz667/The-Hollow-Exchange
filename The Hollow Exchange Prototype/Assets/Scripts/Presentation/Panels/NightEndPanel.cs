@@ -10,7 +10,6 @@ namespace HollowExchange.Presentation
     public sealed class NightEndPanel : ShopPanel
     {
         ShopFlow flow;
-        bool wasNightOver;
 
         protected override string Title => "End of the night";
 
@@ -22,13 +21,7 @@ namespace HollowExchange.Presentation
 
         public override bool CanOpen => flow != null && flow.IsNightOver;
 
-        protected override void Update()
-        {
-            bool nightOver = CanOpen;
-            if (nightOver && !wasNightOver) Open();
-            wasNightOver = nightOver;
-            base.Update();
-        }
+        protected override bool OpensItself => true;
 
         protected override void DrawContents()
         {
@@ -44,7 +37,6 @@ namespace HollowExchange.Presentation
                 return;
             }
             Heading("The run is over: " + end.Outcome);
-            if (end.Summary != null) Text(ShopText.RunSummary(end.Summary));
         }
 
         protected override void DrawButtons()
