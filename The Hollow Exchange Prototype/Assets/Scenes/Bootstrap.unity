@@ -149,7 +149,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00f6008a09c505b49a8dbbf41f3e510f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: HollowExchange.Core::HollowExchange.Core.GameManager
-  runDefinition: {fileID: 0}
+  runDefinition: {fileID: 11400000, guid: 5fb5c8ff6c90b6746b6c33e43f47e98b, type: 2}
   logStateChanges: 1
 --- !u!4 &738051072
 Transform:

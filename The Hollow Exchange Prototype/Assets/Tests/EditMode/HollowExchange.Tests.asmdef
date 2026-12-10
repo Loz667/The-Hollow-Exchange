@@ -1,7 +1,7 @@
 {
   "name": "HollowExchange.Tests",
   "rootNamespace": "HollowExchange.Tests",
-  "references": [ "UnityEngine.TestRunner", "UnityEditor.TestRunner", "HollowExchange.Data", "HollowExchange.Core", "HollowExchange.Debug" ],
+  "references": [ "UnityEngine.TestRunner", "UnityEditor.TestRunner", "HollowExchange.Data", "HollowExchange.Core", "HollowExchange.Debug", "HollowExchange.Editor" ],
   "includePlatforms": [ "Editor" ],
   "overrideReferences": true,
   "precompiledReferences": [ "nunit.framework.dll" ],

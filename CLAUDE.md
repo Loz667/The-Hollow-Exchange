@@ -30,13 +30,14 @@ The Hollow Exchange is a roguelite shop game: a shopkeeper investigates each pat
 | 8 | Descent simulator and Raven Report | 239 | Verified |
 | 9 | Boons | 257 | Verified |
 | 10 | Run end, meta-progression and save | 294 | Verified |
-| 11 | Debug harness | 305 | Verified (tests; Play mode boots, full playthrough waits for Phase 12 content) |
-| 12 to 16 | See the build prompt | | Not started |
+| 11 | Debug harness | 305 | Verified |
+| 12 | Seed content and tests | 327 | Verified |
+| 13 to 16 | See the build prompt | | Not started |
 
 Next steps, in order:
 
-1. Answer the Phase 12 open question below, then start Phase 12 (seed content).
-2. After Phase 12, assign the generated `RunDefinition` to the GameManager in `Bootstrap.unity` and play a full run with the harness.
+1. Play a full run by hand with the harness (open `Bootstrap.unity`, press Play) to check the feel before the greybox work.
+2. Start Phase 13 (greybox shop, isometric camera and Input System).
 
 Update this table whenever a phase is verified.
 
@@ -70,11 +71,12 @@ Unity must be CLOSED first: batch mode cannot open a project that is already ope
 - Night end and run end: `NightEndService` acts on entering NightEnd, checking in this order: deaths >= Max (DefeatByDeaths, no rent), then rent (Bankruptcy if it cannot be paid in full; nothing is paid), then all patrons served (Victory), then soft-lock (DefeatSoftLocked). Rent is due every night, including the last. Soft-lock prices the missing ingredients of each unlocked recipe at the cheapest possible price (80% multiplier, discount applied), and only ingredients the supplier can ever stock count. If the run goes on, the night index advances. At run end the profile records Renown (patron contributions always, plus the Victory bonus on a Victory), the run's unlocked insight Ids (recognition), runs played and won, and best patrons served, then saves once.
 - Profile and unlocks: `PlayerProfile` is saved as JSON with `JsonUtility` through `ISaveStore` (`FileSaveStore` writes `profile.json` under `Application.persistentDataPath` by default). A missing or corrupt save gives a fresh profile, never an exception. `UnlockService.BuildRunStart()` turns purchased unlocks (an `EffectType` switch) and recognised Ids into `RunStartOptions` for `RunState`, `BoonService`, `PatronService` and `KnowledgeLedger`. Saved Ids that match no definition are ignored.
 - Run session and harness: `GameManager` is the composition root (state machine, `ProfileService` over `FileSaveStore`, `UnlockService`) and starts each run as a `RunSession` built from `UnlockService.BuildRunStart()`. A UI moves the game only through the session's steps (`Begin`, `BeginInvestigation`, `RevealEvidence`, `GoToCrafting`/`BackToInvestigating`, `Craft`, `Send`, `GoToBoonPick`, `EndNight`, `NextNight`/`FinishRun`, `ReturnToHub`), which return refusals out of order. One crafted item per night, held by the session until sent. Services that listen to the state machine (`Supplier`, `PatronService`, `BoonService`, `NightEndService`) are `IDisposable`; the session disposes them when the run is replaced. The `DebugHarnessPanel` (IMGUI) holds no rules.
+- Seed content: `SeedContentFactory` (Editor assembly) builds the build prompt's seed content through a provider, so tests use in-memory instances and the menu item Hollow Exchange > Phase 12 > Generate Seed Content saves assets under `Assets/Content/Seed/<Type>/<id>.asset`. Generating again updates the assets in place (GUIDs kept). A second item assigns `seed_run` to the bootstrap scene's GameManager. Evidence sources: one core clue per cause is spoken (Strap Decay, Vibration Hum); Corrosion Pitting, Hairline Cracks, the optional Blue clues, noise and report clues are found by inspection. Report clues carry tags (Pale Pools Below: Chemical; Humming Ore Vein: Resonance; Blue Mineral Sample and Resonant Crystal: Blue). The one expected validator warning is "2 patrons, 3 served".
 - Supplier: restocks itself on entering NightStart. Base ingredient always stocked, plus 1 to all of the others (seeded), in roster order. Multipliers 80/100/120 percent. Stock quantity is unlimited. The discount is applied when a price is read, with whole-number maths and halves rounding up.
 
 ## Open questions (ask the user before the phase that needs them)
 
-- Phase 12: which evidence comes from dialogue and which from inspection.
+- None at the moment.
 
 ## Folder layout
 
@@ -116,7 +118,7 @@ Assets/Scripts/
   Editor/                  HollowExchange.Editor.asmdef
     Bootstrap/             BootstrapSceneBuilder
     Validation/            ContentValidationMenu
-    Seed/                  Phase 12
+    Seed/                  SeedContent, SeedContentFactory, SeedContentMenu
   Presentation/            Phase 13 onward (own asmdef)
 Assets/Tests/EditMode/     HollowExchange.Tests.asmdef
   Support/                 ContentTestBase, WorldTestBase, FixedRandomSource, MemorySaveStore
@@ -135,6 +137,8 @@ Assets/Tests/EditMode/     HollowExchange.Tests.asmdef
   Boons/                   BoonServiceTests
   Meta/                    NightEndServiceTests, ProfileServiceTests, UnlockServiceTests
   Session/                 RunSessionTests
+  Seed/                    SeedContentTests
+Assets/Content/Seed/       generated seed assets, one folder per definition type
 ```
 
 ### Moving files safely

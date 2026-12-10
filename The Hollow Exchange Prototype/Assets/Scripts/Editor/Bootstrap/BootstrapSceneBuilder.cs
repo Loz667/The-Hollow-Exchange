@@ -38,7 +38,7 @@ namespace HollowExchange.EditorTools
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
 
             var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
-            var manager = Object.FindFirstObjectByType<GameManager>();
+            var manager = FindGameManager(scene);
             if (manager == null)
             {
                 Debug.LogWarning("[HollowExchange] No GameManager in " + ScenePath + ". Use Create Bootstrap Scene.");
@@ -56,6 +56,20 @@ namespace HollowExchange.EditorTools
             {
                 Debug.Log("[HollowExchange] " + ScenePath + " already has the debug harness.");
             }
+        }
+
+        /// <summary>
+        /// The GameManager in the given scene. Searches the scene's own objects: right after OpenScene, a global
+        /// find can return the copy from the scene being closed, and changes to it are lost.
+        /// </summary>
+        public static GameManager FindGameManager(UnityEngine.SceneManagement.Scene scene)
+        {
+            foreach (var root in scene.GetRootGameObjects())
+            {
+                var manager = root.GetComponentInChildren<GameManager>(true);
+                if (manager != null) return manager;
+            }
+            return null;
         }
 
         static void AddToBuildSettings(string path)

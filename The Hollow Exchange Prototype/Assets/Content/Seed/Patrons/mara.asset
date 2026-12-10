@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b3feed672b093c43a1b573ebfe7bc1f, type: 3}
+  m_Name: mara
+  m_EditorClassIdentifier: HollowExchange.Data::HollowExchange.Data.PatronTemplate
+  id: mara
+  displayName: Mara
+  archetype: Ranger
+  gearName: Shield
+  problemText: My shield keeps failing me down there, and I cannot say why.
+  allowedCauses:
+  - {fileID: 11400000, guid: 5f7681f9e230fa245b22ad9acfca2eb9, type: 2}
+  - {fileID: 11400000, guid: 5cf2b079a5f307541964bc57c8dbbc1b, type: 2}
+  baseReward: 60
+  startingResolve: 3
+  dialogueLines:
+  - evidence: {fileID: 11400000, guid: f5ed1361489d0de4193b2364e399d752, type: 2}
+    line: The straps rot through within days. I have replaced them twice.
+  - evidence: {fileID: 11400000, guid: ae36c8cc1b30f4143ad44676292ac1f9, type: 2}
+    line: After a day below, the whole shield hums in my hand.
