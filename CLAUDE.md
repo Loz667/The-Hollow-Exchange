@@ -27,11 +27,12 @@ The Hollow Exchange is a roguelite shop game: a shopkeeper investigates each pat
 | 5 | Knowledge ledger | 156 | Verified |
 | 6 | Crafting | 189 | Verified |
 | 7 | Patron and encounter generation | 216 | Verified |
-| 8 to 16 | See the build prompt | | Not started |
+| 8 | Descent simulator and Raven Report | 239 | Verified |
+| 9 to 16 | See the build prompt | | Not started |
 
 Next steps, in order:
 
-1. Start Phase 8 (descent simulator and Raven Report).
+1. Start Phase 9 (boons).
 
 Update this table whenever a phase is verified.
 
@@ -60,6 +61,7 @@ Unity must be CLOSED first: batch mode cannot open a project that is already ope
 - Knowledge ledger: one per run, never reset between patrons. Evidence is passed as `EvidenceDefinition`, not an Id string. ProposeInsight accepts only collected evidence (otherwise `InvalidEvidence`), allows extra clues, and unlocks the first not-yet-known insight in `RunDefinition.Insights` order that is satisfied. Unlocking confirms every collected (and later collected) evidence carrying any tag from that insight's rules. Recognised insights (from the profile, Phase 10) are passed to the constructor and only confirm evidence; they never unlock insights or recipes.
 - Crafting: `Crafter` checks in order recipe in run, unlocked, selection, inventory; it consumes only when every check passes. The selection must be exactly the recipe's ingredients and counts (any order); `IsAcceptableSelection` is the marked substitution extension point. Stats are summed per ingredient times count and capped 0 to 100. No game-state gate: the UI decides when crafting is offered. The Crafter does not hold crafted items.
 - Patrons: `PatronService` draws on entering NightStart, once per night index. Draw is with replacement, excluding last night's template unless it is the only one (PatronDraw stream). Encounter draws use the EvidenceGeneration stream in this order: cause, one `NextInt(0, 2) == 0` per optional evidence, one noise, then a Fisher-Yates shuffle from the last position down. `Encounter.Cause` is internal; outside Core the cause is read only through `TryGetDiagnosedCause(ledger)`, which succeeds once the ledger holds the diagnosis insight (from any patron this run). `PatronInstance.InstanceId` is "templateId-nightIndex"; `Fate` is the returning-patrons extension point.
+- Descent: `DescentSimulator` is pure. DescentVariance draws in this order: first generic hazard, second generic hazard from the rest of the pool (distinct unless the pool has one), then one `NextInt(-RoomVariance, RoomVariance + 1)` per room entered (drawn even when the variance is 0). The knowledge bonus is run `KnowledgeBonus` + modifier, on cause rooms only, when the ledger snapshot holds the cause's diagnosis insight. Survived gold rounds halves up. Renown contribution per patron: survived (Triumph included) + Triumph + Discovery; the Victory bonus is Phase 10. `DescentService.Send` simulates and applies at once (gold, `PatronResult`, clue evidence, `Fate`, `OnRavenReportReady`); the "raven next morning" moment is presentation. A patron or an item can only be sent once.
 - Supplier: restocks itself on entering NightStart. Base ingredient always stocked, plus 1 to all of the others (seeded), in roster order. Multipliers 80/100/120 percent. Stock quantity is unlimited. The discount is applied when a price is read, with whole-number maths and halves rounding up.
 
 ## Open questions (ask the user before the phase that needs them)
@@ -97,7 +99,7 @@ Assets/Scripts/
     Knowledge/             KnowledgeLedger, EvidenceState, EvidenceCollectOutcome, InsightProposalOutcome, InsightProposalResult
     Crafting/              Crafter, CraftedItem, CraftResult, CraftFailure, RecipeStatus, RecipeAvailability, CostPreview, CostPreviewLine
     Patrons/               PatronService, PatronDraw, EncounterGenerator, Encounter, EncounterEvidence, PatronInstance
-    Descent/               Phase 8 (descent simulator, Raven Report)
+    Descent/               DescentSimulator, DescentService, RavenReport, RoomResult, SendResult, SendFailure, StatText
     Boons/                 Phase 9
     Meta/                  Phase 10 (night end, run end, profile, save, unlocks)
   Debug/                   HollowExchange.Debug.asmdef (Phase 11 harness)
@@ -119,6 +121,7 @@ Assets/Tests/EditMode/     HollowExchange.Tests.asmdef
   Knowledge/               KnowledgeLedgerTests
   Crafting/                CrafterTests, CraftedItemTests
   Patrons/                 EncounterGeneratorTests, PatronDrawTests, PatronServiceTests
+  Descent/                 DescentSimulatorTests, DescentServiceTests
 ```
 
 ### Moving files safely
