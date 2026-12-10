@@ -29,11 +29,12 @@ The Hollow Exchange is a roguelite shop game: a shopkeeper investigates each pat
 | 7 | Patron and encounter generation | 216 | Verified |
 | 8 | Descent simulator and Raven Report | 239 | Verified |
 | 9 | Boons | 257 | Verified |
-| 10 to 16 | See the build prompt | | Not started |
+| 10 | Run end, meta-progression and save | 294 | Verified |
+| 11 to 16 | See the build prompt | | Not started |
 
 Next steps, in order:
 
-1. Start Phase 10 (run end, meta-progression and save).
+1. Start Phase 11 (debug harness). It is the first phase that wires the services into `GameManager`.
 
 Update this table whenever a phase is verified.
 
@@ -64,6 +65,8 @@ Unity must be CLOSED first: batch mode cannot open a project that is already ope
 - Patrons: `PatronService` draws on entering NightStart, once per night index. Draw is with replacement, excluding last night's template unless it is the only one (PatronDraw stream). Encounter draws use the EvidenceGeneration stream in this order: cause, one `NextInt(0, 2) == 0` per optional evidence, one noise, then a Fisher-Yates shuffle from the last position down. `Encounter.Cause` is internal; outside Core the cause is read only through `TryGetDiagnosedCause(ledger)`, which succeeds once the ledger holds the diagnosis insight (from any patron this run). `PatronInstance.InstanceId` is "templateId-nightIndex"; `Fate` is the returning-patrons extension point.
 - Descent: `DescentSimulator` is pure. DescentVariance draws in this order: first generic hazard, second generic hazard from the rest of the pool (distinct unless the pool has one), then one `NextInt(-RoomVariance, RoomVariance + 1)` per room entered (drawn even when the variance is 0). The knowledge bonus is run `KnowledgeBonus` + modifier, on cause rooms only, when the ledger snapshot holds the cause's diagnosis insight. Survived gold rounds halves up. Renown contribution per patron: survived (Triumph included) + Triumph + Discovery; the Victory bonus is Phase 10. `DescentService.Send` simulates and applies at once (gold, `PatronResult`, clue evidence, `Fate`, `OnRavenReportReady`); the "raven next morning" moment is presentation. A patron or an item can only be sent once.
 - Boons: `BoonService` draws an offer on entering BoonPick from the Boons stream (partial Fisher-Yates `NextInt(i, eligible)`, then listed in pool order). Eligible = distinct pool boons minus non-stackables already taken. No offer, and no draws, when the run is already lost (`LivesRemaining == 0`). One pick per offer; picking is optional. Effects only through the `EffectType` switch: discount, knowledge bonus and resolve go to `RunModifiers`, GoldNow through `Economy.Earn`, GrantIngredient through `Inventory.Add`.
+- Night end and run end: `NightEndService` acts on entering NightEnd, checking in this order: deaths >= Max (DefeatByDeaths, no rent), then rent (Bankruptcy if it cannot be paid in full; nothing is paid), then all patrons served (Victory), then soft-lock (DefeatSoftLocked). Rent is due every night, including the last. Soft-lock prices the missing ingredients of each unlocked recipe at the cheapest possible price (80% multiplier, discount applied), and only ingredients the supplier can ever stock count. If the run goes on, the night index advances. At run end the profile records Renown (patron contributions always, plus the Victory bonus on a Victory), the run's unlocked insight Ids (recognition), runs played and won, and best patrons served, then saves once.
+- Profile and unlocks: `PlayerProfile` is saved as JSON with `JsonUtility` through `ISaveStore` (`FileSaveStore` writes `profile.json` under `Application.persistentDataPath` by default). A missing or corrupt save gives a fresh profile, never an exception. `UnlockService.BuildRunStart()` turns purchased unlocks (an `EffectType` switch) and recognised Ids into `RunStartOptions` for `RunState`, `BoonService`, `PatronService` and `KnowledgeLedger`. Saved Ids that match no definition are ignored.
 - Supplier: restocks itself on entering NightStart. Base ingredient always stocked, plus 1 to all of the others (seeded), in roster order. Multipliers 80/100/120 percent. Stock quantity is unlimited. The discount is applied when a price is read, with whole-number maths and halves rounding up.
 
 ## Open questions (ask the user before the phase that needs them)
@@ -102,7 +105,9 @@ Assets/Scripts/
     Patrons/               PatronService, PatronDraw, EncounterGenerator, Encounter, EncounterEvidence, PatronInstance
     Descent/               DescentSimulator, DescentService, RavenReport, RoomResult, SendResult, SendFailure, StatText
     Boons/                 BoonService, BoonPickResult, BoonPickFailure
-    Meta/                  Phase 10 (night end, run end, profile, save, unlocks)
+    Meta/                  NightEndService, RunEndRules, RunOutcome, RunSummary, PlayerProfile, ProfileService,
+                           ProfileLoadStatus, ISaveStore, FileSaveStore, UnlockService, UnlockStatus,
+                           UnlockPurchaseResult, UnlockPurchaseFailure, RunStartOptions
   Debug/                   HollowExchange.Debug.asmdef (Phase 11 harness)
   Editor/                  HollowExchange.Editor.asmdef
     Bootstrap/             BootstrapSceneBuilder
@@ -110,7 +115,7 @@ Assets/Scripts/
     Seed/                  Phase 12
   Presentation/            Phase 13 onward (own asmdef)
 Assets/Tests/EditMode/     HollowExchange.Tests.asmdef
-  Support/                 ContentTestBase, WorldTestBase, FixedRandomSource
+  Support/                 ContentTestBase, WorldTestBase, FixedRandomSource, MemorySaveStore
   Setup/                   AssemblyWiringTests
   Data/                    DefinitionBehaviourTests, InsightMatcherTests, WorldValidationTests
   Randomness/              RandomStreamsTests, FixedRandomStubTests
@@ -124,6 +129,7 @@ Assets/Tests/EditMode/     HollowExchange.Tests.asmdef
   Patrons/                 EncounterGeneratorTests, PatronDrawTests, PatronServiceTests
   Descent/                 DescentSimulatorTests, DescentServiceTests
   Boons/                   BoonServiceTests
+  Meta/                    NightEndServiceTests, ProfileServiceTests, UnlockServiceTests
 ```
 
 ### Moving files safely
