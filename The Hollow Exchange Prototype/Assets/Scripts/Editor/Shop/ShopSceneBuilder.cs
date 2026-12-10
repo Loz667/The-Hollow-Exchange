@@ -30,7 +30,7 @@ namespace HollowExchange.EditorTools
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             EnsureFolder(MaterialFolder);
 
-            BuildRoom();
+            BuildRoom(Mat("Floor", new Color(0.55f, 0.5f, 0.45f)), Mat("Wall", new Color(0.35f, 0.32f, 0.3f)));
             var game = BuildGameManager();
             var stations = BuildStations(game);
             var player = BuildPlayer();
@@ -52,13 +52,27 @@ namespace HollowExchange.EditorTools
 
         // ---------- room ----------
 
-        static void BuildRoom()
+        /// <summary>
+        /// The floor, the two visible walls (back and right) and two invisible ones (front and left, the sides the
+        /// camera looks in from), so the player can never walk off the floor.
+        /// </summary>
+        public static Transform BuildRoom(Material floor, Material wall)
         {
             var room = new GameObject("Room").transform;
-            Block("Floor", room, new Vector3(0f, -0.1f, 0f), new Vector3(12f, 0.2f, 10f), Mat("Floor", new Color(0.55f, 0.5f, 0.45f)));
-            var wall = Mat("Wall", new Color(0.35f, 0.32f, 0.3f));
+            Block("Floor", room, new Vector3(0f, -0.1f, 0f), new Vector3(12f, 0.2f, 10f), floor);
             Block("Back Wall", room, new Vector3(0f, 1.5f, 5.1f), new Vector3(12.4f, 3f, 0.2f), wall);
             Block("Right Wall", room, new Vector3(6.1f, 1.5f, 0f), new Vector3(0.2f, 3f, 10.4f), wall);
+            InvisibleWall("Front Edge", room, new Vector3(0f, 1.5f, -5.1f), new Vector3(12.4f, 3f, 0.2f));
+            InvisibleWall("Left Edge", room, new Vector3(-6.1f, 1.5f, 0f), new Vector3(0.2f, 3f, 10.4f));
+            return room;
+        }
+
+        static void InvisibleWall(string name, Transform parent, Vector3 position, Vector3 size)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            go.transform.position = position;
+            go.AddComponent<BoxCollider>().size = size;
         }
 
         // ---------- stations ----------
