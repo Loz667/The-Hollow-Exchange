@@ -33,12 +33,13 @@ The Hollow Exchange is a roguelite shop game: a shopkeeper investigates each pat
 | 11 | Debug harness | 305 | Verified |
 | 12 | Seed content and tests | 327 | Verified |
 | 13 | Greybox shop, isometric camera and Input System | 344 | Verified |
-| 14 to 16 | See the build prompt | | Not started |
+| 14 | In-world investigation | 352 | Verified |
+| 15 to 16 | See the build prompt | | Not started |
 
 Next steps, in order:
 
-1. Walk around `Shop.unity` by hand (WASD or a gamepad, E to interact, Esc toggles the harness) to check movement and camera feel.
-2. Start Phase 14 (in-world investigation).
+1. In `Shop.unity`, play a night's investigation by hand: talk at the counter, inspect the glowing cubes on the gear, propose at the notebook desk (Esc closes it).
+2. Start Phase 15.
 3. Later: the user found a full run repetitive; refine variety after the in-world phases.
 
 Update this table whenever a phase is verified.
@@ -74,7 +75,8 @@ Unity must be CLOSED first: batch mode cannot open a project that is already ope
 - Profile and unlocks: `PlayerProfile` is saved as JSON with `JsonUtility` through `ISaveStore` (`FileSaveStore` writes `profile.json` under `Application.persistentDataPath` by default). A missing or corrupt save gives a fresh profile, never an exception. `UnlockService.BuildRunStart()` turns purchased unlocks (an `EffectType` switch) and recognised Ids into `RunStartOptions` for `RunState`, `BoonService`, `PatronService` and `KnowledgeLedger`. Saved Ids that match no definition are ignored.
 - Run session and harness: `GameManager` is the composition root (state machine, `ProfileService` over `FileSaveStore`, `UnlockService`) and starts each run as a `RunSession` built from `UnlockService.BuildRunStart()`. A UI moves the game only through the session's steps (`Begin`, `BeginInvestigation`, `RevealEvidence`, `GoToCrafting`/`BackToInvestigating`, `Craft`, `Send`, `GoToBoonPick`, `EndNight`, `NextNight`/`FinishRun`, `ReturnToHub`), which return refusals out of order. One crafted item per night, held by the session until sent. Services that listen to the state machine (`Supplier`, `PatronService`, `BoonService`, `NightEndService`) are `IDisposable`; the session disposes them when the run is replaced. The `DebugHarnessPanel` (IMGUI) holds no rules.
 - Seed content: `SeedContentFactory` (Editor assembly) builds the build prompt's seed content through a provider, so tests use in-memory instances and the menu item Hollow Exchange > Phase 12 > Generate Seed Content saves assets under `Assets/Content/Seed/<Type>/<id>.asset`. Generating again updates the assets in place (GUIDs kept). A second item assigns `seed_run` to the bootstrap scene's GameManager. Evidence sources: one core clue per cause is spoken (Strap Decay, Vibration Hum); Corrosion Pitting, Hairline Cracks, the optional Blue clues, noise and report clues are found by inspection. Report clues carry tags (Pale Pools Below: Chemical; Humming Ore Vein: Resonance; Blue Mineral Sample and Resonant Crystal: Blue). The one expected validator warning is "2 patrons, 3 served".
-- Shop presentation: `HollowExchange.Presentation` (Data, Core, Unity.InputSystem) holds no rules. `ShopInput` creates the actions in code (Move WASD/left stick, Interact E/south button, Pause Esc/Start). Stations are `Station` components implementing `IInteractable`; `InteractionSelector` picks the nearest enabled one in range on the floor plane (range inclusive, ties to the first in list order). `StationAvailability`: Counter NightStart/Investigating/Crafting; Notebook desk, Supplier shelf, Crafting bench Investigating/Crafting; Door Crafting; Raven window RavenReport/BoonPick; Ledger desk MetaHub/NightEnd/RunEnd. In Phase 13 a station only returns a placeholder message; the harness (hidden, toggled by Pause) drives the flow in the Shop scene. IMGUI works under the Input System only setting. `Shop.unity` is built by Hollow Exchange > Phase 13 > Build Shop Scene (materials under `Assets/Content/Shop/Materials`, updated in place) and is first in the build settings.
+- Shop presentation: `HollowExchange.Presentation` (Data, Core, Unity.InputSystem) holds no rules. `ShopInput` creates the actions in code (Move WASD/left stick, Interact E/south button, Pause Esc/Start). Stations are `Station` components implementing `IInteractable`; `InteractionSelector` picks the nearest enabled one in range on the floor plane (range inclusive, ties to the first in list order). `StationAvailability`: Counter NightStart/Investigating/Crafting; Notebook desk, Supplier shelf, Crafting bench Investigating/Crafting; Door Crafting; Raven window RavenReport/BoonPick; Ledger desk MetaHub/NightEnd/RunEnd. A station without an `IStationAction` component returns a placeholder message; with one it needs its state and `CanUse`. The harness (hidden, toggled by Pause) drives the steps not yet in the shop. IMGUI works under the Input System only setting. `Shop.unity` is built by Hollow Exchange > Phase 13 > Build Shop Scene (materials under `Assets/Content/Shop/Materials`, updated in place) and is first in the build settings.
+- In-world investigation: `ShopInvestigation` (plain C#) uses session steps only. The first talk at NightStart greets the patron and begins the investigation; each later talk reveals one spoken clue not yet in the notebook, then "told you everything". Inspection clues (noise included) are glowing cubes on the gear at the counter's right end, findable while investigating or crafting, dark once in the notebook (the notebook is run-wide, so clues found on an earlier night start dark). Presenters watch `Session.Encounter` change rather than `OnPatronArrived` (the first night's event fires before they could subscribe). The notebook panel calls the ledger's public API; while it is open the player cannot move and Pause closes it (`ShopInput.SetModal`). `StateHints` gives the HUD one line per state.
 - Supplier: restocks itself on entering NightStart. Base ingredient always stocked, plus 1 to all of the others (seeded), in roster order. Multipliers 80/100/120 percent. Stock quantity is unlimited. The discount is applied when a price is read, with whole-number maths and halves rounding up.
 
 ## Open questions (ask the user before the phase that needs them)
@@ -128,7 +130,12 @@ Assets/Scripts/
     Player/                PlayerMover
     Camera/                IsometricCameraRig
     Interaction/           IInteractable, InteractionSelector, InteractionDriver
-    Stations/              Station, StationKind, StationAvailability, StationLabels
+    Stations/              Station, StationKind, StationAvailability, StationLabels, IStationAction,
+                           TalkToPatronAction, OpenNotebookAction
+    Investigation/         ShopInvestigation, GearDisplay, InspectionMarker
+    Patrons/               PatronPresenter
+    Panels/                NotebookPanel
+    Hud/                   ShopHud, StateHints
 Assets/Tests/EditMode/     HollowExchange.Tests.asmdef
   Support/                 ContentTestBase, WorldTestBase, FixedRandomSource, MemorySaveStore
   Setup/                   AssemblyWiringTests
@@ -147,7 +154,7 @@ Assets/Tests/EditMode/     HollowExchange.Tests.asmdef
   Meta/                    NightEndServiceTests, ProfileServiceTests, UnlockServiceTests
   Session/                 RunSessionTests
   Seed/                    SeedContentTests
-  Presentation/            InteractionSelectorTests, StationAvailabilityTests
+  Presentation/            InteractionSelectorTests, StationAvailabilityTests, ShopInvestigationTests
 Assets/Content/Seed/       generated seed assets, one folder per definition type
 Assets/Content/Shop/       generated shop materials
 ```

@@ -22,6 +22,20 @@ namespace HollowExchange.Presentation
         /// <summary>The interactable that Interact would use now, or null.</summary>
         public IInteractable Current => current;
 
+        /// <summary>Adds an interactable created at runtime (scene ones are found at Start).</summary>
+        public void Register(IInteractable interactable)
+        {
+            if (interactable != null && !interactables.Contains(interactable)) interactables.Add(interactable);
+        }
+
+        /// <summary>Removes an interactable that is about to be destroyed.</summary>
+        public void Unregister(IInteractable interactable)
+        {
+            interactables.Remove(interactable);
+            if (current != interactable) return;
+            current = null;
+        }
+
         void Awake()
         {
             if (input == null) input = GetComponent<ShopInput>();
@@ -39,9 +53,8 @@ namespace HollowExchange.Presentation
 
         void Start()
         {
-            interactables.Clear();
             foreach (var behaviour in FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.InstanceID))
-                if (behaviour is IInteractable interactable) interactables.Add(interactable);
+                if (behaviour is IInteractable interactable) Register(interactable);
         }
 
         void Update()

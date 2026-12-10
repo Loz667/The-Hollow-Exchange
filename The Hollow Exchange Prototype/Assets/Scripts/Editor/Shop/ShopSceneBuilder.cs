@@ -32,10 +32,11 @@ namespace HollowExchange.EditorTools
 
             BuildRoom();
             var game = BuildGameManager();
-            BuildStations(game);
+            BuildStations(game, out var counter, out var notebookDesk);
             var player = BuildPlayer();
             var camera = BuildCamera(player.transform);
             Wire(player, camera, game);
+            BuildInvestigation(game, counter, notebookDesk, player, camera);
             BuildLight();
 
             EditorSceneManager.SaveScene(scene, ScenePath);
@@ -57,14 +58,15 @@ namespace HollowExchange.EditorTools
 
         // ---------- stations ----------
 
-        static void BuildStations(GameManager game)
+        static void BuildStations(GameManager game, out Station counter, out Station notebookDesk)
         {
             var parent = new GameObject("Stations").transform;
 
-            AddStation(parent, game, StationKind.Counter, "Counter", "Talk to patron",
-                "patrons arrive here in Phase 14.", new Vector3(0f, 0.5f, -1.5f), new Vector3(3f, 1f, 0.8f),
-                Mat("Counter", new Color(0.55f, 0.35f, 0.2f)));
-            AddStation(parent, game, StationKind.NotebookDesk, "Notebook Desk", "Open notebook",
+            // The talking point sits left of centre; the patron's gear (and its clues) is on the right end.
+            counter = AddStation(parent, game, StationKind.Counter, "Counter", "Talk to patron",
+                "talk to the patron here.", new Vector3(0f, 0.5f, -1.5f), new Vector3(3f, 1f, 0.8f),
+                Mat("Counter", new Color(0.55f, 0.35f, 0.2f)), new Vector3(-0.6f, 0f, 0f));
+            notebookDesk = AddStation(parent, game, StationKind.NotebookDesk, "Notebook Desk", "Open notebook",
                 "the notebook panel arrives in Phase 14.", new Vector3(-3.5f, 0.4f, 1f), new Vector3(1.6f, 0.8f, 1f),
                 Mat("NotebookDesk", new Color(0.25f, 0.4f, 0.7f)));
             AddStation(parent, game, StationKind.CraftingBench, "Crafting Bench", "Use crafting bench",
@@ -87,13 +89,50 @@ namespace HollowExchange.EditorTools
         }
 
         static Station AddStation(Transform parent, GameManager game, StationKind kind, string name, string prompt,
-            string message, Vector3 position, Vector3 size, Material material)
+            string message, Vector3 position, Vector3 size, Material material, Vector3 interactionOffset = default)
         {
             var block = Block(name, parent, position, size, material);
             var station = block.AddComponent<Station>();
             station.Configure(kind, name, prompt, char.ToUpper(message[0]) + message.Substring(1), game,
-                block.GetComponent<Renderer>(), Vector3.zero);
+                block.GetComponent<Renderer>(), interactionOffset);
             return station;
+        }
+
+        // ---------- investigation (Phase 14) ----------
+
+        static void BuildInvestigation(GameManager game, Station counter, Station notebookDesk, GameObject player, Camera camera)
+        {
+            var talk = counter.gameObject.AddComponent<TalkToPatronAction>();
+            SetField(talk, "game", game);
+
+            var ui = new GameObject("Shop UI");
+            var notebook = ui.AddComponent<NotebookPanel>();
+            SetField(notebook, "game", game);
+            SetField(notebook, "mover", player.GetComponent<PlayerMover>());
+            SetField(notebook, "input", player.GetComponent<ShopInput>());
+            var open = notebookDesk.gameObject.AddComponent<OpenNotebookAction>();
+            SetField(open, "panel", notebook);
+
+            var hud = camera.gameObject.AddComponent<ShopHud>();
+            SetField(hud, "game", game);
+
+            var gearRoot = new GameObject("Patron Gear");
+            gearRoot.transform.position = new Vector3(1f, 1f, -1.5f);
+            var gear = gearRoot.AddComponent<GearDisplay>();
+            SetField(gear, "game", game);
+            SetField(gear, "driver", player.GetComponent<InteractionDriver>());
+            SetField(gear, "gearMaterial", Mat("Gear", new Color(0.45f, 0.5f, 0.6f)));
+            SetField(gear, "markerMaterial", Mat("InspectionGlow", new Color(0.4f, 0.95f, 1f), emissive: true));
+
+            var presenter = new GameObject("Patron Presenter");
+            var capsule = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+            capsule.name = "Patron";
+            Object.DestroyImmediate(capsule.GetComponent<CapsuleCollider>());
+            capsule.transform.SetParent(presenter.transform, false);
+            capsule.GetComponent<Renderer>().sharedMaterial = Mat("Patron", new Color(0.85f, 0.5f, 0.25f));
+            var patron = presenter.AddComponent<PatronPresenter>();
+            SetField(patron, "game", game);
+            SetField(patron, "patron", capsule.transform);
         }
 
         // ---------- player, camera, light, game ----------
@@ -181,7 +220,7 @@ namespace HollowExchange.EditorTools
         }
 
         /// <summary>Loads or creates a flat-colour material asset and sets its colour.</summary>
-        static Material Mat(string name, Color color)
+        static Material Mat(string name, Color color, bool emissive = false)
         {
             string path = MaterialFolder + "/" + name + ".mat";
             var material = AssetDatabase.LoadAssetAtPath<Material>(path);
@@ -194,6 +233,12 @@ namespace HollowExchange.EditorTools
             if (material.HasProperty("_BaseColor")) material.SetColor("_BaseColor", color);
             material.color = color;
             if (material.HasProperty("_Smoothness")) material.SetFloat("_Smoothness", 0.1f);
+            if (emissive && material.HasProperty("_EmissionColor"))
+            {
+                material.EnableKeyword("_EMISSION");
+                material.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
+                material.SetColor("_EmissionColor", color * 2f);
+            }
             EditorUtility.SetDirty(material);
             return material;
         }

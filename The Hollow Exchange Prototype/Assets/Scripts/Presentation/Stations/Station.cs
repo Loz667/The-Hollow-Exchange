@@ -22,6 +22,7 @@ namespace HollowExchange.Presentation
 
         MaterialPropertyBlock block;
         Color baseColor = Color.white;
+        IStationAction action;
 
         public StationKind Kind => kind;
         public string DisplayName => displayName;
@@ -30,7 +31,8 @@ namespace HollowExchange.Presentation
         public Vector3 InteractionPoint => transform.position + interactionOffset;
 
         public bool IsInteractable => game != null && game.StateMachine != null &&
-                                      StationAvailability.IsAvailable(kind, game.StateMachine.Current);
+                                      StationAvailability.IsAvailable(kind, game.StateMachine.Current) &&
+                                      (action == null || action.CanUse);
 
         public string Prompt => prompt;
 
@@ -55,9 +57,11 @@ namespace HollowExchange.Presentation
                 highlightRenderer.sharedMaterial.HasProperty(BaseColor))
                 baseColor = highlightRenderer.sharedMaterial.GetColor(BaseColor);
             block = new MaterialPropertyBlock();
+            action = GetComponent<IStationAction>();
         }
 
-        public string Interact() => displayName + ": " + placeholderMessage;
+        /// <summary>Runs the station's action, or returns its placeholder message if it has none yet.</summary>
+        public string Interact() => action != null ? action.Use() : displayName + ": " + placeholderMessage;
 
         public void SetHighlighted(bool highlighted)
         {
