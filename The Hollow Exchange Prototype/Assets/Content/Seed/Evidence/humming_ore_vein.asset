@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16efef9d636f3ea4e95dd50f9a19585f, type: 3}
+  m_Name: humming_ore_vein
+  m_EditorClassIdentifier: HollowExchange.Data::HollowExchange.Data.EvidenceDefinition
+  id: humming_ore_vein
+  displayName: Humming Ore Vein
+  description: The raven heard an ore vein humming in the walls.
+  tags:
+  - {fileID: 11400000, guid: 698e4b794c5b61e47a9a0a833fceb6cd, type: 2}
+  isOptional: 0
+  isNoise: 0
+  source: 1
