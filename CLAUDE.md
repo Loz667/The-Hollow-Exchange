@@ -1,0 +1,130 @@
+# The Hollow Exchange: project guide for Claude
+
+The Hollow Exchange is a roguelite shop game: a shopkeeper investigates each patron's problem, crafts gear, sends the patron into the Hollow and reads a Raven Report of how the descent went. This repository holds the Unity prototype.
+
+## Read first
+
+- `docs/BuildPrompt.md`: the full build plan, phases 0 to 16, seed content and expected test values. It is the specification.
+- `docs/EfficientWorkingGuide.md`: how to work. Short version: one phase at a time, define "done" first, real wired features only, verify in proportion, never report a check as passed unless it was run, finish with what was delivered, what was verified and what is left.
+
+## Project facts
+
+- Unity project folder: `The Hollow Exchange Prototype/`. Unity version 6000.3.17f1.
+- Assemblies: `HollowExchange.Data`, `.Core`, `.Debug` (namespace `HollowExchange.DebugHarness`), `.Editor` (editor only), `.Tests`, and from Phase 13 `.Presentation`.
+- Code style: SOLID, plain C# for rules, thin MonoBehaviours, events not singletons, no magic strings, result objects (not exceptions) for refusals, small files with XML summaries.
+- Input: the Unity Input System package only. Camera: third-person isometric. Visuals: greybox only.
+- Single programmer.
+
+## Status
+
+| Phase | What | Tests passing in total | Status |
+| --- | --- | --- | --- |
+| 0 | Skeleton | 4 | Verified |
+| 1 | Data model and validation | 42 | Verified |
+| 2 | Randomness and run state | 74 | Verified |
+| 3 | State machine | 89 | Verified |
+| 4 | Inventory, economy, rotating supplier | 131 | Verified |
+| 5 | Knowledge ledger | 156 | Verified |
+| 6 to 16 | See the build prompt | | Not started |
+
+Next steps, in order:
+
+1. Start Phase 6 (crafting).
+
+Update this table whenever a phase is verified.
+
+## Compile and test from the command line
+
+Unity must be CLOSED first: batch mode cannot open a project that is already open in the editor.
+
+```
+"C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\Unity.exe" -batchmode -projectPath "C:\Users\loren\Documents\GitHub\The-Hollow-Exchange\The Hollow Exchange Prototype" -runTests -testPlatform EditMode -testResults "C:\Users\loren\Documents\GitHub\The-Hollow-Exchange\The Hollow Exchange Prototype\Logs\TestResults.xml" -logFile "C:\Users\loren\Documents\GitHub\The-Hollow-Exchange\The Hollow Exchange Prototype\Logs\UnityTests.log"
+```
+
+- Do not add `-quit`: `-runTests` exits by itself.
+- Read `Logs/TestResults.xml` for the counts (`total`, `passed`, `failed` on the `test-run` element) and `Logs/UnityTests.log` for compile errors (search for `error CS`).
+- `Logs/` is ignored by git, so these files are never committed.
+- If the editor path is wrong, find `Unity.exe` under `C:\Program Files\Unity\Hub\Editor\`.
+
+## Decisions already made (do not change without asking)
+
+- Tags are assets (`TagDefinition`), not enums or strings. An insight rule is a group of any-of tags plus a minimum count, and each piece of evidence can satisfy only one rule of the same insight (`InsightMatcher`).
+- `RecipeDefinition.UnlockInsight` is the source of truth for recipe locking. `CauseDefinition.DiagnosisInsight` is the source of truth for diagnosis. The validator checks the other side agrees.
+- `RunDefinition` holds the rosters (insights, recipes, supplier ingredients, base ingredient, unlocks) so the validator can find unreachable content.
+- Definitions are read-only. Tests and editor tools fill them through `internal` setup methods (`InternalsVisibleTo` in each assembly's `AssemblyInfo.cs`).
+- Randomness: one run seed, five streams (`RandomPurpose`), derived with a fixed mixing function. `NextInt(min, max)` excludes max. A test pins the derived seeds; never change the derivation.
+- `RunState.Gold` is the single source of truth for gold and `Economy` is its only writer. `NightIndex` (0-based) is also the patron index.
+- State machine: Crafting can go back to Investigating. RunEnd is reachable only from NightEnd. Requesting a transition inside an `OnStateChanged` handler throws.
+- Knowledge ledger: one per run, never reset between patrons. Evidence is passed as `EvidenceDefinition`, not an Id string. ProposeInsight accepts only collected evidence (otherwise `InvalidEvidence`), allows extra clues, and unlocks the first not-yet-known insight in `RunDefinition.Insights` order that is satisfied. Unlocking confirms every collected (and later collected) evidence carrying any tag from that insight's rules. Recognised insights (from the profile, Phase 10) are passed to the constructor and only confirm evidence; they never unlock insights or recipes.
+- Supplier: restocks itself on entering NightStart. Base ingredient always stocked, plus 1 to all of the others (seeded), in roster order. Multipliers 80/100/120 percent. Stock quantity is unlimited. The discount is applied when a price is read, with whole-number maths and halves rounding up.
+
+## Open questions (ask the user before the phase that needs them)
+
+- Phase 7: the seed has 2 patron templates for a 3-patron run. Proposed: draw with replacement, avoiding an immediate repeat.
+- Phase 10: the boon pick currently happens even after the patron death that ends the run.
+- Phase 12: which evidence comes from dialogue and which from inspection.
+
+## Folder layout
+
+Scripts are grouped by system. Each folder stays inside its assembly's root folder (the `.asmdef` stays where it is), so moving files between subfolders changes nothing about compilation. Namespaces stay as they are (`HollowExchange.Data`, `HollowExchange.Core` and so on); folder names do not have to match namespaces. New files go in the folder for their system; create the folder if it does not exist.
+
+```
+Assets/Scripts/
+  Data/                    HollowExchange.Data.asmdef, AssemblyInfo.cs, DataAssembly.cs
+    Common/                DefinitionBase, TagDefinition, StatType, StatValue, IngredientAmount
+    Validation/            ValidationReport, ContentValidator
+    Ingredients/           IngredientDefinition
+    Evidence/              EvidenceDefinition, EvidenceSource
+    Insights/              InsightDefinition, InsightRule, InsightMatcher
+    Causes/                CauseDefinition, HazardDefinition
+    Recipes/               RecipeDefinition
+    Patrons/               PatronTemplate, DialogueLine
+    Boons/                 BoonDefinition
+    Unlocks/               UnlockDefinition
+    Run/                   RunDefinition
+  Core/                    HollowExchange.Core.asmdef, AssemblyInfo.cs
+    Bootstrap/             GameManager
+    StateMachine/          GameState, GameStateMachine
+    Randomness/            IRandomSource, IRandomStreams, RandomPurpose, SeededRandomStreams, SystemRandomSource
+    Run/                   RunState, RunModifiers, PatronOutcome, PatronResult
+    Transactions/          TransactionResult, TransactionFailure (shared by inventory, economy and supplier)
+    Inventory/             Inventory
+    Economy/               Economy, GoldTransaction
+    Supplier/              Supplier, SupplierOffer, SupplierPricing
+    Knowledge/             KnowledgeLedger, EvidenceState, EvidenceCollectOutcome, InsightProposalOutcome, InsightProposalResult
+    Crafting/              Phase 6
+    Patrons/               Phase 7
+    Descent/               Phase 8 (descent simulator, Raven Report)
+    Boons/                 Phase 9
+    Meta/                  Phase 10 (night end, run end, profile, save, unlocks)
+  Debug/                   HollowExchange.Debug.asmdef (Phase 11 harness)
+  Editor/                  HollowExchange.Editor.asmdef
+    Bootstrap/             BootstrapSceneBuilder
+    Validation/            ContentValidationMenu
+    Seed/                  Phase 12
+  Presentation/            Phase 13 onward (own asmdef)
+Assets/Tests/EditMode/     HollowExchange.Tests.asmdef
+  Support/                 ContentTestBase, WorldTestBase, FixedRandomSource
+  Setup/                   AssemblyWiringTests
+  Data/                    DefinitionBehaviourTests, InsightMatcherTests, WorldValidationTests
+  Randomness/              RandomStreamsTests, FixedRandomStubTests
+  Run/                     RunStateTests, RunModifiersTests
+  StateMachine/            GameStateMachineTests
+  Inventory/               InventoryTests
+  Economy/                 EconomyTests
+  Supplier/                SupplierTests, SupplierPricingTests
+  Knowledge/               KnowledgeLedgerTests
+```
+
+### Moving files safely
+
+Every Unity file has a `.meta` file next to it holding its GUID. A file and its `.meta` must always move together, or Unity creates a new GUID and references break.
+
+- Easiest: move files in Unity's Project window. Unity moves the `.meta` files itself.
+- From the command line, with Unity CLOSED: `git mv` the file AND its `.meta`, and `git mv` each new folder's `.meta` too if you rename a folder. Never create `.meta` files by hand.
+- After moving, open Unity (or run the batch test command), check there are no compile errors and that the test count is unchanged.
+
+## Housekeeping
+
+- `.csproj` files for `Fellowship.*`, `HollowExchange.Runtime` and `HFDownloader` in the Unity folder are stale files Unity generated earlier; git ignores them. The other programmer's single-commission slice (`Fellowship.*`) is a separate fallback and must not be mixed into this project.
+- The old single-commission prototype (174 tests) is the fallback demo. Reuse code from it only by copying deliberately.
