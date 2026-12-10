@@ -1,0 +1,6 @@
+{
+  "name": "HollowExchange.Presentation",
+  "rootNamespace": "HollowExchange.Presentation",
+  "references": [ "HollowExchange.Data", "HollowExchange.Core", "Unity.InputSystem" ],
+  "autoReferenced": false
+}

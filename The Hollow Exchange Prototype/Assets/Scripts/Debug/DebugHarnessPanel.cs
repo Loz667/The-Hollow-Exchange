@@ -23,6 +23,13 @@ namespace HollowExchange.DebugHarness
         RavenReport lastReport;
         readonly HashSet<EvidenceDefinition> selected = new HashSet<EvidenceDefinition>();
 
+        /// <summary>Whether the full panel is shown (otherwise only a "Show harness" button).</summary>
+        public bool Visible
+        {
+            get => visible;
+            set => visible = value;
+        }
+
         void OnEnable()
         {
             game = GetComponent<GameManager>();
