@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0420ba061d1645dabff01b7e7295d687, type: 3}
+  m_Name: FellowshipContent
+  m_EditorClassIdentifier: Fellowship.Content::Fellowship.VerticalSlice.FellowshipContent
+  startingGold: 24
+  rent: 12
+  commissionText: Mara brings a ruined shield from the mine. Forge one replacement before she returns tonight. You can deliver a basic shield immediately, or investigate the damage for a more suitable coating.
+  testimonyText: Mara recalls squeezing past a blue mineral seam on her last descent. Her shield scraped the seam, and she noticed blue dust on its rim afterward. She does not know what the mineral was.
+  teaserText: 'The Trembling Pick - the miners'' tools have begun shaking apart. Another commission is coming.'
+  newClueText: 'New clue: miners'' picks shake apart even when no one is using them.'
+  materials:
+  - id: 1
+    name: Iron plate
+    description: The base of every shield. A sturdy plate from your remaining workshop stock.
+    startingQuantity: 2
+    price: 4
+    vendorStock: 2
+    unlockRule: 0
+  - id: 2
+    name: Tanned leather
+    description: A basic shield's lining and straps.
+    startingQuantity: 1
+    price: 3
+    vendorStock: 2
+    unlockRule: 0
+  - id: 3
+    name: Neutralising extract
+    description: A fantasy botanical coating that calms the mine's corrosive seep.
+    startingQuantity: 0
+    price: 5
+    vendorStock: 2
+    unlockRule: 0
+  - id: 4
+    name: Blue mineral
+    description: A reactive mineral used with extract to strengthen the shield's coating. Its application requires a confirmed deduction.
+    startingQuantity: 0
+    price: 8
+    vendorStock: 1
+    unlockRule: 1
+  - id: 5
+    name: Pale-blue field crystal
+    description: Mara's returned field sample. A newly available ingredient for a future commission.
+    startingQuantity: 0
+    price: 0
+    vendorStock: 0
+    unlockRule: 2
+  recipes:
+  - id: 0
+    name: Reinforced shield
+    ingredients: 0100000002000000
+    craftCost: 0
+    quality: 45
+    effectiveness: 30
+    risk: 70
+    payment: 20
+    deliveryReaction: 'Mara: Sturdy work. I will take this shield on my next descent and hope it lasts.'
+    morningReport: Mara returns shaken. The reinforced shield held against blows, but corrosion continued along its plate and straps. She retreated before reaching the lower gallery.
+  - id: 1
+    name: Neutralising shield
+    ingredients: 0100000003000000
+    craftCost: 3
+    quality: 70
+    effectiveness: 75
+    risk: 25
+    payment: 28
+    deliveryReaction: 'Mara: A coating for the damage itself? That gives me a chance to get through.'
+    morningReport: Mara returns safely. The neutralising coating resisted the corrosion and let her cross the gallery. Pale-blue pools remain beneath the workings; the mine is still hiding their source.
+  - id: 2
+    name: Reactive mineral shield
+    ingredients: 010000000400000003000000
+    craftCost: 4
+    quality: 90
+    effectiveness: 95
+    risk: 5
+    payment: 34
+    deliveryReaction: 'Mara: You found what was eating the shield - and made it part of the answer. I will bring back what I can.'
+    morningReport: Mara returns with the shield intact. Its reactive coating held through the pale-blue pools, allowing her to explore the lower gallery and bring back a pale-blue field crystal. The sample is now a real ingredient in your inventory.
+  research:
+  - id: 0
+    name: Ask about neutralising extract
+    price: 2
+    note: 'Supplier note: the extract settles the mine''s corrosive seep. Compare damage to metal and leather in the Notebook before drawing a conclusion.'
+  - id: 1
+    name: Ask about blue mineral
+    price: 3
+    note: 'Supplier note: blue mineral reacts with the extract in a protective coating. Testimony is only a lead; link physical residue to the damaged materials and confirm your deduction.'

@@ -1,0 +1,6 @@
+{
+  "name": "Fellowship.Content",
+  "rootNamespace": "Fellowship.VerticalSlice",
+  "references": ["Fellowship.Domain"],
+  "autoReferenced": true
+}
