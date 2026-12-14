@@ -17,6 +17,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: HX_Sign
+    second: {fileID: 2100000, guid: 6955381b84b3d9d44b855a1edd8e97b7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: KB3D_DKF_BeamB4
     second: {fileID: 2100000, guid: 4b75d1447b911b74b80420d1c26928f9, type: 2}
   - first:
