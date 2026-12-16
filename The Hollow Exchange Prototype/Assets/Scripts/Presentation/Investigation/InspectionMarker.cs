@@ -10,7 +10,7 @@ namespace HollowExchange.Presentation
     public sealed class InspectionMarker : MonoBehaviour, IInteractable
     {
         static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
-        static readonly int EmissionId = Shader.PropertyToID("_EmissionColor");
+        static readonly int EmissionId = Shader.PropertyToID("_EmissiveColor");
 
         static readonly Color Glow = new Color(0.4f, 0.95f, 1f);
         static readonly Color Dark = new Color(0.15f, 0.15f, 0.18f);
@@ -37,7 +37,7 @@ namespace HollowExchange.Presentation
 
         public bool IsInteractable => investigation != null && investigation.IsInspectable(evidence);
 
-        public string Prompt => "Inspect";
+        public string Prompt => "Inspect the gear";
 
         public string Interact() => investigation.Inspect(evidence);
 

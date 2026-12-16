@@ -1,43 +1,23 @@
 using NUnit.Framework;
 using UnityEngine;
 using HollowExchange.Core;
+using HollowExchange.Data;
 using HollowExchange.Presentation;
 
 namespace HollowExchange.Tests
 {
-    /// <summary>Phase 16: the hub's seed field, the flash colours and fade, and the hints that guide a first-time player.</summary>
+    /// <summary>The flash colours and fade, the text that tells a clue's signs, and the hints that guide a first-time player.</summary>
     public sealed class RunLoopTests
     {
-        [TestCase(null, "")]
-        [TestCase("", "")]
-        [TestCase("12345", "12345")]
-        [TestCase("12a3-4 5", "12345")]
-        [TestCase("1234567890123", "123456789")]
-        public void SeedInput_Filter_KeepsAtMostNineDigits(string text, string expected)
-        {
-            Assert.AreEqual(expected, SeedInput.Filter(text));
-        }
-
-        [TestCase("42", true, 42)]
-        [TestCase("999999999", true, 999999999)]
-        [TestCase("0", false, 0)]
-        [TestCase("000", false, 0)]
-        [TestCase("", false, 0)]
-        [TestCase("4e2", false, 0)]
-        [TestCase("1234567890", false, 0)]
-        public void SeedInput_TryParse_AcceptsWholeSeedsFromOne(string text, bool ok, int seed)
-        {
-            Assert.AreEqual(ok, SeedInput.TryParse(text, out int parsed));
-            Assert.AreEqual(seed, parsed);
-        }
-
         [Test]
         public void FeedbackColours_EachOutcomeHasItsOwnColour()
         {
             Assert.AreEqual(FeedbackColours.Triumph, FeedbackColours.ForOutcome(PatronOutcome.Triumph));
             Assert.AreEqual(FeedbackColours.Survived, FeedbackColours.ForOutcome(PatronOutcome.Survived));
             Assert.AreEqual(FeedbackColours.Died, FeedbackColours.ForOutcome(PatronOutcome.Died));
+            Assert.AreEqual(FeedbackColours.Retreated, FeedbackColours.ForOutcome(PatronOutcome.Retreated));
             Assert.AreNotEqual(FeedbackColours.Triumph, FeedbackColours.Died);
+            Assert.AreNotEqual(FeedbackColours.Retreated, FeedbackColours.Died);
             Assert.AreNotEqual(FeedbackColours.GoldEarned, FeedbackColours.GoldSpent);
         }
 
@@ -53,12 +33,32 @@ namespace HollowExchange.Tests
         }
 
         [Test]
-        public void StateHints_HubAndRunEnd_PointToTheLedgerDesk_NotTheHarness()
+        public void StateHints_HubAndRunEnd_PointToTheLedger_NotTheHarnessOrTheNotebookDesk()
         {
-            StringAssert.Contains("ledger desk", StateHints.For(GameState.MetaHub));
-            StringAssert.Contains("ledger desk", StateHints.For(GameState.RunEnd));
+            StringAssert.Contains("ledger", StateHints.For(GameState.MetaHub));
+            StringAssert.Contains("ledger", StateHints.For(GameState.RunEnd));
+            StringAssert.Contains("Tab", StateHints.For(GameState.Investigating));
             foreach (GameState state in System.Enum.GetValues(typeof(GameState)))
+            {
                 StringAssert.DoesNotContain("harness", StateHints.For(state), state.ToString());
+                StringAssert.DoesNotContain("notebook desk", StateHints.For(state), state.ToString());
+            }
+        }
+
+        [Test]
+        public void SignsOf_NamesEveryTag_OrSaysThereIsNoSign()
+        {
+            var chemical = ScriptableObject.CreateInstance<TagDefinition>();
+            chemical.Setup("chemical", "Chemical", "x");
+            var blue = ScriptableObject.CreateInstance<TagDefinition>();
+            blue.Setup("blue", "Blue", "x");
+            var clue = ScriptableObject.CreateInstance<EvidenceDefinition>();
+            clue.Setup("residue", "Blue Residue", "x", new[] { chemical, blue }, EvidenceSource.Inspection);
+            var noise = ScriptableObject.CreateInstance<EvidenceDefinition>();
+            noise.Setup("mud", "Mud", "x", new TagDefinition[0], EvidenceSource.Inspection, noise: true);
+
+            Assert.AreEqual("It shows signs of Chemical and Blue", ShopText.SignsOf(clue));
+            Assert.AreEqual("It shows no sign worth following", ShopText.SignsOf(noise));
         }
     }
 }

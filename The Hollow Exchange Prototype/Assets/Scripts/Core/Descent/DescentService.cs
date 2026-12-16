@@ -4,10 +4,11 @@ using System.Collections.Generic;
 namespace HollowExchange.Core
 {
     /// <summary>
-    /// Sends the night's patron into the Hollow with a crafted item. Send simulates the descent with the run's
-    /// DescentVariance stream and applies the report at once: pays the gold, records the patron result (which is how
-    /// deaths are counted), grants the clue evidence to the ledger, sets the patron's Fate, then raises
-    /// OnRavenReportReady. A refusal changes nothing. Plain C#.
+    /// Sends tonight's patron into the Hollow with a crafted item. Send simulates the descent with the run's
+    /// DescentVariance stream, starting from the patron's progress on earlier visits, and applies the report at once:
+    /// pays the gold, grants the clue evidence to the ledger, sets the patron's Fate and progress, records the result
+    /// once the patron is finished (cleared or died; a retreat is counted separately), then raises OnRavenReportReady.
+    /// Thresholds scale with the number of patrons the run has finished. A refusal changes nothing. Plain C#.
     /// </summary>
     public sealed class DescentService
     {
@@ -33,13 +34,13 @@ namespace HollowExchange.Core
         {
             if (encounter == null) return SendResult.Fail(SendFailure.NoEncounter, "There is no patron to send.");
             if (item == null) return SendResult.Fail(SendFailure.NoItem, "Craft an item before sending the patron.");
-            if (encounter.Patron.Fate.HasValue)
+            if (encounter.IsSent || encounter.Patron.IsFinished)
                 return SendResult.Fail(SendFailure.AlreadySent, encounter.Patron.Template.DisplayName + " has already been sent.");
             if (usedItems.Contains(item))
                 return SendResult.Fail(SendFailure.ItemAlreadyUsed, "That item has already gone into the Hollow.");
 
             var report = DescentSimulator.Simulate(state.Definition, encounter.Patron.Template, encounter.Cause, item,
-                ledger.GetInsights(), state.Modifiers, encounter.Patron.NightIndex,
+                ledger.GetInsights(), state.Modifiers, state.PatronsServed, encounter.Patron.Progress,
                 state.Streams.Get(RandomPurpose.DescentVariance));
 
             Apply(encounter, item, report);
@@ -49,13 +50,24 @@ namespace HollowExchange.Core
         void Apply(Encounter encounter, CraftedItem item, RavenReport report)
         {
             usedItems.Add(item);
-            encounter.Patron.Fate = report.Outcome;
+            var patron = encounter.Patron;
+            encounter.IsSent = true;
+            patron.Fate = report.Outcome;
+            patron.Progress = report.Progress;
 
             if (report.GoldEarned > 0)
-                economy.Earn(report.GoldEarned, encounter.Patron.Template.DisplayName + " paid (" + report.Outcome + ")");
+                economy.Earn(report.GoldEarned, patron.Template.DisplayName + " paid (" + report.Outcome + ")");
 
-            state.RecordPatronResult(new PatronResult(report.PatronIndex, report.Patron, report.Cause, report.Outcome,
-                report.GoldEarned, report.RenownContribution, report.DiscoveryGranted));
+            if (report.Outcome == PatronOutcome.Retreated)
+            {
+                patron.RetreatedOnNight = state.NightIndex;
+                state.RecordRetreat();
+            }
+            else
+            {
+                state.RecordPatronResult(new PatronResult(report.PatronIndex, report.Patron, report.Cause,
+                    report.Outcome, report.GoldEarned, report.RenownContribution, report.DiscoveryGranted));
+            }
 
             foreach (var clue in report.ClueEvidence) ledger.CollectEvidence(clue);
 

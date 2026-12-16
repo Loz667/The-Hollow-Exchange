@@ -5,8 +5,8 @@ namespace HollowExchange.Presentation
 {
     /// <summary>
     /// Shows tonight's patron as a capsule: when a new patron arrives it appears at the door and walks to the far
-    /// side of the counter. Its name is drawn above it, with the problem text until the patron has been greeted.
-    /// Shown only while the patron is in the shop.
+    /// side of the counter, where it waits silently to be talked to. Its name is drawn above it. Shown only while the
+    /// patron is in the shop.
     /// </summary>
     public sealed class PatronPresenter : MonoBehaviour
     {
@@ -70,17 +70,14 @@ namespace HollowExchange.Presentation
         void OnGUI()
         {
             if (patron == null || !patron.gameObject.activeSelf || shown == null || Camera.main == null) return;
-            Vector3 screen = Camera.main.WorldToScreenPoint(patron.position + Vector3.up * labelHeight);
-            if (screen.z < 0f) return;
-
             var template = shown.Patron.Template;
-            var nameStyle = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold };
-            float y = Screen.height - screen.y;
-            GUI.Label(new Rect(screen.x - 100f, y - 12f, 200f, 24f), template.DisplayName + " the " + template.Archetype, nameStyle);
+            string name = template.DisplayName + " the " + template.Archetype;
+            if (shown.IsReturn) name += " (back again)";
 
-            if (game.Session == null || game.Session.CurrentState != GameState.NightStart) return;
-            var bubble = new GUIStyle(GUI.skin.box) { wordWrap = true, alignment = TextAnchor.MiddleCenter };
-            GUI.Box(new Rect(screen.x - 150f, y - 70f, 300f, 52f), "\"" + template.ProblemText + "\"", bubble);
+            var matrix = ShopGui.Begin();
+            ShopGui.WorldLabel(Camera.main, patron.position + Vector3.up * labelHeight, name,
+                ShopGui.SceneLabel(ShopGui.BodySize, Color.white), 460f);
+            ShopGui.End(matrix);
         }
     }
 }

@@ -43,15 +43,20 @@ namespace HollowExchange.Core
         /// <summary>Current gold. Phase 4's Economy is the only code that changes it.</summary>
         public int Gold { get; internal set; }
 
-        /// <summary>0 for the first night. Also the patron index, since each night serves one patron.</summary>
+        /// <summary>0 for the first night. One patron comes each night: a new one or one returning.</summary>
         public int NightIndex { get; private set; }
 
         /// <summary>1 for the first night (for display).</summary>
         public int NightNumber => NightIndex + 1;
 
+        /// <summary>Finished patrons only (cleared or died). A patron who turned back is not here until they finish.</summary>
         public IReadOnlyList<PatronResult> History => history;
 
+        /// <summary>Patrons whose descent is over (cleared or died).</summary>
         public int PatronsServed => history.Count;
+
+        /// <summary>How many times a patron has turned back this run.</summary>
+        public int Retreats { get; private set; }
         public int PatronsSurvived => Count(r => r.Outcome != PatronOutcome.Died);
         public int Triumphs => Count(r => r.Outcome == PatronOutcome.Triumph);
         public int Discoveries => Count(r => r.DiscoveryGranted);
@@ -70,6 +75,11 @@ namespace HollowExchange.Core
         {
             NightIndex++;
             OnNightChanged?.Invoke(NightIndex);
+        }
+
+        internal void RecordRetreat()
+        {
+            Retreats++;
         }
 
         /// <summary>Adds a finished patron to the history. A null result is ignored.</summary>

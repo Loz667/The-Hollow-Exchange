@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using NUnit.Framework;
 using HollowExchange.Core;
 using HollowExchange.Data;
@@ -220,15 +221,72 @@ namespace HollowExchange.Tests
         }
 
         [Test]
-        public void ProposeInsight_ExtraUnrelatedClues_StillUnlocks()
+        public void ProposeInsight_AClueWithNoSign_IsNotConnected_AndSaysWhy()
         {
             var ledger = NewLedger();
             CollectAll(ledger, Pitting, StrapDecay, Scuffed);
 
             var result = ledger.ProposeInsight(new[] { Pitting, Scuffed, StrapDecay });
 
-            Assert.AreEqual(InsightProposalOutcome.Unlocked, result.Outcome);
-            Assert.AreSame(ChemicalDamage, result.Insight);
+            Assert.AreEqual(InsightProposalOutcome.NoConnection, result.Outcome);
+            StringAssert.Contains(Scuffed.DisplayName, result.Message);
+            StringAssert.Contains("no sign", result.Message);
+            Assert.IsFalse(ledger.HasInsight(ChemicalDamage));
+        }
+
+        [Test]
+        public void ProposeInsight_AClueThatPointsElsewhere_IsNotConnected()
+        {
+            // Pitting + Strap Decay complete Chemical Damage, but a Frost clue belongs to no rule of it.
+            var frost = MakeEvidence("rime", EvidenceSource.Inspection, new[] { MakeTag("frost") });
+            var ledger = NewLedger();
+            CollectAll(ledger, Pitting, StrapDecay, frost);
+
+            var result = ledger.ProposeInsight(new[] { Pitting, StrapDecay, frost });
+
+            Assert.AreEqual(InsightProposalOutcome.NoConnection, result.Outcome);
+            StringAssert.Contains("do not point the same way", result.Message);
+            Assert.IsEmpty(ledger.GetInsights());
+        }
+
+        [Test]
+        public void ProposeInsight_OneClue_ProvesNothingOnItsOwn()
+        {
+            var ledger = NewLedger();
+            CollectAll(ledger, Pitting);
+
+            var result = ledger.ProposeInsight(new[] { Pitting });
+
+            Assert.AreEqual(InsightProposalOutcome.NoConnection, result.Outcome);
+            StringAssert.Contains("on its own", result.Message);
+        }
+
+        [Test]
+        public void ProposeInsight_SharedSignButNotEnough_SaysSomethingIsMissing()
+        {
+            var frostTag = MakeTag("frost");
+            var rime = MakeEvidence("rime", EvidenceSource.Inspection, new[] { frostTag });
+            var numb = MakeEvidence("numb_fingers", EvidenceSource.Dialogue, new[] { frostTag });
+            var ledger = NewLedger();
+            CollectAll(ledger, rime, numb);
+
+            var result = ledger.ProposeInsight(new[] { rime, numb });
+
+            Assert.AreEqual(InsightProposalOutcome.NoConnection, result.Outcome);
+            StringAssert.Contains("Something is missing", result.Message);
+        }
+
+        [Test]
+        public void GetSigns_GroupsCollectedCluesByTag_InFirstSeenOrder()
+        {
+            var ledger = NewLedger();
+            CollectAll(ledger, Pitting, Scuffed, Residue);
+
+            var signs = ledger.GetSigns();
+
+            CollectionAssert.AreEqual(new[] { Chemical, Blue }, signs.Select(s => s.Key));
+            CollectionAssert.AreEqual(new[] { Pitting, Residue }, signs[0].Value);
+            CollectionAssert.AreEqual(new[] { Residue }, signs[1].Value);
         }
 
         [Test]

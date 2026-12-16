@@ -47,10 +47,10 @@ namespace HollowExchange.Presentation
         void OnGUI()
         {
             if (shown == null || item == null || !item.gameObject.activeSelf || Camera.main == null) return;
-            Vector3 screen = Camera.main.WorldToScreenPoint(item.position + Vector3.up * labelHeight);
-            if (screen.z < 0f) return;
-            var style = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold };
-            GUI.Label(new Rect(screen.x - 100f, Screen.height - screen.y - 12f, 200f, 24f), shown.Recipe.DisplayName, style);
+            var matrix = ShopGui.Begin();
+            ShopGui.WorldLabel(Camera.main, item.position + Vector3.up * labelHeight, shown.Recipe.DisplayName,
+                ShopGui.SceneLabel(ShopGui.BodySize, Color.white));
+            ShopGui.End(matrix);
         }
     }
 }

@@ -69,8 +69,10 @@ namespace HollowExchange.Presentation
             GUI.color = new Color(0f, 0f, 0f, alpha);
             GUI.DrawTexture(new Rect(0f, 0f, Screen.width, Screen.height), Texture2D.whiteTexture);
             GUI.color = new Color(1f, 1f, 1f, alpha);
-            caption = caption ?? new GUIStyle(GUI.skin.label) { fontSize = 24, alignment = TextAnchor.MiddleCenter };
-            GUI.Label(new Rect(0f, 0f, Screen.width, Screen.height), t < 0.5f ? "The night passes..." : "Morning.", caption);
+            var matrix = ShopGui.Begin();
+            caption = caption ?? new GUIStyle(GUI.skin.label) { fontSize = ShopGui.TitleSize, alignment = TextAnchor.MiddleCenter };
+            GUI.Label(ShopGui.FullScreen, t < 0.5f ? "The night passes..." : "Morning.", caption);
+            ShopGui.End(matrix);
             GUI.color = previous;
         }
     }

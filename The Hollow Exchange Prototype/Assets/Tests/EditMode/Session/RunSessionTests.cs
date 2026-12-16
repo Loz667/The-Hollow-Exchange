@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using NUnit.Framework;
+using HollowExchange.Data;
 using HollowExchange.Core;
 
 namespace HollowExchange.Tests
@@ -35,17 +36,21 @@ namespace HollowExchange.Tests
             Assert.IsTrue(result.Success, result.Message);
         }
 
-        /// <summary>Plays one night the same way every time: reveal all, craft Reinforced Gear, take the first boon.</summary>
-        RavenReport PlayNight(RunSession session)
+        /// <summary>Plays one night the same way every time: reveal all, craft Reinforced Gear (or the given recipe),
+        /// take the first boon.</summary>
+        RavenReport PlayNight(RunSession session, RecipeDefinition recipe = null)
         {
+            recipe = recipe ?? Reinforced;
             Ok(session.BeginInvestigation());
             foreach (var item in session.Encounter.Evidence)
                 if (!session.Ledger.HasEvidence(item.Evidence)) Ok(session.RevealEvidence(item.Evidence));
+            if (recipe != Reinforced)
+                foreach (var sign in session.Ledger.GetSigns())
+                    if (sign.Value.Count >= 2) session.Ledger.ProposeInsight(sign.Value);
             Ok(session.GoToCrafting());
-            session.Inventory.Add(Iron, 1);
-            session.Inventory.Add(Leather, 1);
+            foreach (var amount in recipe.RequiredIngredients) session.Inventory.Add(amount.Ingredient, amount.Count);
 
-            var craft = session.Craft(Reinforced);
+            var craft = session.Craft(recipe);
             Assert.IsTrue(craft.Success, craft.Message);
             var sent = session.Send();
             Assert.IsTrue(sent.Success, sent.Message);
@@ -216,11 +221,34 @@ namespace HollowExchange.Tests
             Run.SetNumbers(patronCount: 1, boonChoicesPerPick: 2);
             var session = NewSession(8);
             Ok(session.Begin());
-            PlayNight(session);
+            var report = PlayNight(session, Neutralised);
 
+            Assert.AreEqual(PatronOutcome.Triumph, report.Outcome);
             Assert.IsTrue(session.IsRunOver);
             Assert.IsFalse(session.NextNight().Success);
             Ok(session.FinishRun());
+        }
+
+        [Test]
+        public void PatronWhoTurnedBack_KeepsTheRunGoing_AndReturnsWithTheSameProblem()
+        {
+            Run.SetNumbers(patronCount: 1, boonChoicesPerPick: 2);
+            var session = NewSession(8);
+            Ok(session.Begin());
+            var first = session.Encounter;
+
+            var report = PlayNight(session);
+
+            Assert.AreEqual(PatronOutcome.Retreated, report.Outcome);
+            Assert.IsFalse(session.IsRunOver, "The only patron is still waiting to finish.");
+            Ok(session.NextNight());
+            Assert.AreSame(first.Patron, session.Encounter.Patron);
+            Assert.IsTrue(session.Encounter.IsReturn);
+
+            var second = PlayNight(session, Neutralised);
+            Assert.AreEqual(1, second.RoomsClearedBefore);
+            Assert.AreEqual(PatronOutcome.Survived, second.Outcome);
+            Assert.IsTrue(session.IsRunOver);
         }
 
         [Test]

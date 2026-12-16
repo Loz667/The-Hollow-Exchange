@@ -5,8 +5,8 @@ using HollowExchange.EditorTools;
 namespace HollowExchange.Tests
 {
     /// <summary>
-    /// Phase 16: pins the demo seeds in docs/DemoSeeds.md. If a rule or the seed content changes, these fail and the
-    /// document must be updated (search again with DemoSeeds).
+    /// Pins the demo seeds in docs/DemoSeeds.md. If a rule or the seed content changes, these fail and the document
+    /// must be updated (search again with DemoSeeds).
     /// </summary>
     public sealed class DemoSeedTests
     {
@@ -21,10 +21,13 @@ namespace HollowExchange.Tests
             foreach (var definition in c.All) UnityEngine.Object.DestroyImmediate(definition);
         }
 
+        DemoStep Reinforced => DemoStep.CraftWithoutDiagnosing(c.ReinforcedGear);
+        static DemoStep Diagnose => DemoStep.DiagnoseAndCraft();
+
         [Test]
         public void Seed1_Night1_DiagnosedNeutralisedGear_Triumph()
         {
-            var night = DemoSeeds.Play(c.Run, 1, new[] { DemoStep.DiagnoseAndCraft() });
+            var night = DemoSeeds.Play(c.Run, 1, new[] { Diagnose });
 
             Assert.IsTrue(night.Playable, night.Note);
             Assert.AreEqual("Mara", night.Patron);
@@ -34,32 +37,45 @@ namespace HollowExchange.Tests
         }
 
         [Test]
-        public void Seed1_Night1_ReinforcedGearWithoutDiagnosing_Survived()
+        public void Seed1_Night1_ReinforcedGearWithoutDiagnosing_TurnsBack()
         {
-            var night = DemoSeeds.Play(c.Run, 1, new[] { DemoStep.CraftWithoutDiagnosing(c.ReinforcedGear) });
+            var night = DemoSeeds.Play(c.Run, 1, new[] { Reinforced });
 
             Assert.IsTrue(night.Playable, night.Note);
             Assert.AreEqual("Mara", night.Patron);
             CollectionAssert.IsEmpty(night.Bought, "The starting stock covers Reinforced Gear.");
-            Assert.AreEqual(PatronOutcome.Survived, night.Outcome);
+            Assert.AreEqual(PatronOutcome.Retreated, night.Outcome);
+            StringAssert.Contains("turned back", night.Note);
         }
 
         [Test]
-        public void Seed3_Night2_NeutralisedGearForTheWrongCause_Died()
+        public void Seed3_Night3_MaraReturns_AndMakesItThrough()
         {
-            var first = DemoSeeds.Play(c.Run, 3, new[] { DemoStep.DiagnoseAndCraft() });
-            Assert.AreEqual("Mara", first.Patron);
-            Assert.AreEqual("Neutralised Gear", first.Recipe);
-            Assert.AreEqual(PatronOutcome.Triumph, first.Outcome);
+            var second = DemoSeeds.Play(c.Run, 3, new[] { Reinforced, Diagnose });
+            Assert.IsTrue(second.Playable, second.Note);
+            Assert.AreEqual("Borin", second.Patron);
+            Assert.AreEqual(PatronOutcome.Triumph, second.Outcome);
 
-            var night = DemoSeeds.Play(c.Run, 3,
-                new[] { DemoStep.DiagnoseAndCraft(), DemoStep.CraftWithoutDiagnosing(c.NeutralisedGear) });
+            var night = DemoSeeds.Play(c.Run, 3, new[] { Reinforced, Diagnose, Diagnose });
 
             Assert.IsTrue(night.Playable, night.Note);
-            Assert.AreEqual(2, night.Night);
-            Assert.AreEqual("Borin", night.Patron);
-            CollectionAssert.AreEqual(new[] { "Iron", "Neutralising Extract" }, night.Bought);
+            Assert.AreEqual(3, night.Night);
+            Assert.AreEqual("Mara", night.Patron);
+            Assert.AreEqual(2, night.Visit);
+            Assert.AreEqual(PatronOutcome.Survived, night.Outcome, night.Note);
+        }
+
+        [Test]
+        public void Seed74_Night3_TamsinReturns_WithTheSameWrongGear_AndDies()
+        {
+            var night = DemoSeeds.Play(c.Run, 74, new[] { Reinforced, Diagnose, Reinforced });
+
+            Assert.IsTrue(night.Playable, night.Note);
+            Assert.AreEqual(3, night.Night);
+            Assert.AreEqual("Tamsin", night.Patron);
+            Assert.AreEqual(2, night.Visit);
             Assert.AreEqual(PatronOutcome.Died, night.Outcome);
+            StringAssert.StartsWith("Tamsin died in Steam Vents.", night.Note);
         }
     }
 }

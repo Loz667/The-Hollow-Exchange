@@ -25,19 +25,22 @@ namespace HollowExchange.Presentation
                  "Work out why, craft them better gear and send them back down. A raven brings word of how it went.");
 
             Heading("A night");
-            Text("1. Talk to the patron at the counter. Talk again to hear what they noticed.");
-            Text("2. Inspect the glowing marks on their gear. Some are clues, some are just wear.");
-            Text("3. At the notebook desk, tick the clues that belong together and propose an insight. " +
-                 "A correct insight unlocks a recipe and makes the patron safer where the danger is.");
+            Text("1. Talk to the patron at the counter. They leave their gear on the bench. Talk again to hear what they noticed.");
+            Text("2. Inspect the glowing marks on the gear at the bench. Each clue shows signs of what marked it, or nothing at all.");
+            Text("3. Open the notebook (Tab). Mark clues that show the same sign and connect them. A sound deduction unlocks a recipe " +
+                 "and makes the patron safer where the danger is.");
             Text("4. Buy ingredients at the supplier shelf and craft at the bench (one item per night).");
             Text("5. Send the patron out through the door. In the morning, read the raven's report at the window and choose a boon.");
-            Text("6. Pay the rent. Serve every patron to win. Too many deaths, or no gold for rent, ends the run.");
+            Text("6. A failed room turns the patron back and costs them Resolve. They return on a later night, and you can craft " +
+                 "them new gear for the rooms still ahead. At 0 Resolve they die.");
+            Text("7. Pay the rent each night. Win when every patron has finished. Too many deaths, or no gold for rent, ends the run.");
 
             Heading("Between runs");
-            Text("Renown earned in every run buys unlocks at the ledger desk. Insights you found before are recognised next time.");
+            Text("Renown earned in every run buys improvements in the ledger. Insights you found before are recognised next time.");
 
             Heading("Controls");
-            Text("Move: WASD or the left stick.   Use: E or the south button.   Pause and close panels: Esc or Start.");
+            Text("Move: WASD or the left stick.   Use: E or the south button.   Notebook: Tab or the north button.   " +
+                 "Pause and close panels: Esc or Start.");
         }
     }
 }

@@ -6,8 +6,9 @@ using HollowExchange.Presentation;
 namespace HollowExchange.EditorTools
 {
     /// <summary>
-    /// What the demo does on one night. Diagnose: talk until done, inspect every mark, tick every clue, propose and
-    /// craft the recipe that unlocks. Otherwise: greet the patron only, propose nothing and craft the named recipe.
+    /// What the demo does on one night. Diagnose: talk until done, inspect every mark, connect the clues showing each
+    /// sign and craft the first recipe that unlocks. Otherwise: greet the patron only, propose nothing and craft the
+    /// named recipe.
     /// The boon is always skipped.
     /// </summary>
     public readonly struct DemoStep
@@ -28,7 +29,7 @@ namespace HollowExchange.EditorTools
         public static DemoStep CraftWithoutDiagnosing(RecipeDefinition recipe) => new DemoStep(false, recipe);
 
         public string Describe() => Diagnose
-            ? "talk until they have nothing more to say, inspect every glowing mark, tick every clue and propose; craft the recipe that unlocks"
+            ? "talk until they have nothing more to say, inspect every glowing mark, connect the clues that share a sign; craft the recipe that unlocks"
             : "greet the patron only (propose nothing); craft " + Recipe.DisplayName;
     }
 
@@ -36,12 +37,13 @@ namespace HollowExchange.EditorTools
     public readonly struct DemoNight
     {
         public DemoNight(int seed, int night, bool playable, string patron, string recipe, IReadOnlyList<string> bought,
-            PatronOutcome outcome, string note)
+            PatronOutcome outcome, string note, int visit = 1)
         {
             Seed = seed;
             Night = night;
             Playable = playable;
             Patron = patron;
+            Visit = visit;
             Recipe = recipe;
             Bought = bought;
             Outcome = outcome;
@@ -55,6 +57,9 @@ namespace HollowExchange.EditorTools
 
         public bool Playable { get; }
         public string Patron { get; }
+
+        /// <summary>The patron's visit that night: 1 on arrival, 2 or more when they came back after turning back.</summary>
+        public int Visit { get; }
         public string Recipe { get; }
         public IReadOnlyList<string> Bought { get; }
         public PatronOutcome Outcome { get; }
@@ -111,10 +116,8 @@ namespace HollowExchange.EditorTools
             {
                 foreach (var _ in session.Encounter.GetEvidenceFrom(EvidenceSource.Dialogue)) shop.Talk();
                 foreach (var item in session.Encounter.GetEvidenceFrom(EvidenceSource.Inspection)) shop.Inspect(item.Evidence);
-                var proposal = session.Ledger.ProposeInsight(session.Ledger.GetAllEvidence());
-                if (!proposal.IsUnlocked || proposal.UnlockedRecipes.Count == 0)
-                    return Unplayable(seed, night, patron, "proposing every clue unlocked no recipe");
-                recipe = proposal.UnlockedRecipes[0];
+                recipe = ConnectBySign(session.Ledger);
+                if (recipe == null) return Unplayable(seed, night, patron, "connecting the clues by sign unlocked no recipe");
             }
             if (recipe == null) return Unplayable(seed, night, patron, "no recipe to craft");
 
@@ -134,7 +137,23 @@ namespace HollowExchange.EditorTools
             if (!crafted.Success) return Unplayable(seed, night, patron, crafted.Message);
             flow.Send();
             var report = session.Descent.LastReport;
-            return new DemoNight(seed, night, true, patron, recipe.DisplayName, bought, report.Outcome, report.Summary);
+            return new DemoNight(seed, night, true, patron, recipe.DisplayName, bought, report.Outcome, report.Summary,
+                session.Encounter.Visit);
+        }
+
+        /// <summary>
+        /// Connects the clues showing each sign, in the order the notebook lists the signs, and returns the first recipe
+        /// a connection unlocks (null if none does).
+        /// </summary>
+        static RecipeDefinition ConnectBySign(KnowledgeLedger ledger)
+        {
+            foreach (var sign in ledger.GetSigns())
+            {
+                if (sign.Value.Count < 2) continue;
+                var proposal = ledger.ProposeInsight(sign.Value);
+                if (proposal.IsUnlocked && proposal.UnlockedRecipes.Count > 0) return proposal.UnlockedRecipes[0];
+            }
+            return null;
         }
 
         static DemoNight Unplayable(int seed, int night, string patron, string why) =>

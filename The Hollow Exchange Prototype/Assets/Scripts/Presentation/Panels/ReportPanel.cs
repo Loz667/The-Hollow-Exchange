@@ -38,7 +38,7 @@ namespace HollowExchange.Presentation
             var report = flow.Report;
             Text(ShopText.ReportHeader(report));
             Heading("The descent");
-            for (int i = 0; i < report.Rooms.Count; i++) Text(ShopText.Room(i, report.Rooms[i]));
+            for (int i = 0; i < report.Rooms.Count; i++) Text(ShopText.Room(report.RoomsClearedBefore + i, report.Rooms[i]));
             Heading("Result");
             Text(ShopText.ReportResult(report));
             foreach (var clue in report.ClueEvidence) Text("New clue for the notebook: " + clue.DisplayName + ".");

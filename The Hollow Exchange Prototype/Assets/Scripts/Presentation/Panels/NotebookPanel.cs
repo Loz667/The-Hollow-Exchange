@@ -6,22 +6,30 @@ using HollowExchange.Data;
 namespace HollowExchange.Presentation
 {
     /// <summary>
-    /// The notebook: every clue collected this run with its state (Suspected or Confirmed) and a tick box, a Propose
-    /// Insight button with the result message, and the insights found so far. It calls the ledger's public API only.
+    /// The notebook, drawn as a worn tome. Opened from anywhere with Tab (or the HUD button), not from a station.
+    /// Left page: every clue found this run with the signs it shows, to mark and connect. Right page: the signs
+    /// grouped with the clues that show them, and the deductions made so far with the recipes they revealed.
+    /// Connecting calls the ledger's public API only; a wrong link costs nothing and says why it failed.
     /// </summary>
     public sealed class NotebookPanel : ShopPanel
     {
-        readonly HashSet<EvidenceDefinition> ticked = new HashSet<EvidenceDefinition>();
+        readonly HashSet<EvidenceDefinition> marked = new HashSet<EvidenceDefinition>();
         RunSession session;
 
-        protected override string Title => "Notebook";
+        protected override string Title => "The Shopkeeper's Notebook";
+
+        protected override BookLook? Book => BookLook.Tome;
+
+        protected override string RightPageTitle => "Signs and deductions";
+
+        public override bool CanOpen => Session != null && Session.CurrentState != GameState.RunEnd;
 
         protected override void Update()
         {
             if (Session != session)
             {
                 session = Session;
-                ticked.Clear();
+                marked.Clear();
                 Message = string.Empty;
             }
             base.Update();
@@ -31,34 +39,65 @@ namespace HollowExchange.Presentation
         {
             var ledger = Session.Ledger;
             var evidence = ledger.GetAllEvidence();
-            if (evidence.Count == 0) Text("No clues yet. Talk to the patron and inspect their gear.");
+            if (evidence.Count == 0)
+            {
+                Note("Nothing written yet. Talk to the patron, then look over their gear at the bench.");
+                return;
+            }
+
+            Note("Mark clues that show the same sign, then connect them.");
             foreach (var clue in evidence)
             {
                 ledger.TryGetEvidenceState(clue, out var state);
-                bool on = ticked.Contains(clue);
-                bool now = GUILayout.Toggle(on, " " + clue.DisplayName + "  (" + state + ")");
-                if (now && !on) ticked.Add(clue);
-                if (!now && on) ticked.Remove(clue);
+                bool on = marked.Contains(clue);
+                string name = "<b>" + clue.DisplayName + "</b>" + (state == EvidenceState.Confirmed ? "  (understood)" : string.Empty);
+                bool now = GUILayout.Toggle(on, " " + name);
+                if (now && !on) marked.Add(clue);
+                if (!now && on) marked.Remove(clue);
+                Note("    " + clue.Description + " " + ShopText.SignsOf(clue, Style) + ".");
             }
 
-            GUILayout.Space(6);
-            GUI.enabled = ticked.Count > 0;
-            if (GUILayout.Button("Propose insight")) Propose(ledger);
+            GUILayout.Space(10);
+            GUI.enabled = marked.Count > 0;
+            if (GUILayout.Button("Connect the marked clues")) Connect(ledger);
             GUI.enabled = true;
-
-            var insights = ledger.GetInsights();
-            if (insights.Count == 0) return;
-            Heading("Insights");
-            foreach (var insight in insights) Text("- " + insight.DisplayName + ": " + insight.Description);
         }
 
-        void Propose(KnowledgeLedger ledger)
+        protected override void DrawRightPage()
         {
-            var proposal = ledger.ProposeInsight(ticked);
-            Message = proposal.Message;
-            if (!proposal.IsUnlocked) return;
+            var ledger = Session.Ledger;
+            var signs = ledger.GetSigns();
+            if (signs.Count == 0) Note("No signs yet. Every clue you find shows what marked it, if anything did.");
+            foreach (var sign in signs)
+            {
+                var names = new List<string>();
+                foreach (var clue in sign.Value) names.Add(clue.DisplayName);
+                Text("<color=" + BookStyle.InkHex(sign.Key.Color) + "><b>" + sign.Key.DisplayName + "</b></color>: " +
+                     string.Join(", ", names));
+            }
 
-            ticked.Clear();
+            Heading("Deductions");
+            var insights = ledger.GetInsights();
+            if (insights.Count == 0) Note("None yet. Clues that share a sign may belong together.");
+            foreach (var insight in insights)
+            {
+                Text("<b>" + insight.DisplayName + ".</b> " + insight.Description);
+                foreach (var recipe in insight.UnlockedRecipes)
+                    if (recipe != null) Note("    You can now craft " + recipe.DisplayName + ".");
+            }
+        }
+
+        void Connect(KnowledgeLedger ledger)
+        {
+            var proposal = ledger.ProposeInsight(marked);
+            if (!proposal.IsUnlocked)
+            {
+                Message = proposal.Message;
+                return;
+            }
+
+            marked.Clear();
+            Message = "You write it down: " + proposal.Insight.DisplayName + ". " + proposal.Insight.Description;
             var names = new List<string>();
             foreach (var recipe in proposal.UnlockedRecipes) names.Add(recipe.DisplayName);
             if (names.Count > 0) Message += " New recipe: " + string.Join(", ", names) + ".";

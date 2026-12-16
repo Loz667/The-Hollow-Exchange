@@ -26,17 +26,15 @@ namespace HollowExchange.Presentation
 
         void OnGUI()
         {
-            var style = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold };
+            var matrix = ShopGui.Begin();
+            var style = ShopGui.SceneLabel(ShopGui.BodySize, Color.white);
             foreach (var station in stations)
             {
                 if (station == null) continue;
-                Vector3 screen = cam.WorldToScreenPoint(station.transform.position + Vector3.up * heightAbove);
-                if (screen.z < 0f) continue;
-
                 style.normal.textColor = station.IsInteractable ? Color.white : new Color(1f, 1f, 1f, 0.4f);
-                var rect = new Rect(screen.x - 80f, Screen.height - screen.y - 12f, 160f, 24f);
-                GUI.Label(rect, station.DisplayName, style);
+                ShopGui.WorldLabel(cam, station.transform.position + Vector3.up * heightAbove, station.DisplayName, style);
             }
+            ShopGui.End(matrix);
         }
     }
 }

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 193c8bc48c88e3642970fc111d0a535b, type: 3}
+  m_Name: banded_gear
+  m_EditorClassIdentifier: HollowExchange.Data::HollowExchange.Data.RecipeDefinition
+  id: banded_gear
+  displayName: Banded Gear
+  requiredIngredients:
+  - ingredient: {fileID: 11400000, guid: 4275fef28a2ba7f45852711d87320780, type: 2}
+    count: 1
+  - ingredient: {fileID: 11400000, guid: a40db992113f24d4d89960156bc462ae, type: 2}
+    count: 1
+  outputTags: []
+  unlockInsight: {fileID: 11400000, guid: dced34f73c7922f4288ada2ecb1cc53d, type: 2}

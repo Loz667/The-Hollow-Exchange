@@ -8,6 +8,8 @@ namespace HollowExchange.Data
     {
         Durability = 0,
         ChemicalResistance = 1,
-        Stability = 2
+        Stability = 2,
+        HeatResistance = 3,
+        ColdResistance = 4
     }
 }

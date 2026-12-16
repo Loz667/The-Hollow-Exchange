@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b3feed672b093c43a1b573ebfe7bc1f, type: 3}
+  m_Name: sefa
+  m_EditorClassIdentifier: HollowExchange.Data::HollowExchange.Data.PatronTemplate
+  id: sefa
+  displayName: Sefa
+  archetype: Cartographer
+  gearName: Map satchel
+  problemText: My satchel falls apart and my maps with it. I lose a week of work
+    every trip.
+  allowedCauses:
+  - {fileID: 11400000, guid: f30bba66a6c72d84fb4e677b30db9da2, type: 2}
+  - {fileID: 11400000, guid: 5cf2b079a5f307541964bc57c8dbbc1b, type: 2}
+  - {fileID: 11400000, guid: a511e73f3c432734b9b91168274010cc, type: 2}
+  baseReward: 50
+  startingResolve: 3
+  dialogueLines:
+  - evidence: {fileID: 11400000, guid: b1aec4884f13e87409780e7ccfe7a457, type: 2}
+    line: I came back with a cough I cannot shift, and the satchel smells of wet
+      earth.
+  - evidence: {fileID: 11400000, guid: ae36c8cc1b30f4143ad44676292ac1f9, type: 2}
+    line: The brass clasps buzz like bees when I open it.
+  - evidence: {fileID: 11400000, guid: 874bbba496504cc4ea370299e849e5cf, type: 2}
+    line: My fingers were too cold to hold a pen, let alone the clasp.

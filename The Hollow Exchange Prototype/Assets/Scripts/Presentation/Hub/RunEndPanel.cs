@@ -4,12 +4,16 @@ using HollowExchange.Core;
 namespace HollowExchange.Presentation
 {
     /// <summary>
-    /// The run's end: outcome, the run summary and Renown, with Replay same seed and Back to the hub. Opens by itself
-    /// on entering RunEnd; the ledger desk reopens it.
+    /// The run's end, written in the ledger: outcome, the run summary and Renown, with Start a new run (a new random
+    /// seed) and Back to the hub. Opens by itself on entering RunEnd; the ledger desk reopens it.
     /// </summary>
     public sealed class RunEndPanel : ShopPanel
     {
         protected override string Title => "The run is over";
+
+        protected override BookLook? Book => BookLook.Ledger;
+
+        protected override string RightPageTitle => "What next";
 
         public override bool CanOpen =>
             Session != null && Session.CurrentState == GameState.RunEnd && Session.NightEnd.Summary != null;
@@ -21,9 +25,14 @@ namespace HollowExchange.Presentation
             var summary = Session.NightEnd.Summary;
             Heading(Headline(summary.Outcome));
             Text(ShopText.RunSummary(summary));
-            Text("Seed " + summary.Seed + ". Renown now " + Game.Profiles.Profile.Renown +
+            Note("Run seed " + summary.Seed + ".");
+        }
+
+        protected override void DrawRightPage()
+        {
+            Text("Renown now " + Game.Profiles.Profile.Renown +
                  (Game.Profiles.LastSaveSucceeded ? " (saved)." : " (the save failed)."));
-            Text("Spend Renown on unlocks at the ledger desk, or replay the same seed to try other choices.");
+            Note("Spend Renown on improvements in the ledger at the hub. Insights found this run will be recognised next time.");
         }
 
         static string Headline(RunOutcome outcome)
@@ -40,10 +49,10 @@ namespace HollowExchange.Presentation
 
         protected override void DrawButtons()
         {
-            if (GUILayout.Button("Replay same seed"))
+            if (GUILayout.Button("Start a new run"))
             {
                 var back = Game.ReturnToHub();
-                Message = back.Success ? Game.ReplayLastSeed().Message : back.Message;
+                Message = back.Success ? Game.StartRandomRun().Message : back.Message;
             }
             if (GUILayout.Button("Back to the hub")) Message = Game.ReturnToHub().Message;
         }

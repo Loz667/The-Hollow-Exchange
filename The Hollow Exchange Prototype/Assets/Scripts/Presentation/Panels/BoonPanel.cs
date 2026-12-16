@@ -5,7 +5,7 @@ namespace HollowExchange.Presentation
     /// <summary>The boon cards: one card per offered boon with a Choose button, or Skip. Either ends the night.</summary>
     public sealed class BoonPanel : ShopPanel
     {
-        const float CardHeight = 110f;
+        const float CardHeight = 190f;
 
         ShopFlow flow;
         GUIStyle card;
@@ -29,7 +29,7 @@ namespace HollowExchange.Presentation
                 return;
             }
 
-            card = card ?? new GUIStyle(GUI.skin.box) { wordWrap = true, alignment = TextAnchor.UpperCenter, fontSize = 13 };
+            card = card ?? new GUIStyle(GUI.skin.box) { wordWrap = true, alignment = TextAnchor.UpperCenter, fontSize = ShopGui.BodySize };
             GUILayout.BeginHorizontal();
             foreach (var boon in boons.CurrentOffer)
             {

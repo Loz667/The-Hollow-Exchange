@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a6c784d3d49864438e3cb74656585ed, type: 3}
+  m_Name: frostbound_halls
+  m_EditorClassIdentifier: HollowExchange.Data::HollowExchange.Data.CauseDefinition
+  id: frostbound_halls
+  displayName: Frostbound Halls
+  coreEvidence:
+  - {fileID: 11400000, guid: e57f9ba44608a88488ced567afa13f34, type: 2}
+  - {fileID: 11400000, guid: 874bbba496504cc4ea370299e849e5cf, type: 2}
+  optionalEvidence:
+  - {fileID: 11400000, guid: 348b64684a09f964e9ca76b79283294a, type: 2}
+  diagnosisInsight: {fileID: 11400000, guid: d4f0d764b2bc0184f915b87768f90c38, type: 2}
+  hazardRoom: {fileID: 11400000, guid: 96cb557f6c4e4664eac4c8e6eeca053a, type: 2}
+  deepHazardRoom: {fileID: 11400000, guid: 39dd812a05015f2469624e521257fc4c, type: 2}
+  failureClue: {fileID: 11400000, guid: 7e1b0f93bd6dd2f44a51d6ee4d14807f, type: 2}
+  discoveryRequiresTag: {fileID: 0}
+  discoveryEvidence: {fileID: 0}

@@ -83,9 +83,11 @@ namespace HollowExchange.Core
         }
 
         /// <summary>
-        /// The player's "connect the clues" action. Every proposed item must already be collected. Unlocks the first
-        /// not-yet-known insight in the run's roster order whose rules the evidence satisfies (extra clues are allowed).
-        /// A wrong proposal has no cost.
+        /// The player's "connect the clues" action: linking found clues by the signs (tags) they show. Every proposed
+        /// item must already be collected. An insight matches when its rules are satisfied AND every linked clue shows
+        /// a sign one of its rules uses, so a clue that does not belong spoils the link. Unlocks the first
+        /// not-yet-known matching insight in the run's roster order. A wrong link has no cost; its message says why
+        /// it failed (a clue with no sign, signs shared but not enough, or no sign in common).
         /// </summary>
         public InsightProposalResult ProposeInsight(IEnumerable<EvidenceDefinition> proposed)
         {
@@ -102,19 +104,81 @@ namespace HollowExchange.Core
                 }
             }
 
-            if (items.Count == 0) return InsightProposalResult.NoConnection();
+            if (items.Count == 0) return InsightProposalResult.NoConnection("Choose the clues you want to connect.");
 
             InsightDefinition firstKnownMatch = null;
             foreach (var insight in run.Insights)
             {
-                if (insight == null || !insight.IsSatisfiedBy(items)) continue;
+                if (insight == null || !EveryClueBelongs(insight, items) || !insight.IsSatisfiedBy(items)) continue;
                 if (!unlockedInsights.Contains(insight)) return Unlock(insight);
                 if (firstKnownMatch == null) firstKnownMatch = insight;
             }
 
             return firstKnownMatch != null
                 ? InsightProposalResult.AlreadyKnown(firstKnownMatch)
-                : InsightProposalResult.NoConnection();
+                : InsightProposalResult.NoConnection(WhyNoConnection(items));
+        }
+
+        /// <summary>The signs (tags) the collected clues show, each with the clues showing it, in collection order.</summary>
+        public IReadOnlyList<KeyValuePair<TagDefinition, IReadOnlyList<EvidenceDefinition>>> GetSigns()
+        {
+            var order = new List<TagDefinition>();
+            var byTag = new Dictionary<TagDefinition, List<EvidenceDefinition>>();
+            foreach (var evidence in collectedOrder)
+            {
+                foreach (var tag in evidence.Tags)
+                {
+                    if (tag == null) continue;
+                    if (!byTag.TryGetValue(tag, out var list))
+                    {
+                        list = new List<EvidenceDefinition>();
+                        byTag[tag] = list;
+                        order.Add(tag);
+                    }
+                    if (!list.Contains(evidence)) list.Add(evidence);
+                }
+            }
+
+            var result = new List<KeyValuePair<TagDefinition, IReadOnlyList<EvidenceDefinition>>>();
+            foreach (var tag in order) result.Add(new KeyValuePair<TagDefinition, IReadOnlyList<EvidenceDefinition>>(tag, byTag[tag]));
+            return result;
+        }
+
+        static bool EveryClueBelongs(InsightDefinition insight, List<EvidenceDefinition> items)
+        {
+            foreach (var evidence in items)
+                if (!UsesAnyTagOf(insight, evidence)) return false;
+            return true;
+        }
+
+        static bool UsesAnyTagOf(InsightDefinition insight, EvidenceDefinition evidence)
+        {
+            foreach (var rule in insight.Rules)
+                if (rule.Matches(evidence)) return true;
+            return false;
+        }
+
+        static string WhyNoConnection(List<EvidenceDefinition> items)
+        {
+            foreach (var evidence in items)
+                if (evidence.Tags.Count == 0)
+                    return evidence.DisplayName + " shows no sign worth following. Leave it out.";
+
+            if (items.Count == 1) return "One clue proves nothing on its own. Link it with another that shows the same sign.";
+
+            TagDefinition shared = null;
+            foreach (var tag in items[0].Tags)
+            {
+                if (tag == null) continue;
+                bool inAll = true;
+                foreach (var evidence in items)
+                    if (!evidence.HasTag(tag)) { inAll = false; break; }
+                if (inAll) { shared = tag; break; }
+            }
+
+            return shared != null
+                ? "They all show signs of " + shared.DisplayName + ", but that is not enough yet. Something is missing."
+                : "These clues do not point the same way.";
         }
 
         /// <summary>Insights unlocked this run, in the order they were unlocked.</summary>

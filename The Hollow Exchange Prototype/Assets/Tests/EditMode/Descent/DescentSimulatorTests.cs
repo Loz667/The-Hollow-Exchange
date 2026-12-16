@@ -6,8 +6,9 @@ using HollowExchange.Data;
 namespace HollowExchange.Tests
 {
     /// <summary>
-    /// Phase 8: the build prompt's expected test values (RoomVariance 0, patron index 0, Resolve 3, the ledger holds
-    /// the cause's diagnosis insight unless stated), plus room choice, variance, modifiers and rewards.
+    /// The descent (RoomVariance 0, depth 0, Resolve 3, the ledger holds the cause's diagnosis insight unless stated):
+    /// a failed room stops the descent and the patron turns back or dies, a return starts at the failed room, plus
+    /// room choice, variance, modifiers and rewards.
     /// </summary>
     public sealed class DescentSimulatorTests : ContentTestBase
     {
@@ -89,6 +90,14 @@ namespace HollowExchange.Tests
                 new FixedRandomSource(draws.Length > 0 ? draws : RockfallThenLedge));
         }
 
+        /// <summary>A return trip: no generic hazard draws, only one variance draw per room entered.</summary>
+        RavenReport Return(DescentProgress progress, CauseDefinition cause, CraftedItem item, InsightDefinition[] known,
+            int patronIndex = 0)
+        {
+            return DescentSimulator.Simulate(run, mara, cause, item, known, modifiers, patronIndex, progress,
+                new FixedRandomSource(new[] { 0, 0, 0, 0 }));
+        }
+
         static void AssertRooms(RavenReport report, string[] names, int[] values, int[] thresholds, bool[] passed, int[] resolve)
         {
             CollectionAssert.AreEqual(names, report.Rooms.Select(r => r.RoomName), "room names");
@@ -101,25 +110,102 @@ namespace HollowExchange.Tests
         static readonly string[] CorrosiveRooms = { "Rockfall", "Acid Seep", "Collapsing Ledge", "Corroded Depths" };
         static readonly string[] ResonantRooms = { "Rockfall", "Shaking Gallery", "Collapsing Ledge", "Singing Vault" };
 
-        // ---------- expected test values: Corrosive Pools ----------
+        // ---------- a failed room stops the descent ----------
 
         [Test]
-        public void Corrosive_Reinforced_SurvivesWithFailureClue()
+        public void Corrosive_Reinforced_TurnsBackAtTheFirstFailedRoom()
         {
             var report = Simulate(corrosive, reinforced, new[] { chemicalDamage });
 
-            AssertRooms(report, CorrosiveRooms, new[] { 60, 20, 60, 20 }, new[] { 35, 55, 40, 60 },
-                new[] { true, false, true, false }, new[] { 3, 2, 2, 1 });
-            Assert.AreEqual(PatronOutcome.Survived, report.Outcome);
-            Assert.AreEqual(1, report.FinalResolve);
+            AssertRooms(report, new[] { "Rockfall", "Acid Seep" }, new[] { 60, 20 }, new[] { 35, 55 },
+                new[] { true, false }, new[] { 3, 2 });
+            Assert.AreEqual(PatronOutcome.Retreated, report.Outcome);
+            Assert.IsTrue(report.WillReturn);
+            Assert.AreEqual(2, report.FinalResolve);
             Assert.IsTrue(report.CauseDiagnosed);
             CollectionAssert.AreEqual(new[] { paleClue }, report.ClueEvidence);
             Assert.IsFalse(report.DiscoveryGranted);
+            Assert.AreEqual(0, report.GoldEarned, "No pay until the patron makes it through.");
+            Assert.AreEqual(0, report.RenownContribution);
+            StringAssert.StartsWith("Mara turned back at Acid Seep with 2 Resolve left", report.Summary);
+            StringAssert.Contains("Failed Acid Seep: Chemical resistance 20 vs 55.", report.Summary);
+            StringAssert.Contains("Still ahead: Acid Seep (Chemical resistance), Collapsing Ledge (Durability), Corroded Depths (Chemical resistance).", report.Summary);
+        }
+
+        [Test]
+        public void Retreat_KeepsTheRoomsAndWhatWasPassed()
+        {
+            var progress = Simulate(corrosive, reinforced, new[] { chemicalDamage }).Progress;
+
+            CollectionAssert.AreEqual(CorrosiveRooms, progress.Rooms.Select(r => r.DisplayName));
+            Assert.AreEqual(1, progress.RoomsCleared);
+            Assert.AreEqual(2, progress.Resolve);
+            Assert.AreEqual(1, progress.Retreats);
+            Assert.AreSame(acidSeep, progress.StoppedAt);
+            Assert.IsFalse(progress.IsComplete);
+            CollectionAssert.AreEqual(new[] { acidSeep, ledge, corrodedDepths }, progress.RemainingRooms);
+        }
+
+        [Test]
+        public void Return_WithBetterGear_StartsAtTheFailedRoom_AndSurvives()
+        {
+            var first = Simulate(corrosive, reinforced, new[] { chemicalDamage });
+
+            var report = Return(first.Progress, corrosive, neutralised, new[] { chemicalDamage });
+
+            AssertRooms(report, new[] { "Acid Seep", "Collapsing Ledge", "Corroded Depths" }, new[] { 80, 50, 80 },
+                new[] { 55, 40, 60 }, new[] { true, true, true }, new[] { 2, 2, 2 });
+            Assert.AreEqual(1, report.RoomsClearedBefore);
+            Assert.AreEqual(2, report.StartingResolve, "The Resolve lost on the first visit stays lost.");
+            Assert.AreEqual(PatronOutcome.Survived, report.Outcome, "Cleared after turning back once.");
             Assert.AreEqual(30, report.GoldEarned, "60 x 0.5");
             Assert.AreEqual(2, report.RenownContribution);
-            StringAssert.Contains("Failed Acid Seep: Chemical resistance 20 vs 55.", report.Summary);
-            StringAssert.Contains("Failed Corroded Depths: Chemical resistance 20 vs 60.", report.Summary);
+            Assert.IsEmpty(report.ClueEvidence);
+            Assert.IsTrue(report.Progress.IsComplete);
         }
+
+        [Test]
+        public void Return_DrawsNoGenericHazards()
+        {
+            var first = Simulate(corrosive, reinforced, new[] { chemicalDamage }, 0, 1, 0, 0, 0);
+            Assert.AreSame(ledge, first.Progress.Rooms[0], "The first visit drew Collapsing Ledge first.");
+
+            var report = DescentSimulator.Simulate(run, mara, corrosive, neutralised, new[] { chemicalDamage }, modifiers, 0,
+                first.Progress, new FixedRandomSource(new[] { 0, 0, 0 }));
+
+            Assert.AreSame(rockfall, report.Rooms[1].Hazard, "The second generic room is the one drawn on the first visit.");
+        }
+
+        [Test]
+        public void FailingAgain_WithTheLastResolve_Dies()
+        {
+            var dud = Item(Amt(MakeIngredient("dud", 1), 1));
+            var first = Simulate(corrosive, dud, null);
+            var second = Return(first.Progress, corrosive, dud, null);
+            var third = Return(second.Progress, corrosive, dud, null);
+
+            Assert.AreEqual(PatronOutcome.Retreated, first.Outcome);
+            Assert.AreEqual(PatronOutcome.Retreated, second.Outcome);
+            Assert.AreEqual(PatronOutcome.Died, third.Outcome);
+            Assert.AreEqual(0, third.FinalResolve);
+            Assert.AreEqual(1, third.Rooms.Count);
+            StringAssert.StartsWith("Mara died in Rockfall.", third.Summary);
+            CollectionAssert.AreEqual(new[] { paleClue }, third.ClueEvidence);
+        }
+
+        [Test]
+        public void ResolveOne_FailedRoom_Dies()
+        {
+            var fragile = MakePatron("Fragile", new[] { corrosive }, reward: 60, resolve: 1);
+
+            var report = DescentSimulator.Simulate(run, fragile, corrosive, reinforced, null, modifiers, 0,
+                new FixedRandomSource(RockfallThenLedge));
+
+            Assert.AreEqual(PatronOutcome.Died, report.Outcome);
+            Assert.AreEqual(2, report.Rooms.Count);
+        }
+
+        // ---------- expected test values: full descents ----------
 
         [Test]
         public void Corrosive_Neutralised_Triumphs()
@@ -153,25 +239,21 @@ namespace HollowExchange.Tests
         {
             var report = Simulate(corrosive, stabilised, new[] { resonantInstability });
 
-            AssertRooms(report, CorrosiveRooms, new[] { 60, 30, 60, 30 }, new[] { 35, 55, 40, 60 },
-                new[] { true, false, true, false }, new[] { 3, 2, 2, 1 });
+            AssertRooms(report, new[] { "Rockfall", "Acid Seep" }, new[] { 60, 30 }, new[] { 35, 55 },
+                new[] { true, false }, new[] { 3, 2 });
             Assert.IsFalse(report.CauseDiagnosed);
             Assert.IsTrue(report.Rooms.All(r => r.KnowledgeBonus == 0));
-            Assert.AreEqual(PatronOutcome.Survived, report.Outcome);
+            Assert.AreEqual(PatronOutcome.Retreated, report.Outcome);
         }
 
         [Test]
-        public void Corrosive_Reinforced_AtPatronIndex3_DiesAtTheLastRoom()
+        public void Corrosive_Reinforced_AtDepth3_ThresholdsRise()
         {
             var report = Simulate(corrosive, reinforced, new[] { chemicalDamage }, patronIndex: 3);
 
-            AssertRooms(report, CorrosiveRooms, new[] { 60, 20, 60, 20 }, new[] { 59, 79, 64, 84 },
-                new[] { true, false, false, false }, new[] { 3, 2, 1, 0 });
-            Assert.AreEqual(PatronOutcome.Died, report.Outcome);
-            Assert.AreEqual(0, report.GoldEarned);
-            Assert.AreEqual(0, report.RenownContribution);
-            CollectionAssert.AreEqual(new[] { paleClue }, report.ClueEvidence);
-            StringAssert.StartsWith("Mara died in Corroded Depths.", report.Summary);
+            AssertRooms(report, new[] { "Rockfall", "Acid Seep" }, new[] { 60, 20 }, new[] { 59, 79 },
+                new[] { true, false }, new[] { 3, 2 });
+            Assert.AreEqual(PatronOutcome.Retreated, report.Outcome);
         }
 
         // ---------- expected test values: Resonant Cavern ----------
@@ -199,27 +281,14 @@ namespace HollowExchange.Tests
         // ---------- rules ----------
 
         [Test]
-        public void Death_StopsTheDescent()
-        {
-            var dud = Item(Amt(MakeIngredient("dud", 1), 1));
-
-            var report = Simulate(corrosive, dud, null);
-
-            Assert.AreEqual(PatronOutcome.Died, report.Outcome);
-            Assert.AreEqual(3, report.Rooms.Count, "Resolve 3 runs out in the third room.");
-            Assert.AreEqual(0, report.FinalResolve);
-            StringAssert.StartsWith("Mara died in Collapsing Ledge.", report.Summary);
-        }
-
-        [Test]
         public void Variance_IsDrawnPerRoomAndAddedToTheValue()
         {
             run.SetNumbers(roomVariance: 4);
 
-            var report = Simulate(corrosive, reinforced, new[] { chemicalDamage }, 0, 0, 0, 4, -4, 0, 3);
+            var report = Simulate(corrosive, neutralised, new[] { chemicalDamage }, 0, 0, 0, 4, -4, 0, 3);
 
             CollectionAssert.AreEqual(new[] { 4, -4, 0, 3 }, report.Rooms.Select(r => r.Variance));
-            CollectionAssert.AreEqual(new[] { 64, 16, 60, 23 }, report.Rooms.Select(r => r.Value));
+            CollectionAssert.AreEqual(new[] { 54, 76, 50, 83 }, report.Rooms.Select(r => r.Value));
         }
 
         [Test]
@@ -247,7 +316,7 @@ namespace HollowExchange.Tests
         {
             modifiers.AddKnowledgeBonus(5);
 
-            var report = Simulate(corrosive, reinforced, new[] { chemicalDamage });
+            var report = Simulate(corrosive, neutralised, new[] { chemicalDamage });
 
             CollectionAssert.AreEqual(new[] { 0, 15, 0, 15 }, report.Rooms.Select(r => r.KnowledgeBonus));
             CollectionAssert.AreEqual(new[] { false, true, false, true }, report.Rooms.Select(r => r.IsCauseRoom));
@@ -261,8 +330,8 @@ namespace HollowExchange.Tests
             var report = Simulate(corrosive, reinforced, new[] { chemicalDamage }, patronIndex: 3);
 
             Assert.AreEqual(4, report.StartingResolve);
-            Assert.AreEqual(PatronOutcome.Survived, report.Outcome, "Three failures leave 1 of 4 Resolve.");
-            Assert.AreEqual(1, report.FinalResolve);
+            Assert.AreEqual(PatronOutcome.Retreated, report.Outcome);
+            Assert.AreEqual(3, report.FinalResolve);
         }
 
         [Test]

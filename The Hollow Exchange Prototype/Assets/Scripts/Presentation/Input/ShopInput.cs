@@ -7,16 +7,19 @@ namespace HollowExchange.Presentation
     /// <summary>
     /// The shop's input, created in code with the Input System (no .inputactions asset, no legacy Input).
     /// Move: WASD and the left stick. Interact: E and the gamepad south button. Pause: Esc and Start.
-    /// Debug: F1 only (shows the debug harness; players are not told about it).
+    /// Notebook: Tab and the north button. Debug: F1 only (shows the debug harness; players are not told about it).
     /// </summary>
     public sealed class ShopInput : MonoBehaviour
     {
-        InputAction move, interact, pause, debug;
+        InputAction move, interact, pause, debug, notebook;
         object modalOwner;
         Action modalCancel;
 
         /// <summary>Raised when Interact is pressed.</summary>
         public event Action OnInteract;
+
+        /// <summary>Raised when Notebook (Tab or the gamepad's north button) is pressed.</summary>
+        public event Action OnNotebook;
 
         /// <summary>Raised when Debug (F1) is pressed.</summary>
         public event Action OnDebug;
@@ -71,6 +74,10 @@ namespace HollowExchange.Presentation
 
             debug = new InputAction("Debug", InputActionType.Button, "<Keyboard>/f1");
             debug.performed += _ => OnDebug?.Invoke();
+
+            notebook = new InputAction("Notebook", InputActionType.Button, "<Keyboard>/tab");
+            notebook.AddBinding("<Gamepad>/buttonNorth");
+            notebook.performed += _ => OnNotebook?.Invoke();
         }
 
         void OnEnable()
@@ -79,6 +86,7 @@ namespace HollowExchange.Presentation
             interact.Enable();
             pause.Enable();
             debug.Enable();
+            notebook.Enable();
         }
 
         void OnDisable()
@@ -87,6 +95,7 @@ namespace HollowExchange.Presentation
             interact.Disable();
             pause.Disable();
             debug.Disable();
+            notebook.Disable();
         }
 
         void OnDestroy()
@@ -95,6 +104,7 @@ namespace HollowExchange.Presentation
             interact.Dispose();
             pause.Dispose();
             debug.Dispose();
+            notebook.Dispose();
         }
     }
 }

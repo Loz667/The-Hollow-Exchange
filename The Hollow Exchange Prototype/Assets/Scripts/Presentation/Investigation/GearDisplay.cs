@@ -6,8 +6,9 @@ using HollowExchange.Data;
 namespace HollowExchange.Presentation
 {
     /// <summary>
-    /// The patron's gear on the counter: a flat box with one glowing cube per inspection clue of tonight's
-    /// encounter (noise included). Rebuilt when a new patron arrives; shown only while the patron is in the shop.
+    /// The patron's gear on the crafting bench: a flat box with one glowing cube per inspection clue of tonight's
+    /// encounter (noise included). Rebuilt when a patron arrives; shown once the patron has been greeted and has left
+    /// the gear on the bench, until they leave.
     /// </summary>
     public sealed class GearDisplay : MonoBehaviour
     {
@@ -44,7 +45,7 @@ namespace HollowExchange.Presentation
         {
             var encounter = game != null && game.Session != null ? game.Session.Encounter : null;
             if (encounter != shown) Rebuild(encounter);
-            gear.SetActive(investigation.IsPatronPresent);
+            gear.SetActive(investigation.IsInvestigating);
         }
 
         void Rebuild(Encounter encounter)
@@ -79,8 +80,8 @@ namespace HollowExchange.Presentation
 
         void LateUpdate()
         {
-            bool present = investigation.IsPatronPresent;
-            foreach (var marker in markers) marker.gameObject.SetActive(present);
+            bool onBench = investigation.IsInvestigating;
+            foreach (var marker in markers) marker.gameObject.SetActive(onBench);
         }
     }
 }

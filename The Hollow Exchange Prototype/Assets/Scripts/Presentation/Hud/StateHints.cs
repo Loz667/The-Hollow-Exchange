@@ -10,16 +10,16 @@ namespace HollowExchange.Presentation
             switch (state)
             {
                 case GameState.Boot: return "Opening the shop...";
-                case GameState.MetaHub: return "Walk to the gold ledger desk and press E to start a run.";
-                case GameState.NightStart: return "A patron is waiting at the counter. Talk to them.";
+                case GameState.MetaHub: return "Open the ledger on the desk (E) to start a run.";
+                case GameState.NightStart: return "A patron is waiting quietly at the counter. Talk to them.";
                 case GameState.Investigating:
-                    return "Talk to the patron, inspect the glowing marks on their gear and propose an insight at the notebook desk. Then craft at the bench.";
+                    return "Talk to the patron, then inspect their gear at the bench. Connect clues in the notebook (Tab).";
                 case GameState.Crafting:
-                    return "Buy ingredients at the supplier shelf and craft at the bench. Then send the patron out through the door.";
+                    return "Buy ingredients at the shelf and craft at the bench. Then send the patron out through the door.";
                 case GameState.RavenReport: return "Morning. The raven is at the window with its report.";
                 case GameState.BoonPick: return "Choose a boon at the raven window.";
-                case GameState.NightEnd: return "The night is over. The ledger desk shows the rent paid.";
-                case GameState.RunEnd: return "The run is over. The ledger desk shows how it went and starts the next one.";
+                case GameState.NightEnd: return "The night is over. The ledger shows the rent paid.";
+                case GameState.RunEnd: return "The run is over. The ledger shows how it went.";
                 default: return string.Empty;
             }
         }

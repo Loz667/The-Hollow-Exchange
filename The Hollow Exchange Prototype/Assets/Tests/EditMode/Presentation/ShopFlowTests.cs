@@ -127,7 +127,8 @@ namespace HollowExchange.Tests
             Assert.IsNotNull(report);
             Assert.IsTrue(flow.IsReadingReport);
             StringAssert.StartsWith(patron + " took the Reinforced Gear", ShopText.ReportHeader(report));
-            StringAssert.StartsWith("Outcome: " + report.Outcome, ShopText.ReportResult(report));
+            StringAssert.StartsWith(report.Outcome == PatronOutcome.Retreated ? "Outcome: turned back" : "Outcome: " + report.Outcome,
+                ShopText.ReportResult(report));
 
             flow.ContinueFromReport();
             Assert.IsTrue(flow.IsChoosingBoon);

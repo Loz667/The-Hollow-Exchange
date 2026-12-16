@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16efef9d636f3ea4e95dd50f9a19585f, type: 3}
+  m_Name: numb_fingers
+  m_EditorClassIdentifier: HollowExchange.Data::HollowExchange.Data.EvidenceDefinition
+  id: numb_fingers
+  displayName: Numb Fingers
+  description: Hands too cold to grip.
+  tags:
+  - {fileID: 11400000, guid: aece36e4795341f4fa818ce4e97295f3, type: 2}
+  isOptional: 0
+  isNoise: 0
+  source: 0
