@@ -12,7 +12,7 @@ namespace HollowExchange.Presentation
     {
         [SerializeField] ShopInput input;
         [SerializeField] float range = 2f;
-        [SerializeField] float messageSeconds = 4f;
+        [SerializeField] float messageSeconds = 7f;
 
         readonly List<IInteractable> interactables = new List<IInteractable>();
         IInteractable current;
@@ -68,6 +68,7 @@ namespace HollowExchange.Presentation
 
         void HandleInteract()
         {
+            if (ShopPanel.TakesInteract) return;
             if (current == null || !current.IsInteractable) return;
             message = current.Interact();
             messageUntil = Time.time + messageSeconds;
@@ -75,15 +76,21 @@ namespace HollowExchange.Presentation
 
         void OnGUI()
         {
-            var style = new GUIStyle(GUI.skin.box) { fontSize = 16, alignment = TextAnchor.MiddleCenter, wordWrap = true };
-            float width = 420f;
-            float x = (Screen.width - width) * 0.5f;
+            if (ShopPanel.AnyOpen) return;
+            var matrix = ShopGui.Begin();
+            var style = new GUIStyle(GUI.skin.box) { fontSize = ShopGui.BodySize, alignment = TextAnchor.MiddleCenter, wordWrap = true };
+            const float promptWidth = 520f;
+            const float messageWidth = 1100f;
 
             if (current != null)
-                GUI.Box(new Rect(x, Screen.height - 70f, width, 32f), "E: " + current.Prompt, style);
+                GUI.Box(new Rect((ShopGui.Width - promptWidth) * 0.5f, ShopGui.Height - 90f, promptWidth, 50f), "E: " + current.Prompt, style);
 
             if (Time.time < messageUntil && !string.IsNullOrEmpty(message))
-                GUI.Box(new Rect(x, Screen.height - 120f, width, 44f), message, style);
+            {
+                float height = style.CalcHeight(new GUIContent(message), messageWidth) + 16f;
+                GUI.Box(new Rect((ShopGui.Width - messageWidth) * 0.5f, ShopGui.Height - 110f - height, messageWidth, height), message, style);
+            }
+            ShopGui.End(matrix);
         }
     }
 }

@@ -22,3 +22,7 @@ MonoBehaviour:
     value: 30
   - stat: 2
     value: 50
+  - stat: 3
+    value: 0
+  - stat: 4
+    value: 0

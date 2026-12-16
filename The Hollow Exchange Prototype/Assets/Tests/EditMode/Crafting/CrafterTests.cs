@@ -10,9 +10,9 @@ namespace HollowExchange.Tests
     /// <summary>Phase 6: crafting, recipe statuses and cost previews against the test world.</summary>
     public sealed class CrafterTests : WorldTestBase
     {
-        // Supplier roster [Leather, Extract] with base Iron. These draws stock one extra (Extract), with
-        // multipliers 100% for Iron (price 10) and 120% for Extract (price 18). Leather is not stocked.
-        static readonly int[] SupplierDraws = { 1, 1, 1, 2 };
+        // Vendor roster [Leather, Extract] with base Iron, all always stocked. These draws give multipliers 100% for
+        // Iron (price 10), 80% for Leather (price 4) and 120% for Extract (price 18).
+        static readonly int[] SupplierDraws = { 1, 0, 2 };
 
         RunState state;
         Inventory inventory;
@@ -320,8 +320,10 @@ namespace HollowExchange.Tests
         }
 
         [Test]
-        public void PreviewCost_IngredientNotStocked_IsFlaggedAndPricedAtZero()
+        public void PreviewCost_IngredientNotSold_IsFlaggedAndPricedAtZero()
         {
+            RunSupplier.Remove(Leather);
+            ApplyRosters();
             supplier.Restock();
 
             var preview = crafter.PreviewCost(Reinforced);
@@ -370,6 +372,65 @@ namespace HollowExchange.Tests
 
             Assert.IsEmpty(preview.Lines);
             Assert.AreEqual(0, preview.TotalCost);
+        }
+
+        // ---------- ingredient recipes ----------
+
+        RecipeDefinition AddExtractRecipe()
+        {
+            var makeExtract = MakeRecipe("make_extract", ChemicalDamage, new[] { Amt(Leather, 2) }, makes: Extract);
+            RunRecipes.Add(makeExtract);
+            ApplyRosters();
+            return makeExtract;
+        }
+
+        [Test]
+        public void Craft_IngredientRecipe_AddsTheIngredientAndMakesNoGear()
+        {
+            var makeExtract = AddExtractRecipe();
+            UnlockChemicalDamage();
+            inventory.Add(Leather, 1);
+            var crafted = new List<CraftedItem>();
+            crafter.OnItemCrafted += crafted.Add;
+            IngredientDefinition made = null;
+            crafter.OnIngredientMade += (ingredient, count) => made = ingredient;
+
+            var result = crafter.Craft(makeExtract);
+
+            Assert.IsTrue(result.Success, result.Message);
+            Assert.IsTrue(result.MadeIngredient);
+            Assert.IsNull(result.Item);
+            Assert.AreSame(Extract, result.Ingredient);
+            Assert.AreEqual(1, result.IngredientCount);
+            Assert.AreEqual(1, inventory.Count(Extract));
+            Assert.AreEqual(0, inventory.Count(Leather));
+            Assert.AreSame(Extract, made);
+            Assert.IsEmpty(crafted);
+        }
+
+        [Test]
+        public void Craft_IngredientRecipe_IsLockedUntilItsInsightIsKnown()
+        {
+            var makeExtract = AddExtractRecipe();
+            inventory.Add(Leather, 1);
+
+            var result = crafter.Craft(makeExtract);
+
+            Assert.AreEqual(CraftFailure.Locked, result.Failure);
+            Assert.AreEqual(0, inventory.Count(Extract));
+            Assert.AreEqual(2, inventory.Count(Leather));
+        }
+
+        [Test]
+        public void FindRecipeMaking_ReturnsTheUnlockedIngredientRecipe()
+        {
+            var makeExtract = AddExtractRecipe();
+            Assert.IsNull(crafter.FindRecipeMaking(Extract), "Locked recipes are not offered.");
+
+            UnlockChemicalDamage();
+
+            Assert.AreSame(makeExtract, crafter.FindRecipeMaking(Extract));
+            Assert.IsNull(crafter.FindRecipeMaking(Leather));
         }
     }
 }

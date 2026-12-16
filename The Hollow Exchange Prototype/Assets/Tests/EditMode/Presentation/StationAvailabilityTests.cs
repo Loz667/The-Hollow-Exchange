@@ -10,7 +10,6 @@ namespace HollowExchange.Tests
     public sealed class StationAvailabilityTests
     {
         [TestCase(StationKind.Counter, new[] { GameState.NightStart, GameState.Investigating, GameState.Crafting })]
-        [TestCase(StationKind.NotebookDesk, new[] { GameState.Investigating, GameState.Crafting })]
         [TestCase(StationKind.SupplierShelf, new[] { GameState.Investigating, GameState.Crafting })]
         [TestCase(StationKind.CraftingBench, new[] { GameState.Investigating, GameState.Crafting })]
         [TestCase(StationKind.Door, new[] { GameState.Crafting })]
@@ -32,6 +31,13 @@ namespace HollowExchange.Tests
                 bool any = Enum.GetValues(typeof(StationKind)).Cast<StationKind>().Any(s => StationAvailability.IsAvailable(s, state));
                 Assert.IsTrue(any, "Nothing to use in " + state + ".");
             }
+        }
+
+        [Test]
+        public void TheNotebook_IsNotAStation()
+        {
+            foreach (StationKind station in Enum.GetValues(typeof(StationKind)))
+                StringAssert.DoesNotContain("Notebook", station.ToString());
         }
 
         [Test]

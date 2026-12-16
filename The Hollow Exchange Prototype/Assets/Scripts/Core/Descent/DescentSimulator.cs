@@ -6,23 +6,35 @@ using HollowExchange.Data;
 namespace HollowExchange.Core
 {
     /// <summary>
-    /// Simulates a patron's descent. Pure: the report depends only on the inputs and the random draws.
+    /// Simulates one descent of a patron. Pure: the report depends only on the inputs and the random draws.
     ///
-    /// Rooms: [generic hazard, cause HazardRoom, second generic hazard, cause DeepHazardRoom]. Missing hazards are
-    /// skipped. Per room: Threshold = BaseThreshold + DepthThresholdIncrease x patronIndex; Value = item stat +
-    /// knowledge bonus (cause rooms only, only if the cause is diagnosed: run KnowledgeBonus + modifier) + variance.
-    /// Pass if Value >= Threshold, otherwise the patron loses 1 Resolve; at 0 Resolve the patron dies and the
-    /// descent stops.
+    /// Rooms: [generic hazard, cause HazardRoom, second generic hazard, cause DeepHazardRoom], fixed on the first
+    /// descent (missing hazards are skipped). A returning patron starts at the first room not yet passed, with the
+    /// Resolve they have left. Per room: Threshold = BaseThreshold + DepthThresholdIncrease x depthIndex; Value =
+    /// item stat + knowledge bonus (cause rooms only, only if the cause is diagnosed: run KnowledgeBonus + modifier)
+    /// + variance. Pass if Value >= Threshold. A failed room costs 1 Resolve and stops the descent: the patron dies at
+    /// 0 Resolve, otherwise turns back (Retreated). Passing every remaining room is a Triumph on the first visit and
+    /// Survived after a return.
     ///
-    /// Draws, in order: the first generic hazard (NextInt over the pool), the second (NextInt over the rest of the
-    /// pool, so it differs unless the pool has one hazard), then one variance draw
+    /// Draws, in order: on the first descent only, the first generic hazard (NextInt over the pool) and the second
+    /// (NextInt over the rest of the pool, so it differs unless the pool has one hazard); then one variance draw
     /// NextInt(-RoomVariance, RoomVariance + 1) for each room entered, in room order.
     /// </summary>
     public static class DescentSimulator
     {
+        /// <summary>A first descent (no earlier progress).</summary>
         public static RavenReport Simulate(RunDefinition run, PatronTemplate patron, CauseDefinition cause,
-            CraftedItem item, IEnumerable<InsightDefinition> knownInsights, RunModifiers modifiers, int patronIndex,
+            CraftedItem item, IEnumerable<InsightDefinition> knownInsights, RunModifiers modifiers, int depthIndex,
             IRandomSource random)
+        {
+            return Simulate(run, patron, cause, item, knownInsights, modifiers, depthIndex, null, random);
+        }
+
+        /// <param name="depthIndex">Scales the thresholds: the number of patrons the run has finished so far.</param>
+        /// <param name="progress">The patron's progress from earlier descents, or null on the first descent.</param>
+        public static RavenReport Simulate(RunDefinition run, PatronTemplate patron, CauseDefinition cause,
+            CraftedItem item, IEnumerable<InsightDefinition> knownInsights, RunModifiers modifiers, int depthIndex,
+            DescentProgress progress, IRandomSource random)
         {
             if (run == null) throw new ArgumentNullException(nameof(run));
             if (patron == null) throw new ArgumentNullException(nameof(patron));
@@ -33,48 +45,51 @@ namespace HollowExchange.Core
 
             bool diagnosed = IsDiagnosed(cause, knownInsights);
             int bonus = diagnosed ? run.KnowledgeBonus + modifiers.KnowledgeBonus : 0;
-            int depth = run.DepthThresholdIncrease * Math.Max(0, patronIndex);
-            int startingResolve = patron.StartingResolve + modifiers.PatronResolve;
+            int depth = run.DepthThresholdIncrease * Math.Max(0, depthIndex);
+            if (progress == null) progress = PlanRooms(run, cause, patron.StartingResolve + modifiers.PatronResolve, random);
 
-            var plan = PlanRooms(run, cause, random);
+            int clearedBefore = progress.RoomsCleared;
+            int cleared = clearedBefore;
+            int resolve = progress.Resolve;
+            HazardDefinition stoppedAt = null;
             var rooms = new List<RoomResult>();
-            int resolve = startingResolve;
-            int failures = 0;
-            bool died = false;
 
-            foreach (var (hazard, isCauseRoom) in plan)
+            for (int i = clearedBefore; i < progress.TotalRooms; i++)
             {
+                var hazard = progress.Rooms[i];
+                bool isCauseRoom = progress.IsCauseRoom(i);
                 int variance = random.NextInt(-run.RoomVariance, run.RoomVariance + 1);
                 int roomBonus = isCauseRoom ? bonus : 0;
                 int threshold = hazard.BaseThreshold + depth;
                 bool passed = item.GetStat(hazard.RequiredStat) + roomBonus + variance >= threshold;
-                if (!passed)
-                {
-                    failures++;
-                    resolve = Math.Max(0, resolve - 1);
-                }
+                if (passed) cleared++;
+                else resolve = Math.Max(0, resolve - 1);
 
                 rooms.Add(new RoomResult(hazard, isCauseRoom, item.GetStat(hazard.RequiredStat), roomBonus, variance,
                     threshold, resolve));
-                if (!passed && resolve == 0)
-                {
-                    died = true;
-                    break;
-                }
+                if (passed) continue;
+                stoppedAt = hazard;
+                break;
             }
 
-            var outcome = died ? PatronOutcome.Died : failures == 0 ? PatronOutcome.Triumph : PatronOutcome.Survived;
-            bool discovery = outcome == PatronOutcome.Triumph && cause.DiscoveryRequiresTag != null &&
-                             cause.DiscoveryEvidence != null && item.HasTag(cause.DiscoveryRequiresTag);
+            bool clearedAll = stoppedAt == null;
+            PatronOutcome outcome;
+            if (clearedAll) outcome = progress.Retreats == 0 ? PatronOutcome.Triumph : PatronOutcome.Survived;
+            else outcome = resolve == 0 ? PatronOutcome.Died : PatronOutcome.Retreated;
+
+            var after = progress.After(cleared, resolve, progress.Retreats + (outcome == PatronOutcome.Retreated ? 1 : 0),
+                stoppedAt);
+            bool discovery = clearedAll && cause.DiscoveryRequiresTag != null && cause.DiscoveryEvidence != null &&
+                             item.HasTag(cause.DiscoveryRequiresTag);
 
             var clues = new List<EvidenceDefinition>();
-            if (outcome != PatronOutcome.Triumph && cause.FailureClue != null) clues.Add(cause.FailureClue);
+            if (!clearedAll && cause.FailureClue != null) clues.Add(cause.FailureClue);
             if (discovery) clues.Add(cause.DiscoveryEvidence);
 
             var roomArray = rooms.ToArray();
-            return new RavenReport(patron, cause, item, patronIndex, diagnosed, startingResolve, outcome, roomArray,
+            return new RavenReport(patron, cause, item, depthIndex, diagnosed, progress.Resolve, outcome, roomArray,
                 GoldFor(run, patron, outcome), RenownFor(run, outcome, discovery), discovery, clues.ToArray(),
-                Summarise(patron, outcome, roomArray, discovery));
+                Summarise(patron, outcome, roomArray, after, discovery), clearedBefore, after);
         }
 
         /// <summary>BaseReward x fraction, rounded with halves up. Never below 0.</summary>
@@ -84,8 +99,7 @@ namespace HollowExchange.Core
             return (int)Math.Round(exact, MidpointRounding.AwayFromZero);
         }
 
-        static List<(HazardDefinition hazard, bool isCauseRoom)> PlanRooms(RunDefinition run, CauseDefinition cause,
-            IRandomSource random)
+        static DescentProgress PlanRooms(RunDefinition run, CauseDefinition cause, int startingResolve, IRandomSource random)
         {
             var pool = new List<HazardDefinition>();
             foreach (var hazard in run.GenericHazards)
@@ -100,12 +114,20 @@ namespace HollowExchange.Core
                 second = pool[random.NextInt(0, pool.Count)];
             }
 
-            var plan = new List<(HazardDefinition, bool)>();
-            if (first != null) plan.Add((first, false));
-            if (cause.HazardRoom != null) plan.Add((cause.HazardRoom, true));
-            if (second != null) plan.Add((second, false));
-            if (cause.DeepHazardRoom != null) plan.Add((cause.DeepHazardRoom, true));
-            return plan;
+            var rooms = new List<HazardDefinition>();
+            var causeRooms = new List<bool>();
+            void Add(HazardDefinition hazard, bool isCause)
+            {
+                if (hazard == null) return;
+                rooms.Add(hazard);
+                causeRooms.Add(isCause);
+            }
+
+            Add(first, false);
+            Add(cause.HazardRoom, true);
+            Add(second, false);
+            Add(cause.DeepHazardRoom, true);
+            return new DescentProgress(rooms.ToArray(), causeRooms.ToArray(), 0, Math.Max(1, startingResolve), 0, null);
         }
 
         static bool IsDiagnosed(CauseDefinition cause, IEnumerable<InsightDefinition> knownInsights)
@@ -129,26 +151,32 @@ namespace HollowExchange.Core
         static int RenownFor(RunDefinition run, PatronOutcome outcome, bool discovery)
         {
             int renown = 0;
-            if (outcome != PatronOutcome.Died) renown += run.RenownPerPatronSurvived;
+            if (outcome == PatronOutcome.Triumph || outcome == PatronOutcome.Survived) renown += run.RenownPerPatronSurvived;
             if (outcome == PatronOutcome.Triumph) renown += run.RenownPerTriumph;
             if (discovery) renown += run.RenownPerDiscovery;
             return renown;
         }
 
-        static string Summarise(PatronTemplate patron, PatronOutcome outcome, RoomResult[] rooms, bool discovery)
+        static string Summarise(PatronTemplate patron, PatronOutcome outcome, RoomResult[] rooms, DescentProgress after,
+            bool discovery)
         {
             var text = new StringBuilder();
+            string name = patron.DisplayName;
             switch (outcome)
             {
                 case PatronOutcome.Triumph:
-                    text.Append(patron.DisplayName).Append(" triumphed: every room was passed.");
+                    text.Append(name).Append(" triumphed: every room was passed.");
                     break;
                 case PatronOutcome.Survived:
-                    text.Append(patron.DisplayName).Append(" survived with ").Append(rooms[rooms.Length - 1].ResolveAfter)
+                    text.Append(name).Append(" made it through the rest of the Hollow with ").Append(after.Resolve)
                         .Append(" Resolve left.");
                     break;
+                case PatronOutcome.Retreated:
+                    text.Append(name).Append(" turned back at ").Append(after.StoppedAt.DisplayName).Append(" with ")
+                        .Append(after.Resolve).Append(" Resolve left, and will return on a later night.");
+                    break;
                 default:
-                    text.Append(patron.DisplayName).Append(" died in ").Append(rooms[rooms.Length - 1].RoomName).Append('.');
+                    text.Append(name).Append(" died in ").Append(rooms[rooms.Length - 1].RoomName).Append('.');
                     break;
             }
 
@@ -158,6 +186,16 @@ namespace HollowExchange.Core
                 text.AppendLine();
                 text.Append("Failed ").Append(room.RoomName).Append(": ").Append(StatText.Of(room.Stat)).Append(' ')
                     .Append(room.Value).Append(" vs ").Append(room.Threshold).Append('.');
+            }
+
+            if (outcome == PatronOutcome.Retreated)
+            {
+                text.AppendLine().Append("Still ahead:");
+                var remaining = after.RemainingRooms;
+                for (int i = 0; i < remaining.Count; i++)
+                    text.Append(i == 0 ? " " : ", ").Append(remaining[i].DisplayName).Append(" (")
+                        .Append(StatText.Of(remaining[i].RequiredStat)).Append(')');
+                text.Append('.');
             }
 
             if (discovery) text.AppendLine().Append("A discovery was made.");

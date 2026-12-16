@@ -15,8 +15,13 @@ namespace HollowExchange.Data
         [SerializeField] private bool isOptional;
         [SerializeField] private bool isNoise;
         [SerializeField] private EvidenceSource source;
+        [Tooltip("How an inspected clue looks on the gear in the 3D inspection view.")]
+        [SerializeField] private ClueMark mark;
 
         public string Description => description;
+
+        /// <summary>How the clue looks on the gear (presentation only).</summary>
+        public ClueMark Mark => mark;
         public IReadOnlyList<TagDefinition> Tags => tags;
 
         /// <summary>Optional evidence is easy to miss and not needed for the basic diagnosis.</summary>
@@ -50,6 +55,11 @@ namespace HollowExchange.Data
             source = evidenceSource;
             isOptional = optional;
             isNoise = noise;
+        }
+
+        internal void SetMark(ClueMark value)
+        {
+            mark = value;
         }
 
         public override void Validate(ValidationReport report)

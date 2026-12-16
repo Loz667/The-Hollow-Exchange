@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 193c8bc48c88e3642970fc111d0a535b, type: 3}
+  m_Name: fur_lined_gear
+  m_EditorClassIdentifier: HollowExchange.Data::HollowExchange.Data.RecipeDefinition
+  id: fur_lined_gear
+  displayName: Fur-lined Gear
+  requiredIngredients:
+  - ingredient: {fileID: 11400000, guid: 4275fef28a2ba7f45852711d87320780, type: 2}
+    count: 1
+  - ingredient: {fileID: 11400000, guid: 8c2232b2924826b4d9dcc7192cca309b, type: 2}
+    count: 1
+  outputTags:
+  - {fileID: 11400000, guid: aece36e4795341f4fa818ce4e97295f3, type: 2}
+  unlockInsight: {fileID: 11400000, guid: d4f0d764b2bc0184f915b87768f90c38, type: 2}
+  outputIngredient: {fileID: 0}
+  outputCount: 1

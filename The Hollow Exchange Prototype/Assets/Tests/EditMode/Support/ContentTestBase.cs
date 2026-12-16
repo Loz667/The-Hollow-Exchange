@@ -62,10 +62,10 @@ namespace HollowExchange.Tests
         }
 
         protected RecipeDefinition MakeRecipe(string id, InsightDefinition unlock, IngredientAmount[] ingredients,
-            TagDefinition[] outputTags = null)
+            TagDefinition[] outputTags = null, IngredientDefinition makes = null, int makesCount = 1)
         {
             var o = ScriptableObject.CreateInstance<RecipeDefinition>();
-            o.Setup(id, id, ingredients, outputTags, unlock);
+            o.Setup(id, id, ingredients, outputTags, unlock, makes, makesCount);
             Created.Add(o);
             return o;
         }

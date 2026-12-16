@@ -1,7 +1,7 @@
 {
   "name": "HollowExchange.Editor",
   "rootNamespace": "HollowExchange.EditorTools",
-  "references": [ "HollowExchange.Data", "HollowExchange.Core", "HollowExchange.Debug", "HollowExchange.Presentation", "UnityEditor.TestRunner" ],
+  "references": [ "HollowExchange.Data", "HollowExchange.Core", "HollowExchange.Debug", "HollowExchange.Presentation", "UnityEditor.TestRunner", "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.HighDefinition.Runtime" ],
   "includePlatforms": [ "Editor" ],
   "autoReferenced": false
 }

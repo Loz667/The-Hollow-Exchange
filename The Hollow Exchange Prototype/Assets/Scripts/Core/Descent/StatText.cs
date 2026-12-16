@@ -12,6 +12,8 @@ namespace HollowExchange.Core
                 case StatType.Durability: return "Durability";
                 case StatType.ChemicalResistance: return "Chemical resistance";
                 case StatType.Stability: return "Stability";
+                case StatType.HeatResistance: return "Heat resistance";
+                case StatType.ColdResistance: return "Cold resistance";
                 default: return stat.ToString();
             }
         }

@@ -14,9 +14,10 @@ namespace HollowExchange.Tests
         GameStateMachine machine;
         Inventory inventory;
 
-        // With the roster [leather, extract, mineral] these draws pick extract and mineral, with
-        // multipliers 80% (iron), 100% (extract) and 120% (mineral): iron 8, extract 15, mineral 30.
-        static readonly int[] FixedDraws = { 2, 2, 1, 0, 1, 2 };
+        // With the roster [leather, mineral] the vendor stocks iron, leather and mineral every night; these draws give
+        // multipliers 80% (iron), 100% (leather) and 120% (mineral): iron 8, leather 5, mineral 30. Extract is a
+        // refined ingredient made at the bench, never sold.
+        static readonly int[] FixedDraws = { 0, 1, 2 };
 
         [SetUp]
         public void SetUp()
@@ -27,7 +28,7 @@ namespace HollowExchange.Tests
             mineral = MakeIngredient("blue_mineral", 25, durability: 20, chemical: 30, stability: 50);
 
             definition = MakeRun("test_run");
-            definition.SetRosters(supplier: new[] { leather, extract, mineral }, baseIngredientToStock: iron);
+            definition.SetRosters(supplier: new[] { leather, mineral }, baseIngredientToStock: iron);
 
             machine = new GameStateMachine();
             inventory = new Inventory();
@@ -78,33 +79,26 @@ namespace HollowExchange.Tests
             machine.TryTransition(GameState.NightStart);
 
             Assert.AreEqual(1, restocks);
-            Assert.GreaterOrEqual(supplier.Offers.Count, 2);
+            Assert.AreEqual(3, supplier.Offers.Count);
             Assert.AreSame(iron, supplier.Offers[0].Ingredient);
         }
 
         [Test]
-        public void TheBaseIngredientIsAlwaysStockedAndExtrasComeFromTheRosterInOrder()
+        public void TheVendorStocksTheBaseIngredientAndTheWholeRosterEveryNight()
         {
             var state = RunState.Create(definition, 11, 80);
             var supplier = new Supplier(state, new Economy(state), inventory, machine);
-            var roster = new List<IngredientDefinition> { leather, extract, mineral };
 
             for (int night = 0; night < 60; night++)
             {
                 supplier.Restock();
                 var offers = supplier.Offers;
 
+                Assert.AreEqual(3, offers.Count);
                 Assert.AreSame(iron, offers[0].Ingredient);
-                int extras = offers.Count - 1;
-                Assert.That(extras, Is.InRange(1, 3));
-
-                int lastIndex = -1;
-                for (int i = 1; i < offers.Count; i++)
-                {
-                    int index = roster.IndexOf(offers[i].Ingredient);
-                    Assert.Greater(index, lastIndex, "Extras must be distinct and in roster order.");
-                    lastIndex = index;
-                }
+                Assert.AreSame(leather, offers[1].Ingredient);
+                Assert.AreSame(mineral, offers[2].Ingredient);
+                Assert.IsFalse(supplier.Sells(extract));
             }
         }
 
@@ -118,11 +112,11 @@ namespace HollowExchange.Tests
             Assert.AreSame(iron, offers[0].Ingredient);
             Assert.AreEqual(80, offers[0].PriceMultiplierPercent);
             Assert.AreEqual(8, offers[0].UnitPrice);
-            Assert.AreSame(extract, offers[1].Ingredient);
-            Assert.AreEqual(15, offers[1].UnitPrice);
+            Assert.AreSame(leather, offers[1].Ingredient);
+            Assert.AreEqual(5, offers[1].UnitPrice);
             Assert.AreSame(mineral, offers[2].Ingredient);
             Assert.AreEqual(30, offers[2].UnitPrice);
-            Assert.IsFalse(supplier.Sells(leather));
+            Assert.IsFalse(supplier.Sells(extract));
         }
 
         [Test]
@@ -142,7 +136,7 @@ namespace HollowExchange.Tests
         }
 
         [Test]
-        public void TheStockVariesFromNightToNight()
+        public void ThePricesVaryFromNightToNight()
         {
             var state = RunState.Create(definition, 3, 80);
             var supplier = new Supplier(state, new Economy(state), inventory, machine);
@@ -158,7 +152,7 @@ namespace HollowExchange.Tests
         }
 
         [Test]
-        public void ARunWithNoExtrasStocksOnlyTheBaseIngredient()
+        public void ARunWithNoRosterStocksOnlyTheBaseIngredient()
         {
             definition.SetRosters(supplier: new IngredientDefinition[0], baseIngredientToStock: iron);
             var state = RunState.Create(definition, 1, 80);
@@ -182,18 +176,18 @@ namespace HollowExchange.Tests
 
             Assert.IsTrue(supplier.TryGetPrice(iron, out int ironPrice));
             Assert.AreEqual(6, ironPrice);     // 10 x 0.8 x 0.8 = 6.4
-            Assert.IsTrue(supplier.TryGetPrice(extract, out int extractPrice));
-            Assert.AreEqual(12, extractPrice); // 15 x 1.0 x 0.8
+            Assert.IsTrue(supplier.TryGetPrice(leather, out int leatherPrice));
+            Assert.AreEqual(4, leatherPrice);  // 5 x 1.0 x 0.8
             Assert.IsTrue(supplier.TryGetPrice(mineral, out int mineralPrice));
             Assert.AreEqual(24, mineralPrice); // 25 x 1.2 x 0.8
         }
 
         [Test]
-        public void TryGetPriceReportsMissingItems()
+        public void TryGetPriceReportsItemsTheVendorDoesNotSell()
         {
             var supplier = StockedSupplier(FixedState(), out _);
 
-            Assert.IsFalse(supplier.TryGetPrice(leather, out int price));
+            Assert.IsFalse(supplier.TryGetPrice(extract, out int price));
             Assert.AreEqual(0, price);
             Assert.IsFalse(supplier.TryGetPrice(null, out _));
         }
@@ -216,11 +210,11 @@ namespace HollowExchange.Tests
         }
 
         [Test]
-        public void ItemsNotInStockTonightCannotBeBought()
+        public void RefinedIngredientsCannotBeBought()
         {
             var supplier = StockedSupplier(FixedState(), out var economy);
 
-            var result = supplier.Buy(leather, 1);
+            var result = supplier.Buy(extract, 1);
 
             Assert.AreEqual(TransactionFailure.NotForSale, result.Reason);
             Assert.AreEqual(80, economy.Gold);

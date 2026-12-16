@@ -5,15 +5,15 @@ namespace HollowExchange.Presentation
 {
     /// <summary>
     /// Which stations can be used in which game state (decided for Phase 13). Plain C#.
-    /// Counter: NightStart, Investigating, Crafting. Notebook desk, supplier shelf, crafting bench: Investigating,
-    /// Crafting. Door: Crafting. Raven window: RavenReport, BoonPick. Ledger desk: MetaHub, NightEnd, RunEnd.
+    /// Counter: NightStart, Investigating, Crafting. Supplier shelf, crafting bench: Investigating, Crafting.
+    /// Door: Crafting. Raven window: RavenReport, BoonPick. Ledger desk: MetaHub, NightEnd, RunEnd. The notebook is
+    /// not a station: it opens from the HUD (Tab).
     /// </summary>
     public static class StationAvailability
     {
         static readonly Dictionary<StationKind, GameState[]> Table = new Dictionary<StationKind, GameState[]>
         {
             { StationKind.Counter, new[] { GameState.NightStart, GameState.Investigating, GameState.Crafting } },
-            { StationKind.NotebookDesk, new[] { GameState.Investigating, GameState.Crafting } },
             { StationKind.SupplierShelf, new[] { GameState.Investigating, GameState.Crafting } },
             { StationKind.CraftingBench, new[] { GameState.Investigating, GameState.Crafting } },
             { StationKind.Door, new[] { GameState.Crafting } },

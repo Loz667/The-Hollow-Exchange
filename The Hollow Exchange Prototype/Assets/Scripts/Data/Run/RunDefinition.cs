@@ -221,11 +221,30 @@ namespace HollowExchange.Data
             return false;
         }
 
+        /// <summary>
+        /// True if the player can get the ingredient: sold by the vendor, in the starting inventory, or made by an
+        /// ingredient recipe in the roster whose own ingredients can be got (followed one level per recipe, no loops).
+        /// </summary>
         bool IsPurchasable(IngredientDefinition ingredient)
+        {
+            return IsObtainable(ingredient, new HashSet<IngredientDefinition>());
+        }
+
+        bool IsObtainable(IngredientDefinition ingredient, HashSet<IngredientDefinition> visiting)
         {
             if (ingredient == baseIngredient || supplierIngredients.Contains(ingredient)) return true;
             foreach (var entry in startingInventory)
                 if (entry.Ingredient == ingredient) return true;
+            if (!visiting.Add(ingredient)) return false;
+
+            foreach (var recipe in recipes)
+            {
+                if (recipe == null || recipe.OutputIngredient != ingredient) continue;
+                bool allInputs = true;
+                foreach (var input in recipe.RequiredIngredients)
+                    if (input.Ingredient != null && !IsObtainable(input.Ingredient, visiting)) { allInputs = false; break; }
+                if (allInputs) return true;
+            }
             return false;
         }
     }

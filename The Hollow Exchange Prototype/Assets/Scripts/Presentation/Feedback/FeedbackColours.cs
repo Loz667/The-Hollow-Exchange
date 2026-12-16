@@ -12,6 +12,7 @@ namespace HollowExchange.Presentation
         public static readonly Color Triumph = new Color(1f, 0.95f, 0.45f);
         public static readonly Color Survived = new Color(0.95f, 0.6f, 0.2f);
         public static readonly Color Died = new Color(0.85f, 0.1f, 0.1f);
+        public static readonly Color Retreated = new Color(0.4f, 0.55f, 0.85f);
 
         /// <summary>The flash for a patron's outcome in the Raven Report.</summary>
         public static Color ForOutcome(PatronOutcome outcome)
@@ -20,6 +21,7 @@ namespace HollowExchange.Presentation
             {
                 case PatronOutcome.Triumph: return Triumph;
                 case PatronOutcome.Died: return Died;
+                case PatronOutcome.Retreated: return Retreated;
                 default: return Survived;
             }
         }

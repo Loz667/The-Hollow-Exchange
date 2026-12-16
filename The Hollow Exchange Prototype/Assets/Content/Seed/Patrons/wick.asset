@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b3feed672b093c43a1b573ebfe7bc1f, type: 3}
+  m_Name: wick
+  m_EditorClassIdentifier: HollowExchange.Data::HollowExchange.Data.PatronTemplate
+  id: wick
+  displayName: Wick
+  archetype: Old delver
+  gearName: Boots
+  problemText: Forty years in the Hollow and never lost a pair of boots. Now I lose
+    one a week.
+  allowedCauses:
+  - {fileID: 11400000, guid: 8977a54622e53754c85db272492694de, type: 2}
+  - {fileID: 11400000, guid: a511e73f3c432734b9b91168274010cc, type: 2}
+  - {fileID: 11400000, guid: 5f7681f9e230fa245b22ad9acfca2eb9, type: 2}
+  baseReward: 65
+  startingResolve: 4
+  dialogueLines:
+  - evidence: {fileID: 11400000, guid: a4b73533a83a9f24b9396c07b470f4ea, type: 2}
+    line: The floor hissed and my soles went soft as butter. My feet are still blistered.
+  - evidence: {fileID: 11400000, guid: 874bbba496504cc4ea370299e849e5cf, type: 2}
+    line: Could not feel my toes, and my fingers would not lace the boots.
+  - evidence: {fileID: 11400000, guid: f5ed1361489d0de4193b2364e399d752, type: 2}
+    line: The laces just rot away. Leather too.

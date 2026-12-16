@@ -252,6 +252,50 @@ namespace HollowExchange.Tests
             Assert.AreEqual(RunOutcome.Ongoing, service.Outcome, "Reinforced Gear can be crafted with 0 gold.");
         }
 
+        /// <summary>The vendor sells only Iron; Neutralised Gear is unlocked and its Extract is made from one Iron.</summary>
+        void OnlyIronSoldWithExtractMadeFromIron(bool withRecipe)
+        {
+            RunSupplier.Clear();
+            if (withRecipe) RunRecipes.Add(MakeRecipe("make_extract", ChemicalDamage, new[] { Amt(Iron, 1) }, makes: Extract));
+            ApplyRosters();
+            Build(startingGold: 8 + 16); // rent, then Iron 8 + (Iron 8 for the Extract) at 80%
+            EmptyInventory();
+            ledger.CollectEvidence(Pitting);
+            ledger.CollectEvidence(StrapDecay);
+            ledger.ProposeInsight(new[] { Pitting, StrapDecay });
+        }
+
+        [Test]
+        public void ARefinedIngredientTheShopCanMake_PreventsTheSoftLock()
+        {
+            OnlyIronSoldWithExtractMadeFromIron(withRecipe: true);
+
+            service.EndNight();
+
+            Assert.AreEqual(RunOutcome.Ongoing, service.Outcome);
+        }
+
+        [Test]
+        public void ARefinedIngredientNobodySellsOrMakes_IsSoftLocked()
+        {
+            OnlyIronSoldWithExtractMadeFromIron(withRecipe: false);
+
+            service.EndNight();
+
+            Assert.AreEqual(RunOutcome.DefeatSoftLocked, service.Outcome);
+        }
+
+        [Test]
+        public void ARefinedIngredientsInputs_MustFitTheGold()
+        {
+            OnlyIronSoldWithExtractMadeFromIron(withRecipe: true);
+            economy.Spend(1, "test");
+
+            service.EndNight();
+
+            Assert.AreEqual(RunOutcome.DefeatSoftLocked, service.Outcome);
+        }
+
         [Test]
         public void IngredientTheSupplierNeverStocks_CannotBeBought()
         {

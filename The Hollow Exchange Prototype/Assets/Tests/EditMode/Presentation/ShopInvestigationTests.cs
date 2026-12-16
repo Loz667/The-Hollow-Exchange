@@ -113,10 +113,30 @@ namespace HollowExchange.Tests
             foreach (var item in session.Encounter.Evidence)
                 Assert.IsTrue(session.Ledger.HasEvidence(item.Evidence), item.Evidence.Id);
 
-            var proposal = session.Ledger.ProposeInsight(session.Ledger.GetAllEvidence());
-            Assert.IsTrue(proposal.IsUnlocked, proposal.Message);
-            Assert.IsTrue(session.Encounter.IsDiagnosed(session.Ledger) || proposal.Insight == c.MineralAffinity);
-            Assert.IsNotEmpty(proposal.UnlockedRecipes, "A recipe unlocks: the night reaches its goal in the shop.");
+            // The player links the clues the notebook lists under one sign.
+            bool recipeUnlocked = false;
+            foreach (var sign in session.Ledger.GetSigns())
+            {
+                if (sign.Value.Count < 2) continue;
+                var proposal = session.Ledger.ProposeInsight(sign.Value);
+                if (proposal.IsUnlocked && proposal.UnlockedRecipes.Count > 0) recipeUnlocked = true;
+            }
+            Assert.IsTrue(session.Encounter.IsDiagnosed(session.Ledger), "Linking by sign finds the cause.");
+            Assert.IsTrue(recipeUnlocked, "A recipe unlocks: the night reaches its goal in the shop.");
+        }
+
+        [Test]
+        public void ProposingEveryClueAtOnce_DoesNotWork_WhenANoiseClueIsAmongThem()
+        {
+            session.Begin();
+            shop.Talk();
+            shop.Talk();
+            foreach (var item in session.Encounter.GetEvidenceFrom(EvidenceSource.Inspection)) shop.Inspect(item.Evidence);
+
+            var everything = session.Ledger.ProposeInsight(session.Ledger.GetAllEvidence());
+
+            Assert.IsFalse(everything.IsUnlocked, "Guessing with every clue is no longer a shortcut.");
+            StringAssert.Contains("no sign worth following", everything.Message);
         }
 
         [Test]

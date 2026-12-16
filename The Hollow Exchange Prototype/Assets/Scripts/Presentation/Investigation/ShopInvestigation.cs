@@ -6,9 +6,11 @@ namespace HollowExchange.Presentation
 {
     /// <summary>
     /// What the shop does with tonight's patron, only through RunSession steps (no rules of its own). Plain C#.
-    /// Talking at NightStart greets the patron and begins the investigation (their problem text); each later talk
-    /// reveals the next spoken clue not yet in the notebook, with the patron's line. Inspection clues are found on
-    /// the gear while investigating or crafting. The session is read through a provider because runs are replaced.
+    /// The patron waits silently until talked to. Talking at NightStart greets them and begins the investigation
+    /// (their problem, or where a returning patron was turned back) and they leave their gear on the bench; each
+    /// later talk reveals the next spoken clue not yet in the notebook, with the patron's line and the signs it
+    /// shows. Inspection clues are found on the gear at the bench while investigating or crafting. The session is
+    /// read through a provider because runs are replaced.
     /// </summary>
     public sealed class ShopInvestigation
     {
@@ -57,7 +59,10 @@ namespace HollowExchange.Presentation
             if (session.CurrentState == GameState.NightStart)
             {
                 var begun = session.BeginInvestigation();
-                return begun.Success ? template.DisplayName + ": \"" + template.ProblemText + "\"" : begun.Message;
+                if (!begun.Success) return begun.Message;
+                if (session.Encounter.IsReturn) return ShopText.ReturnGreeting(session.Encounter) + " (They leave their gear on the bench.)";
+                return template.DisplayName + ": \"" + template.ProblemText + "\" (They leave their " +
+                       template.GearName.ToLowerInvariant() + " on the bench.)";
             }
 
             foreach (var item in session.Encounter.GetEvidenceFrom(EvidenceSource.Dialogue))
@@ -66,7 +71,8 @@ namespace HollowExchange.Presentation
                 var revealed = session.RevealEvidence(item.Evidence);
                 if (!revealed.Success) return revealed.Message;
                 string line = item.HasDialogueLine ? item.DialogueLine : item.Evidence.Description;
-                return template.DisplayName + ": \"" + line + "\" (Noted: " + item.Evidence.DisplayName + ".)";
+                return template.DisplayName + ": \"" + line + "\" (Noted: " + item.Evidence.DisplayName + ". " +
+                       ShopText.SignsOf(item.Evidence) + ".)";
             }
 
             return template.DisplayName + ": \"I have told you everything I know.\"";
@@ -85,7 +91,9 @@ namespace HollowExchange.Presentation
         {
             if (!IsInspectable(evidence)) return NothingFound;
             var result = Session.RevealEvidence(evidence);
-            return result.Success ? "Found: " + evidence.DisplayName + ". " + evidence.Description : result.Message;
+            return result.Success
+                ? "Found: " + evidence.DisplayName + ". " + evidence.Description + " " + ShopText.SignsOf(evidence) + "."
+                : result.Message;
         }
     }
 }

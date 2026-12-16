@@ -15,10 +15,10 @@ MonoBehaviour:
   id: seed_run
   displayName: The Hollow Exchange (seed run)
   startingGold: 80
-  patronCount: 3
+  patronCount: 5
   maxPatronDeaths: 2
   rentPerNight: 8
-  depthThresholdIncrease: 8
+  depthThresholdIncrease: 4
   knowledgeBonus: 10
   roomVariance: 4
   survivedRewardFraction: 0.5
@@ -31,16 +31,29 @@ MonoBehaviour:
   genericHazards:
   - {fileID: 11400000, guid: 29e96e6521b73dc4aaea3f304617302d, type: 2}
   - {fileID: 11400000, guid: a252f1dfc7e50924a8bec00ab43842be, type: 2}
+  - {fileID: 11400000, guid: 17081abe2a7d6894bb089f34e80bd894, type: 2}
+  - {fileID: 11400000, guid: 582fd4e5d6497c540bdacf5fd2204833, type: 2}
+  - {fileID: 11400000, guid: 56b85a00f9f6e3f4ca09f539f36c8589, type: 2}
   noiseEvidence:
   - {fileID: 11400000, guid: 8cc346cc0d6258f45b8fd5f0263fc84f, type: 2}
   - {fileID: 11400000, guid: 6a57e44f8e29cb143b30fad106537824, type: 2}
+  - {fileID: 11400000, guid: b786f86a196989e4aa18483812905611, type: 2}
+  - {fileID: 11400000, guid: 6958fcb708a209546b9176a76aebda16, type: 2}
+  - {fileID: 11400000, guid: 1fb2f977deb3f154d8fa207e84d3b7f1, type: 2}
   initialBoonPool:
   - {fileID: 11400000, guid: 01d007a9b80cc2c45aa03716da091ff8, type: 2}
   - {fileID: 11400000, guid: 0c66edcd4b3d3dc419265bb85d013b2d, type: 2}
   - {fileID: 11400000, guid: 823865df3293fb145b18ec529ec6f6ed, type: 2}
+  - {fileID: 11400000, guid: 4ac31468cf6c2644788397bf4cac647c, type: 2}
+  - {fileID: 11400000, guid: e4ba436683655d144becfad28283b274, type: 2}
+  - {fileID: 11400000, guid: e8a877a5b4aea92478d6b727101f93e1, type: 2}
   initialPatronPool:
   - {fileID: 11400000, guid: cd1decb2939bb424b926a1d8ef3a8fb7, type: 2}
   - {fileID: 11400000, guid: 1f9945f95453a7c479ccd5f6629ac17d, type: 2}
+  - {fileID: 11400000, guid: 3ba878735fa474c4eb0351e260883a3e, type: 2}
+  - {fileID: 11400000, guid: 4c157b3099032be4994df54a2f374e75, type: 2}
+  - {fileID: 11400000, guid: 5d8bcb3c7ee598645b6f33eb7162b4d3, type: 2}
+  - {fileID: 11400000, guid: 451ea40a701c36b40a9cdbaa7e34c31c, type: 2}
   startingInventory:
   - ingredient: {fileID: 11400000, guid: 4275fef28a2ba7f45852711d87320780, type: 2}
     count: 1
@@ -49,18 +62,32 @@ MonoBehaviour:
   insights:
   - {fileID: 11400000, guid: 1bf6410f02f08ce4ea209ffb395b417a, type: 2}
   - {fileID: 11400000, guid: a1cfde3e772676d4f8428536b1f8bc6a, type: 2}
+  - {fileID: 11400000, guid: 96c1f53af8ac0564e8dc0568576a6c41, type: 2}
+  - {fileID: 11400000, guid: d4f0d764b2bc0184f915b87768f90c38, type: 2}
+  - {fileID: 11400000, guid: dced34f73c7922f4288ada2ecb1cc53d, type: 2}
+  - {fileID: 11400000, guid: 6ab44174867a3d44b9d1eb4aa3abc97e, type: 2}
   - {fileID: 11400000, guid: 73f9ee05688e3bc49be50e445579a05b, type: 2}
   recipes:
   - {fileID: 11400000, guid: fb218eb48029e2b46bbd4a6fb6f1f646, type: 2}
   - {fileID: 11400000, guid: 12b3ba3b1edc39a4c89db1daea0d7c25, type: 2}
   - {fileID: 11400000, guid: fbdce608e6def08439b78e54af6d12ad, type: 2}
   - {fileID: 11400000, guid: c477d60ad853540419437690e77d02a7, type: 2}
+  - {fileID: 11400000, guid: 3c76ad9a45be15d4ca1697832fd57a85, type: 2}
+  - {fileID: 11400000, guid: e2dc48538d73dd94aa8ab05fa0bedcdb, type: 2}
+  - {fileID: 11400000, guid: be5b0e4a0a577ce43a01b7ac4c279f8c, type: 2}
+  - {fileID: 11400000, guid: 4dcd084a6805ff340bcd79f32adab6c3, type: 2}
+  - {fileID: 11400000, guid: 674051f7cdb7af94189848c53e2b3104, type: 2}
+  - {fileID: 11400000, guid: 1455ed2e24a47dd4da50aaa2d96dc9bc, type: 2}
   supplierIngredients:
   - {fileID: 11400000, guid: 8ea027a9ee051b0448360fcc7c3fbced, type: 2}
-  - {fileID: 11400000, guid: 4b0f27c8cbf106c4fa802771f9e7c9e2, type: 2}
   - {fileID: 11400000, guid: 74acd9b4f1d82e54b81029a3ef62f357, type: 2}
+  - {fileID: 11400000, guid: ce070a6b13d073b4d87032c4770d11cc, type: 2}
+  - {fileID: 11400000, guid: 8c2232b2924826b4d9dcc7192cca309b, type: 2}
+  - {fileID: 11400000, guid: a40db992113f24d4d89960156bc462ae, type: 2}
   baseIngredient: {fileID: 11400000, guid: 4275fef28a2ba7f45852711d87320780, type: 2}
   unlocks:
   - {fileID: 11400000, guid: 56be65012c277064f975af4b6b50bca4, type: 2}
   - {fileID: 11400000, guid: 6903cf758b07630418477363120f30ea, type: 2}
   - {fileID: 11400000, guid: 6c1ff4fda41e47947991dde3467beb82, type: 2}
+  - {fileID: 11400000, guid: e9594032463e1f54aa927da0c275e8f9, type: 2}
+  - {fileID: 11400000, guid: 6317d287da0def742a1419a131d5b205, type: 2}

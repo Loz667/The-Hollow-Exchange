@@ -12,8 +12,10 @@ namespace HollowExchange.Presentation
     public sealed class ShopFlow
     {
         public const string NoRun = "No run is in progress.";
-        public const string SupplierClosed = "The supplier only trades while a patron is in the shop.";
+        public const string SupplierClosed = "The vendor only trades while a patron is in the shop.";
         public const string NothingToSend = "Craft an item at the bench before sending the patron.";
+        public const string NothingLaidOut = "Lay some ingredients on the work surface first.";
+        public const string UnknownMix = "Those ingredients do not make anything you know how to craft.";
 
         readonly Func<RunSession> sessionProvider;
 
@@ -58,6 +60,42 @@ namespace HollowExchange.Presentation
         public string LeaveBench() => Session == null ? NoRun : Session.BackToInvestigating().Message;
 
         public string Craft(RecipeDefinition recipe) => Session == null ? NoRun : Session.Craft(recipe).Message;
+
+        /// <summary>
+        /// Assembles what is laid out on the bench: works out which recipe the ingredients make and crafts it from
+        /// them. Gear appears on the bench; a refined ingredient goes into the stores. The work surface is cleared on
+        /// success and kept on a refusal.
+        /// </summary>
+        public string Assemble(BenchSelection selection)
+        {
+            if (Session == null) return NoRun;
+            if (!InState(GameState.Crafting)) return "Crafting happens at the bench.";
+            if (selection == null || selection.IsEmpty) return NothingLaidOut;
+
+            var amounts = selection.AsAmounts();
+            var recipe = Session.Crafter.FindRecipeFor(amounts);
+            if (recipe == null) return UnknownMix;
+            if (!Session.Ledger.IsRecipeUnlocked(recipe)) return UnknownMix;
+
+            var result = Session.Craft(recipe, amounts);
+            if (!result.Success) return result.Message;
+            selection.Clear();
+            if (result.MadeIngredient)
+                return "You make " + result.IngredientCount + " " + result.Ingredient.DisplayName + " and put it in the stores.";
+            return "You assemble the " + result.Item.Recipe.DisplayName + " (" + ShopText.Stats(result.Item) + ").";
+        }
+
+        /// <summary>Recipes the shop knows (unlocked), gear first, then refined ingredients, each in roster order.</summary>
+        public System.Collections.Generic.IReadOnlyList<RecipeAvailability> KnownRecipes()
+        {
+            var known = new System.Collections.Generic.List<RecipeAvailability>();
+            if (Session == null) return known;
+            foreach (bool ingredients in new[] { false, true })
+                foreach (var availability in Session.Crafter.GetAvailableRecipes())
+                    if (availability.Status != RecipeStatus.Locked && availability.Recipe.MakesIngredient == ingredients)
+                        known.Add(availability);
+            return known;
+        }
 
         // ---------- door ----------
 

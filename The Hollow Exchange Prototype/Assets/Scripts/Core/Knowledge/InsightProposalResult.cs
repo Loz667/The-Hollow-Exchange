@@ -44,10 +44,10 @@ namespace HollowExchange.Core
                 "You already know this: " + insight.DisplayName + ".");
         }
 
-        internal static InsightProposalResult NoConnection()
+        internal static InsightProposalResult NoConnection(string why = null)
         {
             return new InsightProposalResult(InsightProposalOutcome.NoConnection, null, null,
-                "These clues do not connect.");
+                string.IsNullOrEmpty(why) ? "These clues do not connect." : why);
         }
 
         internal static InsightProposalResult InvalidEvidence(string message)
