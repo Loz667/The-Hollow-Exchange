@@ -76,14 +76,14 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e2dc48538d73dd94aa8ab05fa0bedcdb, type: 2}
   - {fileID: 11400000, guid: be5b0e4a0a577ce43a01b7ac4c279f8c, type: 2}
   - {fileID: 11400000, guid: 4dcd084a6805ff340bcd79f32adab6c3, type: 2}
+  - {fileID: 11400000, guid: 674051f7cdb7af94189848c53e2b3104, type: 2}
+  - {fileID: 11400000, guid: 1455ed2e24a47dd4da50aaa2d96dc9bc, type: 2}
   supplierIngredients:
   - {fileID: 11400000, guid: 8ea027a9ee051b0448360fcc7c3fbced, type: 2}
-  - {fileID: 11400000, guid: 4b0f27c8cbf106c4fa802771f9e7c9e2, type: 2}
   - {fileID: 11400000, guid: 74acd9b4f1d82e54b81029a3ef62f357, type: 2}
   - {fileID: 11400000, guid: ce070a6b13d073b4d87032c4770d11cc, type: 2}
   - {fileID: 11400000, guid: 8c2232b2924826b4d9dcc7192cca309b, type: 2}
   - {fileID: 11400000, guid: a40db992113f24d4d89960156bc462ae, type: 2}
-  - {fileID: 11400000, guid: 173cc7bfffdda4049b05d75de8cc063d, type: 2}
   baseIngredient: {fileID: 11400000, guid: 4275fef28a2ba7f45852711d87320780, type: 2}
   unlocks:
   - {fileID: 11400000, guid: 56be65012c277064f975af4b6b50bca4, type: 2}

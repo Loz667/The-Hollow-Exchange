@@ -89,17 +89,28 @@ namespace HollowExchange.Core
                 : StepResult.Fail(evidence.DisplayName + " is already in the notebook.");
         }
 
-        /// <summary>Crafts tonight's item. Only while crafting, and only if no unsent item is waiting.</summary>
+        /// <summary>
+        /// Crafts at the bench, only while crafting. Gear: tonight's one item, only if no unsent item is waiting.
+        /// Ingredient recipes: any number, any time at the bench; the output goes into the inventory.
+        /// </summary>
         public CraftResult Craft(RecipeDefinition recipe)
+        {
+            return recipe == null
+                ? CraftResult.Fail(CraftFailure.InvalidRecipe, "No recipe given.")
+                : Craft(recipe, recipe.RequiredIngredients);
+        }
+
+        /// <summary>As Craft(recipe), from the ingredients the player laid out (they must be exactly the recipe's).</summary>
+        public CraftResult Craft(RecipeDefinition recipe, IEnumerable<IngredientAmount> selectedIngredients)
         {
             if (CurrentState != GameState.Crafting)
                 return CraftResult.Fail(CraftFailure.InvalidRecipe, "Crafting happens at the bench.");
-            if (CraftedItem != null)
+            if (CraftedItem != null && (recipe == null || !recipe.MakesIngredient))
                 return CraftResult.Fail(CraftFailure.InvalidRecipe,
                     "You already crafted " + CraftedItem.Recipe.DisplayName + " tonight. Send it first.");
 
-            var result = Crafter.Craft(recipe);
-            if (result.Success) CraftedItem = result.Item;
+            var result = Crafter.Craft(recipe, selectedIngredients);
+            if (result.Success && result.Item != null) CraftedItem = result.Item;
             return result;
         }
 

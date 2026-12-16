@@ -39,7 +39,7 @@ namespace HollowExchange.Tests
         [Test]
         public void Content_HasEveryDefinitionOnce()
         {
-            Assert.AreEqual(107, c.All.Count);
+            Assert.AreEqual(109, c.All.Count);
             Assert.AreEqual(c.All.Count, c.All.Distinct().Count());
             Assert.AreEqual(c.All.Count, c.All.Select(d => d.GetType().Name + "/" + d.Id).Distinct().Count());
         }
@@ -51,6 +51,24 @@ namespace HollowExchange.Tests
 
             Assert.AreEqual(0, report.ErrorCount, string.Join("\n", report.Issues.Select(i => i.Message)));
             Assert.IsEmpty(report.Issues, string.Join("\n", report.Issues.Select(i => i.Message)));
+        }
+
+        [Test]
+        public void Vendor_SellsRawIngredientsAndRefinedOnesAreCraftedFromThem()
+        {
+            CollectionAssert.AreEquivalent(new[] { c.Leather, c.BlueMineral, c.Emberglass, c.WolfFur, c.Ironwood },
+                c.Run.SupplierIngredients);
+            CollectionAssert.DoesNotContain(c.Run.SupplierIngredients, c.NeutralisingExtract);
+            CollectionAssert.DoesNotContain(c.Run.SupplierIngredients, c.SporeResin);
+
+            Assert.AreSame(c.NeutralisingExtract, c.ExtractRecipe.OutputIngredient);
+            Assert.AreSame(c.ChemicalDamage, c.ExtractRecipe.UnlockInsight, "The diagnosis that unlocks Neutralised Gear teaches it.");
+            Assert.AreSame(c.SporeResin, c.ResinRecipe.OutputIngredient);
+            Assert.AreSame(c.SporeRot, c.ResinRecipe.UnlockInsight);
+            foreach (var recipe in new[] { c.ExtractRecipe, c.ResinRecipe })
+                foreach (var input in recipe.RequiredIngredients)
+                    Assert.IsTrue(input.Ingredient == c.Iron || c.Run.SupplierIngredients.Contains(input.Ingredient),
+                        recipe.Id + " needs " + input.Ingredient.Id + ", which the vendor must sell.");
         }
 
         [Test]

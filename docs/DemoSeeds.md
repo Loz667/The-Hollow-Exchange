@@ -10,13 +10,13 @@ The outcomes below depend only on the seed and the steps listed. The order you t
 
 "Diagnose" below means:
 1. Talk to the patron until they have nothing more to say.
-2. At the crafting bench, inspect every glowing mark on their gear.
+2. At the right end of the crafting bench, inspect the gear: turn it and click every mark on it (front and back) until each is in the notebook.
 3. Open the notebook (**Tab**). On the right page, each sign lists the clues that show it. Mark the clues listed under one sign and press **Connect the marked clues**. Do this for each sign with two or more clues until a deduction is written.
-4. Buy what the unlocked recipe needs, craft it and send the patron out through the door.
+4. Buy the raw ingredients from the vendor, make any refined ingredient at the bench (the recipe book lists it), assemble the unlocked gear and send the patron out through the door.
 
 ## Triumph: seed 1, night 1
 
-Mara arrives (Corrosive Pools). Diagnose: the Chemical clues give Chemical Damage, which unlocks Neutralised Gear. Buy 1 Neutralising Extract.
+Mara arrives (Corrosive Pools). Diagnose: the Chemical clues give Chemical Damage, which unlocks Neutralised Gear and the Neutralising Extract recipe. Buy 1 Ironwood from the vendor, make the Extract at the bench (Ironwood + the starting Leather), then assemble Neutralised Gear.
 
 The report says Mara triumphed and passed every room.
 

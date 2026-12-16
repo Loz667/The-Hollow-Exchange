@@ -125,11 +125,25 @@ namespace HollowExchange.EditorTools
             var bought = new List<string>();
             foreach (var missing in session.Crafter.GetAvailability(recipe).Missing)
             {
-                for (int i = 0; i < missing.Count; i++)
+                if (session.Supplier.Sells(missing.Ingredient))
                 {
-                    string message = flow.Buy(missing.Ingredient);
-                    if (!message.StartsWith("Bought")) return Unplayable(seed, night, patron, message);
-                    bought.Add(missing.Ingredient.DisplayName);
+                    string why = BuyAll(flow, missing, bought);
+                    if (why != null) return Unplayable(seed, night, patron, why);
+                    continue;
+                }
+
+                // Not sold: make it at the bench from what the vendor sells.
+                var maker = session.Crafter.FindRecipeMaking(missing.Ingredient);
+                if (maker == null) return Unplayable(seed, night, patron, "nobody sells " + missing.Ingredient.DisplayName + " and no recipe makes it");
+                for (int made = 0; made < missing.Count; made += maker.OutputCount)
+                {
+                    foreach (var input in session.Crafter.GetAvailability(maker).Missing)
+                    {
+                        string why = BuyAll(flow, input, bought);
+                        if (why != null) return Unplayable(seed, night, patron, why);
+                    }
+                    var result = session.Craft(maker);
+                    if (!result.Success) return Unplayable(seed, night, patron, result.Message);
                 }
             }
 
@@ -139,6 +153,18 @@ namespace HollowExchange.EditorTools
             var report = session.Descent.LastReport;
             return new DemoNight(seed, night, true, patron, recipe.DisplayName, bought, report.Outcome, report.Summary,
                 session.Encounter.Visit);
+        }
+
+        /// <summary>Buys the given amount one at a time; returns why it failed, or null.</summary>
+        static string BuyAll(ShopFlow flow, IngredientAmount amount, List<string> bought)
+        {
+            for (int i = 0; i < amount.Count; i++)
+            {
+                string message = flow.Buy(amount.Ingredient);
+                if (!message.StartsWith("Bought")) return message;
+                bought.Add(amount.Ingredient.DisplayName);
+            }
+            return null;
         }
 
         /// <summary>
@@ -151,7 +177,9 @@ namespace HollowExchange.EditorTools
             {
                 if (sign.Value.Count < 2) continue;
                 var proposal = ledger.ProposeInsight(sign.Value);
-                if (proposal.IsUnlocked && proposal.UnlockedRecipes.Count > 0) return proposal.UnlockedRecipes[0];
+                if (!proposal.IsUnlocked) continue;
+                foreach (var recipe in proposal.UnlockedRecipes)
+                    if (!recipe.MakesIngredient) return recipe;
             }
             return null;
         }

@@ -178,6 +178,33 @@ namespace HollowExchange.Tests
         }
 
         [Test]
+        public void Crafting_IngredientRecipes_DoNotUseTheNightsGearCraft()
+        {
+            var makeExtract = MakeRecipe("make_extract", ChemicalDamage, new[] { Amt(Leather, 1) }, makes: Extract);
+            RunRecipes.Add(makeExtract);
+            ApplyRosters();
+            var session = NewSession(9);
+            Ok(session.Begin());
+            Ok(session.BeginInvestigation());
+            session.Ledger.CollectEvidence(Pitting);
+            session.Ledger.CollectEvidence(StrapDecay);
+            Assert.IsTrue(session.Ledger.ProposeInsight(new[] { Pitting, StrapDecay }).IsUnlocked);
+
+            Assert.IsFalse(session.Craft(makeExtract).Success, "Only at the bench.");
+            Ok(session.GoToCrafting());
+            session.Inventory.Add(Iron, 1);
+            session.Inventory.Add(Leather, 3);
+
+            var made = session.Craft(makeExtract);
+            Assert.IsTrue(made.MadeIngredient, made.Message);
+            Assert.IsNull(session.CraftedItem, "Making an ingredient is not tonight's gear.");
+
+            Assert.IsTrue(session.Craft(Neutralised).Success);
+            Assert.IsTrue(session.Craft(makeExtract).MadeIngredient, "Ingredients can still be made after the gear.");
+            Assert.AreSame(Neutralised, session.CraftedItem.Recipe);
+        }
+
+        [Test]
         public void Crafting_OneItemPerNight_AndSendNeedsIt()
         {
             var session = NewSession(9);

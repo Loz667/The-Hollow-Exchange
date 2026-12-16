@@ -23,6 +23,9 @@ namespace HollowExchange.EditorTools
         public RecipeDefinition ReinforcedGear, NeutralisedGear, StabilisedGear, ReactiveGear;
         public RecipeDefinition TemperedGear, FurLinedGear, BandedGear, SealedGear;
 
+        /// <summary>Ingredient recipes: refined ingredients are made at the bench, not sold.</summary>
+        public RecipeDefinition ExtractRecipe, ResinRecipe;
+
         public HazardDefinition Rockfall, CollapsingLedge, CrumblingStair, TangledRoots, FallenPillars;
         public HazardDefinition AcidSeep, CorrodedDepths, ShakingGallery, SingingVault;
         public HazardDefinition SteamVents, MagmaSeam, FrozenFalls, GlacierThroat, RatWarren, SwarmNest, FungalGrotto, SporeCathedral;

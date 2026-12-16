@@ -5,9 +5,10 @@ using HollowExchange.Data;
 namespace HollowExchange.Core
 {
     /// <summary>
-    /// Turns ingredients into gear. Checks, in order: the recipe is in the run, it is unlocked in the ledger, the
-    /// selection matches the recipe, and the inventory holds enough. Only when every check passes are the
-    /// ingredients removed, so a refusal changes nothing. Also reports each recipe's status and previews its cost
+    /// Turns ingredients into gear, or (ingredient recipes) into a refined ingredient added to the inventory. Checks,
+    /// in order: the recipe is in the run, it is unlocked in the ledger, the selection matches the recipe, the
+    /// inventory holds enough (and, for an ingredient recipe, can take the output). Only when every check passes are
+    /// the ingredients removed, so a refusal changes nothing. Also reports each recipe's status and previews its cost
     /// at tonight's supplier prices. Plain C#; it does not hold on to crafted items.
     /// </summary>
     public sealed class Crafter
@@ -17,8 +18,11 @@ namespace HollowExchange.Core
         readonly KnowledgeLedger ledger;
         readonly Supplier supplier;
 
-        /// <summary>Raised after a successful craft, once the ingredients have been removed.</summary>
+        /// <summary>Raised after gear is crafted, once the ingredients have been removed.</summary>
         public event Action<CraftedItem> OnItemCrafted;
+
+        /// <summary>Raised after an ingredient recipe adds its output to the inventory.</summary>
+        public event Action<IngredientDefinition, int> OnIngredientMade;
 
         public Crafter(RunDefinition run, Inventory inventory, KnowledgeLedger ledger, Supplier supplier)
         {
@@ -58,6 +62,12 @@ namespace HollowExchange.Core
             if (missing.Length > 0)
                 return CraftResult.Fail(CraftFailure.MissingIngredients, DescribeShortfalls(missing), missing);
 
+            if (recipe.MakesIngredient)
+            {
+                var canAdd = inventory.CanAdd(recipe.OutputIngredient, recipe.OutputCount);
+                if (!canAdd.Success) return CraftResult.Fail(CraftFailure.InvalidRecipe, canAdd.Message);
+            }
+
             foreach (var entry in required)
             {
                 var removed = inventory.Remove(entry.Ingredient, entry.Count);
@@ -65,9 +75,41 @@ namespace HollowExchange.Core
                     throw new InvalidOperationException("Inventory refused an ingredient that was checked: " + removed.Message);
             }
 
+            if (recipe.MakesIngredient)
+            {
+                var added = inventory.Add(recipe.OutputIngredient, recipe.OutputCount);
+                if (!added.Success)
+                    throw new InvalidOperationException("Inventory refused an ingredient that was checked: " + added.Message);
+                OnIngredientMade?.Invoke(recipe.OutputIngredient, recipe.OutputCount);
+                return CraftResult.Made(recipe.OutputIngredient, recipe.OutputCount);
+            }
+
             var item = CraftedItem.Create(recipe, required);
             OnItemCrafted?.Invoke(item);
             return CraftResult.Crafted(item);
+        }
+
+        /// <summary>
+        /// The first recipe in roster order (locked or not) whose ingredients the selection matches, or null. Used by
+        /// the bench, where the player lays ingredients out and the recipe follows from them.
+        /// </summary>
+        public RecipeDefinition FindRecipeFor(IEnumerable<IngredientAmount> selectedIngredients)
+        {
+            if (selectedIngredients == null) return null;
+            var selection = new List<IngredientAmount>(selectedIngredients);
+            if (selection.Count == 0) return null;
+            foreach (var recipe in run.Recipes)
+                if (recipe != null && IsAcceptableSelection(Combine(recipe.RequiredIngredients), selection)) return recipe;
+            return null;
+        }
+
+        /// <summary>The unlocked ingredient recipe that makes this ingredient, or null if none does.</summary>
+        public RecipeDefinition FindRecipeMaking(IngredientDefinition ingredient)
+        {
+            if (ingredient == null) return null;
+            foreach (var recipe in run.Recipes)
+                if (recipe != null && recipe.OutputIngredient == ingredient && ledger.IsRecipeUnlocked(recipe)) return recipe;
+            return null;
         }
 
         /// <summary>Every recipe in the run, in roster order, with its status. Null roster entries are skipped.</summary>

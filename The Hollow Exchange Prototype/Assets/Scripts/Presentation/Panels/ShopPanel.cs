@@ -55,6 +55,25 @@ namespace HollowExchange.Presentation
         /// <summary>The book's styles while drawing a book panel, otherwise null.</summary>
         protected BookStyle Style => book;
 
+        /// <summary>
+        /// True for a close-up view drawn over the 3D scene (DrawOverlay) instead of a box or book. Such views also
+        /// take the Interact press (InteractionDriver leaves it to them).
+        /// </summary>
+        protected virtual bool IsOverlay => false;
+
+        /// <summary>True while an open panel takes the Interact press itself (a close-up view).</summary>
+        public static bool TakesInteract
+        {
+            get
+            {
+                foreach (var panel in OpenPanels) if (panel.IsOverlay) return true;
+                return false;
+            }
+        }
+
+        /// <summary>The shop's input (close-up views read the pointer and sticks from it).</summary>
+        protected ShopInput Controls => input;
+
         protected virtual void Awake()
         {
             if (game == null) game = FindFirstObjectByType<GameManager>();
@@ -114,7 +133,8 @@ namespace HollowExchange.Presentation
             var matrix = ShopGui.Begin();
             try
             {
-                if (Book.HasValue) DrawAsBook(Book.Value);
+                if (IsOverlay) DrawOverlay();
+                else if (Book.HasValue) DrawAsBook(Book.Value);
                 else DrawPlain();
             }
             finally
@@ -193,6 +213,9 @@ namespace HollowExchange.Presentation
 
         /// <summary>A book's right page, above the message and buttons. Unused by plain panels.</summary>
         protected virtual void DrawRightPage() { }
+
+        /// <summary>A close-up view's GUI over the 3D scene (reference coordinates). Only when IsOverlay.</summary>
+        protected virtual void DrawOverlay() { }
 
         /// <summary>Extra buttons drawn left of Close, below the body.</summary>
         protected virtual void DrawButtons() { }

@@ -21,4 +21,5 @@ MonoBehaviour:
     minCount: 2
   unlockedRecipes:
   - {fileID: 11400000, guid: 12b3ba3b1edc39a4c89db1daea0d7c25, type: 2}
+  - {fileID: 11400000, guid: 674051f7cdb7af94189848c53e2b3104, type: 2}
   diagnosesCause: {fileID: 11400000, guid: 5f7681f9e230fa245b22ad9acfca2eb9, type: 2}

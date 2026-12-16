@@ -68,6 +68,7 @@ namespace HollowExchange.Presentation
 
         void HandleInteract()
         {
+            if (ShopPanel.TakesInteract) return;
             if (current == null || !current.IsInteractable) return;
             message = current.Interact();
             messageUntil = Time.time + messageSeconds;

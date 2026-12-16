@@ -13,8 +13,9 @@ namespace HollowExchange.EditorTools
 {
     /// <summary>
     /// Builds the greybox Shop scene from primitives: floor, two back walls (the front and left are open so the
-    /// isometric camera never looks through a wall), the six stations (with a book on the ledger desk), the player,
-    /// the camera rig and a GameManager using the seed run with the debug harness. Rendered with HDRP: flat-colour
+    /// isometric camera never looks through a wall), the six stations (with a book on the ledger desk), the bench top
+    /// (ingredient pots, work board, recipe book) and the patron's gear stand with their close-up camera anchors, the
+    /// player, the camera rig and a GameManager using the seed run with the debug harness. Rendered with HDRP: flat-colour
     /// HDRP Lit materials are saved under Assets/Content/Shop/Materials and updated in place when the scene is built
     /// again, and a global volume (fixed exposure, gradient sky for ambient light) is saved next to them. The build
     /// settings are not touched.
@@ -46,7 +47,7 @@ namespace HollowExchange.EditorTools
             var flash = camera.gameObject.AddComponent<FeedbackFlash>();
             SetField(flash, "game", game);
             BuildInvestigation(game, stations, ui, player, camera);
-            BuildNightLoop(game, stations, ui, player, flash);
+            BuildNightLoop(game, stations, ui, player, flash, camera);
             BuildRunLoop(game, stations, ui, player);
             BuildLight();
             BuildVolume();
@@ -94,8 +95,8 @@ namespace HollowExchange.EditorTools
             var bench = AddStation(parent, game, StationKind.CraftingBench, "Crafting Bench", "Use crafting bench",
                 "the bench is here.", new Vector3(2.5f, 0.5f, 2.5f), new Vector3(2.4f, 1f, 1.2f),
                 Mat("CraftingBench", new Color(0.35f, 0.22f, 0.12f)), new Vector3(-0.75f, 0f, 0f));
-            var shelf = AddStation(parent, game, StationKind.SupplierShelf, "Supplier Shelf", "Browse supplier",
-                "the supplier's stock is here.", new Vector3(5.4f, 1.2f, -1f), new Vector3(0.8f, 2.4f, 3f),
+            var shelf = AddStation(parent, game, StationKind.SupplierShelf, "Vendor", "Trade with the vendor",
+                "the vendor's stall is here.", new Vector3(5.4f, 1.2f, -1f), new Vector3(0.8f, 2.4f, 3f),
                 Mat("SupplierShelf", new Color(0.3f, 0.55f, 0.3f)));
             var door = AddStation(parent, game, StationKind.Door, "Door", "Send patron",
                 "the patron leaves from here.", new Vector3(-4.5f, 1.1f, 4.95f), new Vector3(1.2f, 2.2f, 0.15f),
@@ -168,13 +169,26 @@ namespace HollowExchange.EditorTools
             SetField(hud, "notebook", notebook);
             SetField(hud, "input", player.GetComponent<ShopInput>());
 
+            // The patron's gear stands on a small stand at the bench's right end; the inspection view moves the camera
+            // in front of it and turns it.
             var gearRoot = new GameObject("Patron Gear");
-            gearRoot.transform.position = new Vector3(3.1f, 1f, 2.5f);
+            gearRoot.transform.position = new Vector3(3.25f, 1f, 2.5f);
+            var stand = Block("Gear Stand", gearRoot.transform, new Vector3(3.25f, 1.03f, 2.55f), new Vector3(0.5f, 0.06f, 0.3f),
+                Mat("GearStand", new Color(0.3f, 0.2f, 0.12f)));
+            Object.DestroyImmediate(stand.GetComponent<BoxCollider>());
             var gear = gearRoot.AddComponent<GearDisplay>();
             SetField(gear, "game", game);
-            SetField(gear, "driver", player.GetComponent<InteractionDriver>());
-            SetField(gear, "gearMaterial", Mat("Gear", new Color(0.45f, 0.5f, 0.6f)));
-            SetField(gear, "markerMaterial", Mat("InspectionGlow", new Color(0.4f, 0.95f, 1f), emissive: true));
+            SetField(gear, "metalMaterial", Mat("GearMetal", new Color(0.5f, 0.52f, 0.56f)));
+            SetField(gear, "leatherMaterial", Mat("GearLeather", new Color(0.42f, 0.27f, 0.15f)));
+            SetField(gear, "detailMaterial", Mat("ClueDetail", new Color(0.3f, 0.25f, 0.2f)));
+
+            var closeUp = camera.GetComponent<CloseUpCamera>();
+            var inspectAnchor = Anchor("Inspection Camera", new Vector3(3.25f, 1.6f, 1.45f), new Vector3(3.25f, 1.36f, 2.5f));
+            var inspection = AddPanel<InspectionView>(ui, game, player);
+            SetField(inspection, "gear", gear);
+            SetField(inspection, "closeUp", closeUp);
+            SetField(inspection, "cameraAnchor", inspectAnchor);
+            SetField(gear, "view", inspection);
 
             var presenter = new GameObject("Patron Presenter");
             var capsule = GameObject.CreatePrimitive(PrimitiveType.Capsule);
@@ -189,10 +203,11 @@ namespace HollowExchange.EditorTools
 
         // ---------- crafting, sending, report, boon and night end (Phase 15) ----------
 
-        static void BuildNightLoop(GameManager game, Station[] stations, GameObject ui, GameObject player, FeedbackFlash flash)
+        static void BuildNightLoop(GameManager game, Station[] stations, GameObject ui, GameObject player, FeedbackFlash flash,
+            Camera camera)
         {
             OpenWith(Find(stations, StationKind.SupplierShelf), AddPanel<SupplierPanel>(ui, game, player));
-            OpenWith(Find(stations, StationKind.CraftingBench), AddPanel<BenchPanel>(ui, game, player));
+            OpenWith(Find(stations, StationKind.CraftingBench), BuildBenchTop(game, ui, player, camera));
 
             var send = Find(stations, StationKind.Door).gameObject.AddComponent<SendPatronAction>();
             SetField(send, "game", game);
@@ -200,7 +215,7 @@ namespace HollowExchange.EditorTools
             var item = GameObject.CreatePrimitive(PrimitiveType.Cube);
             item.name = "Crafted Item";
             Object.DestroyImmediate(item.GetComponent<BoxCollider>());
-            item.transform.position = new Vector3(1.75f, 1.2f, 2.5f);
+            item.transform.position = new Vector3(2.3f, 1.25f, 2.45f);
             item.transform.localScale = new Vector3(0.6f, 0.35f, 0.4f);
             item.GetComponent<Renderer>().sharedMaterial = Mat("CraftedItem", Color.white);
             var display = new GameObject("Crafted Item Display").AddComponent<CraftedItemDisplay>();
@@ -227,6 +242,50 @@ namespace HollowExchange.EditorTools
             SetField(window, "raven", ravenPresenter);
             SetField(window, "report", report);
             SetField(window, "boons", boons);
+        }
+
+        /// <summary>
+        /// The bench top seen in the bench view: a row of ingredient pots along the back (filled at runtime from the
+        /// run), a work board in front, a closed recipe book at the left end and the close-up camera's anchor.
+        /// </summary>
+        static BenchView BuildBenchTop(GameManager game, GameObject ui, GameObject player, Camera camera)
+        {
+            var top = new GameObject("Bench Top").transform;
+            var jarRow = new GameObject("Ingredient Pots").transform;
+            jarRow.SetParent(top, false);
+            jarRow.position = new Vector3(2.05f, 1f, 2.92f);
+
+            var board = Block("Work Board", top, new Vector3(2.05f, 1.015f, 2.42f), new Vector3(0.75f, 0.03f, 0.45f),
+                Mat("WorkBoard", new Color(0.62f, 0.48f, 0.3f)));
+            Object.DestroyImmediate(board.GetComponent<BoxCollider>());
+
+            var book = new GameObject("Recipe Book").transform;
+            book.SetParent(top, false);
+            book.position = new Vector3(1.55f, 1f, 2.3f);
+            book.rotation = Quaternion.Euler(0f, -20f, 0f);
+            var tome = Mat("RecipeBookCover", new Color(0.3f, 0.18f, 0.1f));
+            Part("Cover", book, new Vector3(0f, 0.03f, 0f), new Vector3(0.24f, 0.06f, 0.32f), Vector3.zero, tome);
+            Part("Pages", book, new Vector3(0.005f, 0.03f, 0f), new Vector3(0.22f, 0.05f, 0.3f), Vector3.zero,
+                Mat("RecipeBookPages", new Color(0.85f, 0.78f, 0.6f)));
+
+            var anchor = Anchor("Bench Camera", new Vector3(2.15f, 2.05f, 1.5f), new Vector3(2.15f, 1.0f, 2.6f));
+            var view = AddPanel<BenchView>(ui, game, player);
+            SetField(view, "closeUp", camera.GetComponent<CloseUpCamera>());
+            SetField(view, "cameraAnchor", anchor);
+            SetField(view, "jarRow", jarRow);
+            SetField(view, "workBoard", board.transform);
+            SetField(view, "potMaterial", Mat("IngredientPot", new Color(0.48f, 0.36f, 0.26f)));
+            SetField(view, "contentsMaterial", Mat("IngredientContents", Color.white));
+            return view;
+        }
+
+        /// <summary>An empty transform for a close-up camera: at position, looking at target.</summary>
+        static Transform Anchor(string name, Vector3 position, Vector3 target)
+        {
+            var anchor = new GameObject(name + " Anchor").transform;
+            anchor.position = position;
+            anchor.rotation = Quaternion.LookRotation(target - position, Vector3.up);
+            return anchor;
         }
 
         // ---------- hub, run end, help and pause (Phase 16) ----------
@@ -302,6 +361,7 @@ namespace HollowExchange.EditorTools
             var rig = go.AddComponent<IsometricCameraRig>();
             rig.Target = target;
             rig.SnapToTarget();
+            go.AddComponent<CloseUpCamera>();
             go.AddComponent<StationLabels>();
             return camera;
         }

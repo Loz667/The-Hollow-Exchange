@@ -6,82 +6,86 @@ using HollowExchange.Data;
 namespace HollowExchange.Presentation
 {
     /// <summary>
-    /// The patron's gear on the crafting bench: a flat box with one glowing cube per inspection clue of tonight's
-    /// encounter (noise included). Rebuilt when a patron arrives; shown once the patron has been greeted and has left
-    /// the gear on the bench, until they leave.
+    /// The patron's gear on the crafting bench's right end: a greybox model of it (shield, satchel, lantern...) with
+    /// every inspection clue of tonight's encounter modelled on its surface (decoys included), some on the back.
+    /// Rebuilt when a patron arrives; shown once the patron has been greeted and has left the gear on the bench, until
+    /// they leave. It is also the interactable that opens the inspection view ("Inspect the gear").
     /// </summary>
-    public sealed class GearDisplay : MonoBehaviour
+    public sealed class GearDisplay : MonoBehaviour, IInteractable
     {
         [SerializeField] GameManager game;
-        [SerializeField] InteractionDriver driver;
-        [SerializeField] Material gearMaterial;
-        [SerializeField] Material markerMaterial;
-        [SerializeField] Vector3 gearSize = new Vector3(1.1f, 0.1f, 0.5f);
-        [SerializeField] float markerSize = 0.16f;
-        [SerializeField] float markerSpacing = 0.35f;
+        [SerializeField] InspectionView view;
+        [SerializeField] Material metalMaterial;
+        [SerializeField] Material leatherMaterial;
+        [SerializeField] Material detailMaterial;
+        [SerializeField] float restHeight = 0.36f;
 
-        readonly List<InspectionMarker> markers = new List<InspectionMarker>();
+        readonly List<ClueDetail> details = new List<ClueDetail>();
         ShopInvestigation investigation;
         Encounter shown;
-        GameObject gear;
+        Transform pivot;
+
+        /// <summary>The turning point of the model: the inspection view rotates it.</summary>
+        public Transform Pivot => pivot;
+
+        /// <summary>Tonight's clue details on the gear.</summary>
+        public IReadOnlyList<ClueDetail> Details => details;
+
+        public ShopInvestigation Investigation => investigation;
 
         void Awake()
         {
             if (game == null) game = FindFirstObjectByType<GameManager>();
-            if (driver == null) driver = FindFirstObjectByType<InteractionDriver>();
             investigation = new ShopInvestigation(() => game != null ? game.Session : null);
-
-            gear = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            gear.name = "Gear";
-            Destroy(gear.GetComponent<Collider>());
-            gear.transform.SetParent(transform, false);
-            gear.transform.localPosition = new Vector3(0f, gearSize.y * 0.5f, 0f);
-            gear.transform.localScale = gearSize;
-            if (gearMaterial != null) gear.GetComponent<Renderer>().sharedMaterial = gearMaterial;
-            gear.SetActive(false);
         }
 
         void Update()
         {
             var encounter = game != null && game.Session != null ? game.Session.Encounter : null;
             if (encounter != shown) Rebuild(encounter);
-            gear.SetActive(investigation.IsInvestigating);
+            if (pivot != null) pivot.gameObject.SetActive(investigation.IsInvestigating);
+        }
+
+        /// <summary>Puts the gear back as it lay on the bench (after the inspection view turned it).</summary>
+        public void ResetRotation()
+        {
+            if (pivot != null) pivot.localRotation = Quaternion.identity;
         }
 
         void Rebuild(Encounter encounter)
         {
-            foreach (var marker in markers)
-            {
-                if (driver != null) driver.Unregister(marker);
-                Destroy(marker.gameObject);
-            }
-            markers.Clear();
+            details.Clear();
+            if (pivot != null) Destroy(pivot.gameObject);
+            pivot = null;
             shown = encounter;
             if (encounter == null) return;
 
+            pivot = new GameObject("Gear Pivot").transform;
+            pivot.SetParent(transform, false);
+            pivot.localPosition = new Vector3(0f, restHeight, 0f);
+
+            var spots = GearModelBuilder.Build(pivot, encounter.Patron.Template.GearName, metalMaterial, leatherMaterial);
             var clues = encounter.GetEvidenceFrom(EvidenceSource.Inspection);
-            float start = -(clues.Count - 1) * markerSpacing * 0.5f;
+            var places = GearModelBuilder.Assign(spots, clues.Count);
             for (int i = 0; i < clues.Count; i++)
-            {
-                var cube = GameObject.CreatePrimitive(PrimitiveType.Cube);
-                cube.name = "Clue " + (i + 1);
-                Destroy(cube.GetComponent<Collider>());
-                cube.transform.SetParent(gear.transform.parent, false);
-                cube.transform.localPosition = new Vector3(start + i * markerSpacing, gearSize.y + markerSize * 0.5f, 0f);
-                cube.transform.localScale = Vector3.one * markerSize;
-                if (markerMaterial != null) cube.GetComponent<Renderer>().sharedMaterial = markerMaterial;
-
-                var marker = cube.AddComponent<InspectionMarker>();
-                marker.Init(clues[i].Evidence, investigation);
-                markers.Add(marker);
-                if (driver != null) driver.Register(marker);
-            }
+                details.Add(ClueDetail.Build(pivot, clues[i].Evidence, places[i], detailMaterial, i * 31 + 7));
+            pivot.gameObject.SetActive(investigation.IsInvestigating);
         }
 
-        void LateUpdate()
+        // ---------- IInteractable: opens the inspection view ----------
+
+        public Vector3 InteractionPoint => transform.position;
+
+        public bool IsInteractable => view != null && view.CanOpen;
+
+        public string Prompt => "Inspect the gear";
+
+        public string Interact()
         {
-            bool onBench = investigation.IsInvestigating;
-            foreach (var marker in markers) marker.gameObject.SetActive(onBench);
+            if (view != null) view.Toggle();
+            return string.Empty;
         }
+
+        public void SetHighlighted(bool value) { }
     }
 }

@@ -24,3 +24,5 @@ MonoBehaviour:
   outputTags:
   - {fileID: 11400000, guid: b94b573fb22f68d4c85990dafbe211af, type: 2}
   unlockInsight: {fileID: 11400000, guid: 73f9ee05688e3bc49be50e445579a05b, type: 2}
+  outputIngredient: {fileID: 0}
+  outputCount: 1

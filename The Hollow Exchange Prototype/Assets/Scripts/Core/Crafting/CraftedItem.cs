@@ -51,6 +51,16 @@ namespace HollowExchange.Core
             return tag != null && Array.IndexOf(outputTags, tag) >= 0;
         }
 
+        /// <summary>
+        /// What a gear recipe would make from its listed ingredients, without crafting anything (the recipe book shows
+        /// it). Null for no recipe or an ingredient recipe.
+        /// </summary>
+        public static CraftedItem Preview(RecipeDefinition recipe)
+        {
+            if (recipe == null || recipe.MakesIngredient) return null;
+            return Create(recipe, recipe.RequiredIngredients);
+        }
+
         /// <summary>Builds the item from a recipe and the ingredients used. Does not touch any inventory.</summary>
         internal static CraftedItem Create(RecipeDefinition recipe, IReadOnlyList<IngredientAmount> used)
         {

@@ -83,6 +83,7 @@ namespace HollowExchange.EditorTools
             c.StabilisedGear = recipe("stabilised_gear"); c.ReactiveGear = recipe("reactive_gear");
             c.TemperedGear = recipe("tempered_gear"); c.FurLinedGear = recipe("fur_lined_gear");
             c.BandedGear = recipe("banded_gear"); c.SealedGear = recipe("sealed_gear");
+            c.ExtractRecipe = recipe("make_neutralising_extract"); c.ResinRecipe = recipe("make_spore_resin");
 
             c.Rockfall = hazard("rockfall"); c.CollapsingLedge = hazard("collapsing_ledge");
             c.CrumblingStair = hazard("crumbling_stair"); c.TangledRoots = hazard("tangled_roots");
@@ -196,6 +197,17 @@ namespace HollowExchange.EditorTools
             c.FrozenWaterfall.Setup("frozen_waterfall", "Frozen Waterfall", "The raven saw a waterfall frozen in mid-fall.", Tags(c.Frost), Look);
             c.GnawedBones.Setup("gnawed_bones", "Gnawed Bones", "The raven saw bones picked clean in a side tunnel.", Tags(c.Gnawed), Look);
             c.GlowingFungus.Setup("glowing_fungus", "Glowing Fungus", "The raven saw fungus glowing on every wall.", Tags(c.Spore), Look);
+
+            // How each inspected clue looks on the gear in the 3D inspection view.
+            c.CorrosionPitting.SetMark(ClueMark.Pits); c.BlueResidue.SetMark(ClueMark.Stain);
+            c.HairlineCracks.SetMark(ClueMark.Cracks); c.BlueMineralDust.SetMark(ClueMark.Dust);
+            c.ScorchedRivets.SetMark(ClueMark.Scorch); c.SulphurSmell.SetMark(ClueMark.Stain);
+            c.FrostSplitSeams.SetMark(ClueMark.Cracks); c.RimeOnBuckles.SetMark(ClueMark.Frost);
+            c.ToothMarks.SetMark(ClueMark.Bites); c.DroppingsInTheLining.SetMark(ClueMark.Droppings);
+            c.MouldBloom.SetMark(ClueMark.Mould); c.GreenDust.SetMark(ClueMark.Dust);
+            c.ScuffedLeather.SetMark(ClueMark.Scuff); c.MudStains.SetMark(ClueMark.Stain);
+            c.BentBuckle.SetMark(ClueMark.Dent); c.OldRepairPatch.SetMark(ClueMark.Patch);
+            c.FadedMakersMark.SetMark(ClueMark.Stamp);
         }
 
         static void FillInsightsAndRecipes(SeedContent c)
@@ -225,12 +237,18 @@ namespace HollowExchange.EditorTools
             c.BandedGear.Setup("banded_gear", "Banded Gear", Ingredients(c.Iron, c.Ironwood), Tags(), c.Vermin);
             c.SealedGear.Setup("sealed_gear", "Sealed Gear", Ingredients(c.Iron, c.SporeResin), Tags(c.Spore), c.SporeRot);
 
-            c.ChemicalDamage.SetUnlockedRecipes(new[] { c.NeutralisedGear });
+            // Refined ingredients are made at the bench, never sold: the diagnosis that unlocks the gear teaches them.
+            c.ExtractRecipe.Setup("make_neutralising_extract", "Neutralising Extract", Ingredients(c.Ironwood, c.Leather), Tags(),
+                c.ChemicalDamage, makes: c.NeutralisingExtract);
+            c.ResinRecipe.Setup("make_spore_resin", "Spore Resin", Ingredients(c.Ironwood, c.Emberglass), Tags(),
+                c.SporeRot, makes: c.SporeResin);
+
+            c.ChemicalDamage.SetUnlockedRecipes(new[] { c.NeutralisedGear, c.ExtractRecipe });
             c.ResonantInstability.SetUnlockedRecipes(new[] { c.StabilisedGear });
             c.HeatDamage.SetUnlockedRecipes(new[] { c.TemperedGear });
             c.ColdDamage.SetUnlockedRecipes(new[] { c.FurLinedGear });
             c.Vermin.SetUnlockedRecipes(new[] { c.BandedGear });
-            c.SporeRot.SetUnlockedRecipes(new[] { c.SealedGear });
+            c.SporeRot.SetUnlockedRecipes(new[] { c.SealedGear, c.ResinRecipe });
             c.MineralAffinity.SetUnlockedRecipes(new[] { c.ReactiveGear });
         }
 
@@ -364,9 +382,8 @@ namespace HollowExchange.EditorTools
                 insightRoster: new[] { c.ChemicalDamage, c.ResonantInstability, c.HeatDamage, c.ColdDamage, c.Vermin,
                     c.SporeRot, c.MineralAffinity },
                 recipeRoster: new[] { c.ReinforcedGear, c.NeutralisedGear, c.StabilisedGear, c.ReactiveGear,
-                    c.TemperedGear, c.FurLinedGear, c.BandedGear, c.SealedGear },
-                supplier: new[] { c.Leather, c.NeutralisingExtract, c.BlueMineral, c.Emberglass, c.WolfFur,
-                    c.Ironwood, c.SporeResin },
+                    c.TemperedGear, c.FurLinedGear, c.BandedGear, c.SealedGear, c.ExtractRecipe, c.ResinRecipe },
+                supplier: new[] { c.Leather, c.BlueMineral, c.Emberglass, c.WolfFur, c.Ironwood },
                 baseIngredientToStock: c.Iron,
                 unlockRoster: new[] { c.VeteranShopkeeper, c.SharpEyesTraining, c.HardyPatronsCharm, c.GuardsContract,
                     c.WindfallFavour });

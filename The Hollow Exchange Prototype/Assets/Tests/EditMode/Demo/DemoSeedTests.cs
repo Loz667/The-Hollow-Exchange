@@ -32,7 +32,8 @@ namespace HollowExchange.Tests
             Assert.IsTrue(night.Playable, night.Note);
             Assert.AreEqual("Mara", night.Patron);
             Assert.AreEqual("Neutralised Gear", night.Recipe);
-            CollectionAssert.AreEqual(new[] { "Neutralising Extract" }, night.Bought);
+            // Extract is not sold: the shop buys Ironwood and makes it at the bench with the starting Leather.
+            CollectionAssert.AreEqual(new[] { "Ironwood" }, night.Bought);
             Assert.AreEqual(PatronOutcome.Triumph, night.Outcome);
         }
 

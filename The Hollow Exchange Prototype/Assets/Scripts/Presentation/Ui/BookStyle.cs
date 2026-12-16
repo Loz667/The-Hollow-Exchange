@@ -108,6 +108,17 @@ namespace HollowExchange.Presentation
             right = new Rect(rightPage.x + pagePadding, rightPage.y + pagePadding, rightPage.width - pagePadding * 2f, rightPage.height - pagePadding * 2f);
         }
 
+        /// <summary>Draws one page with a cover edge filling area and returns the inner rectangle to write on.</summary>
+        public Rect DrawPage(Rect area)
+        {
+            GUI.DrawTexture(area, cover, ScaleMode.StretchToFill);
+            const float coverMargin = 14f;
+            const float pagePadding = 28f;
+            var sheet = new Rect(area.x + coverMargin, area.y + coverMargin, area.width - coverMargin * 2f, area.height - coverMargin * 2f);
+            GUI.DrawTexture(sheet, page, ScaleMode.StretchToFill);
+            return new Rect(sheet.x + pagePadding, sheet.y + pagePadding, sheet.width - pagePadding * 2f, sheet.height - pagePadding * 2f);
+        }
+
         /// <summary>A thin ink line, for under a title.</summary>
         public void Rule()
         {

@@ -1,18 +1,17 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using HollowExchange.Data;
 
 namespace HollowExchange.Core
 {
     /// <summary>
-    /// The rotating supplier. Each time a night starts it restocks from the run's seeded Supplier stream: it
-    /// always stocks the base ingredient plus a random selection of the rest, and gives each item a random price
-    /// multiplier (80, 100 or 120 percent). The supplier discount modifier is applied whenever a price is read.
-    /// Stock quantity is unlimited. A purchase either completes fully or changes nothing.
+    /// The vendor. It always stocks the base ingredient and every ingredient in the run's supplier roster (refined
+    /// ingredients are crafted at the bench, not sold). Each time a night starts it reprices from the run's seeded
+    /// Supplier stream: each item gets a random price multiplier (80, 100 or 120 percent). The supplier discount
+    /// modifier is applied whenever a price is read. Stock quantity is unlimited. A purchase either completes fully
+    /// or changes nothing.
     ///
-    /// Random draws, in order: how many extras (1 to all of them), a partial shuffle to pick which, then one
-    /// multiplier per stocked item (base first, then extras in roster order).
+    /// Random draws: one multiplier per stocked item, base first, then the roster in order.
     /// </summary>
     public sealed class Supplier : IDisposable
     {
@@ -53,7 +52,7 @@ namespace HollowExchange.Core
             stateMachine.OnStateChanged -= HandleStateChanged;
         }
 
-        /// <summary>Tonight's stock with current prices: the base ingredient first, then the extras in roster order. Empty before the first night.</summary>
+        /// <summary>Tonight's stock with current prices: the base ingredient first, then the roster in order. Empty before the first night.</summary>
         public IReadOnlyList<SupplierOffer> Offers
         {
             get
@@ -89,7 +88,7 @@ namespace HollowExchange.Core
             if (quantity <= 0)
                 return TransactionResult.Fail(TransactionFailure.InvalidAmount, "Quantity must be at least 1 (got " + quantity + ").");
             if (!FindEntry(ingredient, out var entry))
-                return TransactionResult.Fail(TransactionFailure.NotForSale, ingredient.DisplayName + " is not in stock tonight.");
+                return TransactionResult.Fail(TransactionFailure.NotForSale, "The vendor does not sell " + ingredient.DisplayName + ".");
 
             var canAdd = inventory.CanAdd(ingredient, quantity);
             if (!canAdd.Success) return canAdd;
@@ -120,7 +119,7 @@ namespace HollowExchange.Core
 
             var stocked = new List<IngredientDefinition>();
             if (baseIngredient != null) stocked.Add(baseIngredient);
-            stocked.AddRange(PickExtras(rest, random));
+            stocked.AddRange(rest);
 
             stock.Clear();
             var multipliers = SupplierPricing.MultiplierPercents;
@@ -128,29 +127,6 @@ namespace HollowExchange.Core
                 stock.Add(new Entry(ingredient, multipliers[random.NextInt(0, multipliers.Count)]));
 
             OnRestocked?.Invoke();
-        }
-
-        static List<IngredientDefinition> PickExtras(List<IngredientDefinition> rest, IRandomSource random)
-        {
-            var extras = new List<IngredientDefinition>();
-            if (rest.Count == 0) return extras;
-
-            int count = random.NextInt(1, rest.Count + 1);
-
-            // Partial Fisher-Yates shuffle of the indices, then back into roster order.
-            var order = Enumerable.Range(0, rest.Count).ToList();
-            for (int i = 0; i < count; i++)
-            {
-                int j = random.NextInt(i, rest.Count);
-                int swap = order[i];
-                order[i] = order[j];
-                order[j] = swap;
-            }
-
-            var picked = order.GetRange(0, count);
-            picked.Sort();
-            foreach (int index in picked) extras.Add(rest[index]);
-            return extras;
         }
 
         void HandleStateChanged(GameState from, GameState to)
